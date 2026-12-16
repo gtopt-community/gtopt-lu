@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# pylint for tools/*.py (CI: pylint must exit 0).  Small single-purpose
+# scripts and pytest files: module docstrings are required, per-function
+# docstrings are not (test names say what they check).
+[MESSAGES CONTROL]
+disable=missing-function-docstring,missing-class-docstring

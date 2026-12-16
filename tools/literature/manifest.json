@@ -1,0 +1,1255 @@
+{
+ "items": {
+  "AMD/G2_circuit": {
+   "bundle": false,
+   "bytes": 1750445,
+   "family": "circuit",
+   "licence": "CC-BY-4.0",
+   "sha256": "60dea2824fa60e2354b49c6cf41b3e40416b699d6bee2664a5f03f9f2911bddd",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/AMD/G2_circuit.tar.gz"
+  },
+  "ATandT/onetone2": {
+   "bundle": false,
+   "bytes": 1303923,
+   "family": "circuit",
+   "licence": "CC-BY-4.0",
+   "sha256": "165943cccb8a9227f925c60095f7b624dd9aa616bba405aab1bf72c088dacf2d",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/ATandT/onetone2.tar.gz"
+  },
+  "ATandT/twotone": {
+   "bundle": false,
+   "bytes": 7067235,
+   "family": "circuit",
+   "licence": "CC-BY-4.0",
+   "sha256": "af4f410bcdd93d4551eab883c4873010bce3417abb00a862dc3b01ab13490ee6",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/ATandT/twotone.tar.gz"
+  },
+  "Bai/af23560": {
+   "bundle": false,
+   "bytes": 3504689,
+   "family": "cfd_pivoting",
+   "licence": "CC-BY-4.0",
+   "sha256": "6920f629b17203de539a15957a99e544776ade670bb2a3f2188af69e91e6f577",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/Bai/af23560.tar.gz"
+  },
+  "Boeing/bcsstk34": {
+   "bundle": false,
+   "bytes": 57296,
+   "family": "spd_structural",
+   "licence": "CC-BY-4.0",
+   "sha256": "a2c0df0b6ee2db8abeda3de7bba240ae0a52c49460188bbd2afba8c6d928f81b",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/Boeing/bcsstk34.tar.gz"
+  },
+  "Boeing/crystk01": {
+   "bundle": false,
+   "bytes": 1893531,
+   "family": "spd_structural",
+   "licence": "CC-BY-4.0",
+   "sha256": "dd7d0aa3c0d89fffc35111cf4ac708fd893f30957516500c479851300ffe7df5",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/Boeing/crystk01.tar.gz"
+  },
+  "Boeing/msc01050": {
+   "bundle": true,
+   "bytes": 83901,
+   "family": "spd_structural",
+   "licence": "CC-BY-4.0",
+   "sha256": "e7e601f35053493ba475e313e45b16342f7f6f1fb0d2bb1fc867dc07863d7b6d",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/Boeing/msc01050.tar.gz"
+  },
+  "Bomhof/circuit_2": {
+   "bundle": false,
+   "bytes": 172076,
+   "family": "circuit",
+   "licence": "CC-BY-4.0",
+   "sha256": "35b92b9e08096d845de46a460c2b58332164bc8327f9085a909be682a00534e5",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/Bomhof/circuit_2.tar.gz"
+  },
+  "FIDAP/ex11": {
+   "bundle": false,
+   "bytes": 8887508,
+   "family": "cfd_pivoting",
+   "licence": "CC-BY-4.0",
+   "sha256": "0a33a8baedaad6deb1f84e33e5a06e4eb163fef66bcce08831cdaad485799fc5",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/FIDAP/ex11.tar.gz"
+  },
+  "Freescale/transient": {
+   "bundle": false,
+   "bytes": 9020918,
+   "family": "circuit",
+   "licence": "CC-BY-4.0",
+   "sha256": "3f0f9f987bcff67a27867238837d6532d4d69148f0cd860edc077c1763e2424b",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/Freescale/transient.tar.gz"
+  },
+  "GHS_indef/aug3dcqp": {
+   "bundle": false,
+   "bytes": 489031,
+   "family": "kkt_saddle",
+   "licence": "CC-BY-4.0",
+   "sha256": "d3304f9e91779469602c694bf01223796fb87a6163f6f2755d6c937888e7f3aa",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/GHS_indef/aug3dcqp.tar.gz"
+  },
+  "GHS_indef/blockqp1": {
+   "bundle": false,
+   "bytes": 916448,
+   "family": "kkt_saddle",
+   "licence": "CC-BY-4.0",
+   "sha256": "7ab06807e3bc96a7708741f694bcb53593a470c1dbd69038caa45985ca94e836",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/GHS_indef/blockqp1.tar.gz"
+  },
+  "GHS_indef/boyd1": {
+   "bundle": false,
+   "bytes": 3098627,
+   "family": "kkt_saddle",
+   "licence": "CC-BY-4.0",
+   "sha256": "8b9dbf7bf5f3141297f6ecdae9882dae415ebf5f5f3ca6e886457ebeb10155b8",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/GHS_indef/boyd1.tar.gz"
+  },
+  "GHS_indef/brainpc2": {
+   "bundle": false,
+   "bytes": 294446,
+   "family": "kkt_saddle",
+   "licence": "CC-BY-4.0",
+   "sha256": "5730ebaa01ccd45812556b4c6867f0b8d370b85f19abed2f871da9bbcd110ec5",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/GHS_indef/brainpc2.tar.gz"
+  },
+  "GHS_indef/cont-201": {
+   "bundle": false,
+   "bytes": 738612,
+   "family": "kkt_saddle",
+   "licence": "CC-BY-4.0",
+   "sha256": "85a953612690b728a1a9527740f1b6e752954171ddb6cc34da1d515c78a76697",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/GHS_indef/cont-201.tar.gz"
+  },
+  "GHS_indef/dtoc": {
+   "bundle": false,
+   "bytes": 112319,
+   "family": "kkt_saddle",
+   "licence": "CC-BY-4.0",
+   "sha256": "32ae3fa454901e3e42b76c49df3722219415b813f862b3e6f56959c1e57914e0",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/GHS_indef/dtoc.tar.gz"
+  },
+  "GHS_indef/exdata_1": {
+   "bundle": false,
+   "bytes": 7651509,
+   "family": "kkt_saddle",
+   "licence": "CC-BY-4.0",
+   "sha256": "44455e151332d824bc884684ca89ba1cd922fbe025c4db00c46497cd19befcb9",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/GHS_indef/exdata_1.tar.gz"
+  },
+  "GHS_indef/linverse": {
+   "bundle": false,
+   "bytes": 671274,
+   "family": "kkt_saddle",
+   "licence": "CC-BY-4.0",
+   "sha256": "e099999a41a9fcadd6e89ff85f521be84669473b97cfdbac279af50282a934b3",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/GHS_indef/linverse.tar.gz"
+  },
+  "GHS_indef/ncvxqp1": {
+   "bundle": false,
+   "bytes": 257193,
+   "family": "kkt_saddle",
+   "licence": "CC-BY-4.0",
+   "sha256": "5a5698b153fe588b86b04cce223c23eaa7e056936ca1b0f1c2893857325e9f2f",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/GHS_indef/ncvxqp1.tar.gz"
+  },
+  "GHS_indef/qpband": {
+   "bundle": false,
+   "bytes": 81210,
+   "family": "kkt_saddle",
+   "licence": "CC-BY-4.0",
+   "sha256": "76d6fcc093b36d5a7ab629b1725f083035052476f58e37131c39228445bc60e3",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/GHS_indef/qpband.tar.gz"
+  },
+  "GHS_indef/stokes64": {
+   "bundle": false,
+   "bytes": 343914,
+   "family": "kkt_saddle",
+   "licence": "CC-BY-4.0",
+   "sha256": "10795b74c5fb6615282930706536321dd41f4636fa26d4479caf97d59838484b",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/GHS_indef/stokes64.tar.gz"
+  },
+  "GHS_indef/tuma1": {
+   "bundle": false,
+   "bytes": 226084,
+   "family": "kkt_saddle",
+   "licence": "CC-BY-4.0",
+   "sha256": "e27f752105a56cf28b4a82ec324ff04fce6fccd73cec19dd7fd6552fd52e3cfb",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/GHS_indef/tuma1.tar.gz"
+  },
+  "Goodwin/goodwin": {
+   "bundle": false,
+   "bytes": 1788821,
+   "family": "cfd_pivoting",
+   "licence": "CC-BY-4.0",
+   "sha256": "1d384e54cacfb3d8e3c06226ff7d2c879ee6390ff894fa092df22ae680f29061",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/Goodwin/goodwin.tar.gz"
+  },
+  "Goodwin/rim": {
+   "bundle": false,
+   "bytes": 12106400,
+   "family": "cfd_pivoting",
+   "licence": "CC-BY-4.0",
+   "sha256": "1023654cc5bf4b9446fc19ae5f18627b06080f299d9023a1a22be1a8be16dfd8",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/Goodwin/rim.tar.gz"
+  },
+  "Grund/b_dyn": {
+   "bundle": true,
+   "bytes": 31266,
+   "family": "chemical_process",
+   "licence": "CC-BY-4.0",
+   "sha256": "3e5c2d0207ea56e4607ebf7443b9680679db2d70e93c6c9ff79c4cadf7482f71",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/Grund/b_dyn.tar.gz"
+  },
+  "Grund/bayer01": {
+   "bundle": false,
+   "bytes": 2266794,
+   "family": "chemical_process",
+   "licence": "CC-BY-4.0",
+   "sha256": "6fb1c0a251d51c52ddaa31fb9b8fdef4c32f17fb49078c9f898c04e3eaced931",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/Grund/bayer01.tar.gz"
+  },
+  "Grund/bayer04": {
+   "bundle": false,
+   "bytes": 936357,
+   "family": "chemical_process",
+   "licence": "CC-BY-4.0",
+   "sha256": "3a5eb7a1cc29eaa89a60f0087f732f38b28bf44b55bead1355c7d341802b4be3",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/Grund/bayer04.tar.gz"
+  },
+  "Grund/bayer10": {
+   "bundle": false,
+   "bytes": 672399,
+   "family": "chemical_process",
+   "licence": "CC-BY-4.0",
+   "sha256": "39a4f27c3f696f0c96317fea2ce5708a20b2c65813afec911b82bc9ec3976ddd",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/Grund/bayer10.tar.gz"
+  },
+  "Grund/meg4": {
+   "bundle": false,
+   "bytes": 97005,
+   "family": "circuit",
+   "licence": "CC-BY-4.0",
+   "sha256": "c7a31efe915780c5915e028ae7866b1ef19149fd902465384d46cc05b248ce21",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/Grund/meg4.tar.gz"
+  },
+  "Grund/poli": {
+   "bundle": false,
+   "bytes": 33613,
+   "family": "economic",
+   "licence": "CC-BY-4.0",
+   "sha256": "50e80270adbdb295eaf082fb76debc88bdf62d445d684813ec11974a18d15e9a",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/Grund/poli.tar.gz"
+  },
+  "HB/bp_0": {
+   "bundle": true,
+   "bytes": 15091,
+   "family": "lp_basis_harwell",
+   "licence": "CC-BY-4.0",
+   "sha256": "8c28cf2a35b42602c79e1ba6975c1160b5643dd6eabf10f8c8ab88460d97dad5",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/HB/bp_0.tar.gz"
+  },
+  "HB/bp_1600": {
+   "bundle": true,
+   "bytes": 23571,
+   "family": "lp_basis_harwell",
+   "licence": "CC-BY-4.0",
+   "sha256": "4aefd196a0e71bd602d4c99e7c3c7ac4c029d2b1dc2b29b0bc7db2245074ac73",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/HB/bp_1600.tar.gz"
+  },
+  "HB/fs_541_1": {
+   "bundle": true,
+   "bytes": 43242,
+   "family": "cfd_pivoting",
+   "licence": "CC-BY-4.0",
+   "sha256": "a48514488f23d443389daf467d8a38246d75d5ed6eb778f3bb09e4df2aa31e6f",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/HB/fs_541_1.tar.gz"
+  },
+  "HB/gemat11": {
+   "bundle": false,
+   "bytes": 283875,
+   "family": "hard_pivoting",
+   "licence": "CC-BY-4.0",
+   "sha256": "20904fa274cb71fac11b8eb30467c46c72e651b0caf2d082e75f841d86710d03",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/HB/gemat11.tar.gz"
+  },
+  "HB/gre_1107": {
+   "bundle": true,
+   "bytes": 22716,
+   "family": "hard_pivoting",
+   "licence": "CC-BY-4.0",
+   "sha256": "7601f5aa2570d7ff3294319052060aa3c786046e354080c0a4d16e31c88393ff",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/HB/gre_1107.tar.gz"
+  },
+  "HB/impcol_e": {
+   "bundle": true,
+   "bytes": 7385,
+   "family": "chemical_process",
+   "licence": "CC-BY-4.0",
+   "sha256": "ee0888f8e3ba4c1cb137ffbfd0dc8df37f667d7619efd43db06152821afdfd74",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/HB/impcol_e.tar.gz"
+  },
+  "HB/jpwh_991": {
+   "bundle": true,
+   "bytes": 19339,
+   "family": "hard_pivoting",
+   "licence": "CC-BY-4.0",
+   "sha256": "51b1a4590c0ec847790e32420cb382a2b15a547e1ad22a6ae836b1710a76a8a9",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/HB/jpwh_991.tar.gz"
+  },
+  "HB/lns_131": {
+   "bundle": true,
+   "bytes": 3510,
+   "family": "cfd_pivoting",
+   "licence": "CC-BY-4.0",
+   "sha256": "02201033547fadb59b87b9d2c74cc63e1d00b49c1422b4205f7aa9f39c637862",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/HB/lns_131.tar.gz"
+  },
+  "HB/lns_3937": {
+   "bundle": false,
+   "bytes": 163570,
+   "family": "cfd_pivoting",
+   "licence": "CC-BY-4.0",
+   "sha256": "da7aac40656ab24c53f33f6ad2bc5809d1fafb83be78d91ea893eb395f9afad2",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/HB/lns_3937.tar.gz"
+  },
+  "HB/lnsp_511": {
+   "bundle": true,
+   "bytes": 16650,
+   "family": "cfd_pivoting",
+   "licence": "CC-BY-4.0",
+   "sha256": "4d77cba827553bbd3698ac94d252b4e552cf0119927e41244cd14d18b8179f3f",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/HB/lnsp_511.tar.gz"
+  },
+  "HB/mahindas": {
+   "bundle": true,
+   "bytes": 44919,
+   "family": "economic",
+   "licence": "CC-BY-4.0",
+   "sha256": "088a3627c895c12465caa4eff4348de0ae457db43c8185c884b83d97def88199",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/HB/mahindas.tar.gz"
+  },
+  "HB/mcfe": {
+   "bundle": false,
+   "bytes": 201188,
+   "family": "hard_pivoting",
+   "licence": "CC-BY-4.0",
+   "sha256": "70bde8afe35f5c1e1d822e5a1aa7a2a2a17da0a8622b1427af37a9b2be924970",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/HB/mcfe.tar.gz"
+  },
+  "HB/nnc666": {
+   "bundle": true,
+   "bytes": 14987,
+   "family": "cfd_pivoting",
+   "licence": "CC-BY-4.0",
+   "sha256": "b98f12f208906ce534bf5e8517184a514f4dffe7b59476176618e781c223697d",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/HB/nnc666.tar.gz"
+  },
+  "HB/orani678": {
+   "bundle": false,
+   "bytes": 588776,
+   "family": "economic",
+   "licence": "CC-BY-4.0",
+   "sha256": "fb347f3fc6825bff25af01b41c9b033e90214778d6464317dc4dbb14acd185ee",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/HB/orani678.tar.gz"
+  },
+  "HB/orsreg_1": {
+   "bundle": false,
+   "bytes": 52079,
+   "family": "cfd_pivoting",
+   "licence": "CC-BY-4.0",
+   "sha256": "0f51a31d3a0ae1e6fbbb8d01bef8a2b88d50dfd4f09f8de8c6f55c3788fc4446",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/HB/orsreg_1.tar.gz"
+  },
+  "HB/pores_2": {
+   "bundle": true,
+   "bytes": 69363,
+   "family": "cfd_pivoting",
+   "licence": "CC-BY-4.0",
+   "sha256": "97198f67ef5681ddde9e8cbe83381d3d7be263fd1f5c7d3fde9480d85f442101",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/HB/pores_2.tar.gz"
+  },
+  "HB/saylr4": {
+   "bundle": false,
+   "bytes": 52506,
+   "family": "cfd_pivoting",
+   "licence": "CC-BY-4.0",
+   "sha256": "48f2392c3ec185af0c4dd30dca714bd1d7196874a4394fba4125d95b79c635f4",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/HB/saylr4.tar.gz"
+  },
+  "HB/sherman5": {
+   "bundle": false,
+   "bytes": 168368,
+   "family": "cfd_pivoting",
+   "licence": "CC-BY-4.0",
+   "sha256": "d6a023da04e86097bd2ec52ce5008d1c671c5fa66be4ddc7dca505a186400000",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/HB/sherman5.tar.gz"
+  },
+  "HB/shl_400": {
+   "bundle": true,
+   "bytes": 6809,
+   "family": "lp_basis_harwell",
+   "licence": "CC-BY-4.0",
+   "sha256": "a1e776e2081d5fbdc4113930c2584b869c41e5eb67ab22b343e60bf9735c10fc",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/HB/shl_400.tar.gz"
+  },
+  "HB/steam2": {
+   "bundle": true,
+   "bytes": 55145,
+   "family": "cfd_pivoting",
+   "licence": "CC-BY-4.0",
+   "sha256": "dde4911dcf2c84e0878afe3da2c2b453733f4b890352b1a66e9f039d850e5220",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/HB/steam2.tar.gz"
+  },
+  "HB/str_600": {
+   "bundle": true,
+   "bytes": 17237,
+   "family": "lp_basis_harwell",
+   "licence": "CC-BY-4.0",
+   "sha256": "473d86b3169ceb4eabafd24f34b93b092d8caeab3876c6ccdf6d978f24c49771",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/HB/str_600.tar.gz"
+  },
+  "HB/west0067": {
+   "bundle": true,
+   "bytes": 1857,
+   "family": "chemical_process",
+   "licence": "CC-BY-4.0",
+   "sha256": "da81232d4311970e9a151951f62392d956db80ef002621f85850d41c2cd7e4f8",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/HB/west0067.tar.gz"
+  },
+  "HB/west0479": {
+   "bundle": true,
+   "bytes": 12377,
+   "family": "chemical_process",
+   "licence": "CC-BY-4.0",
+   "sha256": "7e9cc5468c9eac2430a169a31847124f52affc39fafeaf4307b93387279a5bb2",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/HB/west0479.tar.gz"
+  },
+  "HB/west0497": {
+   "bundle": true,
+   "bytes": 10989,
+   "family": "chemical_process",
+   "licence": "CC-BY-4.0",
+   "sha256": "958fcdf89547cdce4c77d7b25057bd02707a52229229914eedbde669339e5062",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/HB/west0497.tar.gz"
+  },
+  "HB/west2021": {
+   "bundle": false,
+   "bytes": 47751,
+   "family": "chemical_process",
+   "licence": "CC-BY-4.0",
+   "sha256": "71b9085ad6e566ebd8e06aa6c39b1c86c1809fd32866f3aacd61496924bd4b7c",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/HB/west2021.tar.gz"
+  },
+  "Hamm/add20": {
+   "bundle": false,
+   "bytes": 150506,
+   "family": "circuit",
+   "licence": "CC-BY-4.0",
+   "sha256": "c838e182579bad089ba6d7df8353d6a99ea27e8712ac0a4e594bd523b1806626",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/Hamm/add20.tar.gz"
+  },
+  "Hamm/memplus": {
+   "bundle": false,
+   "bytes": 1007895,
+   "family": "circuit",
+   "licence": "CC-BY-4.0",
+   "sha256": "5a96dfa40b75614a0ca348fe2338c8af32d96e024a7b71a9354231e8df4dfd62",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/Hamm/memplus.tar.gz"
+  },
+  "Hamm/scircuit": {
+   "bundle": false,
+   "bytes": 8635362,
+   "family": "circuit",
+   "licence": "CC-BY-4.0",
+   "sha256": "227d4c98e51c8af49c07f89929c62f2523e115e81b672e7f306185ea92c2996f",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/Hamm/scircuit.tar.gz"
+  },
+  "Hamrle/Hamrle1": {
+   "bundle": true,
+   "bytes": 912,
+   "family": "circuit",
+   "licence": "CC-BY-4.0",
+   "sha256": "c6a91ab7b8c3c5e8147f85dbd44d1dc54927fd04655dacdb9f2afe8274af7707",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/Hamrle/Hamrle1.tar.gz"
+  },
+  "Hamrle/Hamrle2": {
+   "bundle": false,
+   "bytes": 88576,
+   "family": "circuit",
+   "licence": "CC-BY-4.0",
+   "sha256": "0d6fe3d40539557301373693bcf393fc42f89f3acaa15a84b2dbf345c40c08cf",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/Hamrle/Hamrle2.tar.gz"
+  },
+  "Hollinger/g7jac020": {
+   "bundle": false,
+   "bytes": 449589,
+   "family": "economic",
+   "licence": "CC-BY-4.0",
+   "sha256": "f6b0740c5036825d70de1daa854b4875b4a239e15688704b0c5a77a109a7d39d",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/Hollinger/g7jac020.tar.gz"
+  },
+  "Hollinger/g7jac200sc": {
+   "bundle": false,
+   "bytes": 8342046,
+   "family": "economic",
+   "licence": "CC-BY-4.0",
+   "sha256": "abe7748de659ae7713938b6470b08b96d49a683b78910fcfc64dd67586675ced",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/Hollinger/g7jac200sc.tar.gz"
+  },
+  "LPnetlib/lp_25fv47": {
+   "bundle": false,
+   "bytes": 49741,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "395efd1f26f9b3fcac30d9f9c05eb259b2c83ad5f88834b77eee4af66dad6b2a",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_25fv47.tar.gz"
+  },
+  "LPnetlib/lp_80bau3b": {
+   "bundle": false,
+   "bytes": 119906,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "0db8bc8307e2aacbdf1e9b53cf2ad58241c1a9df617af1dc991e4262f0a9e6ee",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_80bau3b.tar.gz"
+  },
+  "LPnetlib/lp_adlittle": {
+   "bundle": true,
+   "bytes": 3826,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "1c1d6a923b42a2d8cb3e27022ed42d2af3ee330bea6f2a2afef7b1aeb2edbfb3",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_adlittle.tar.gz"
+  },
+  "LPnetlib/lp_afiro": {
+   "bundle": true,
+   "bytes": 2247,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "817d9f1ca5ecb483aded3da0003175b77ccfe62c851a13a13743b2cd5eab9707",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_afiro.tar.gz"
+  },
+  "LPnetlib/lp_blend": {
+   "bundle": true,
+   "bytes": 3741,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "b9a73da3ddd4cb3e2d5fc3a8e0396f789187c89dd1f110c30141058a90ec43f3",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_blend.tar.gz"
+  },
+  "LPnetlib/lp_bnl1": {
+   "bundle": false,
+   "bytes": 24489,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "ce62a22d88cf35ca4d3f86757000aa6d5dc55e676e3c7fcc36ff115260539bf2",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_bnl1.tar.gz"
+  },
+  "LPnetlib/lp_cre_a": {
+   "bundle": false,
+   "bytes": 70552,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "b354dcfc5a700b607724491179d501326db74247a0621c3860e98e4f28d24f43",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_cre_a.tar.gz"
+  },
+  "LPnetlib/lp_d2q06c": {
+   "bundle": false,
+   "bytes": 161738,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "fcd47c0c29f7a1412f6c2bf4351d0593ff42e7fa67088aebf5f57394be09bef9",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_d2q06c.tar.gz"
+  },
+  "LPnetlib/lp_degen3": {
+   "bundle": false,
+   "bytes": 71711,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "edf9f458272ce8d605b8aff7882e9b30ae93064403d72fbed9b5e7c093f34918",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_degen3.tar.gz"
+  },
+  "LPnetlib/lp_dfl001": {
+   "bundle": false,
+   "bytes": 182420,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "ab51f3a41aeb2f9d747676022007154dca3c58cfc15c0aeba962ff50a4f506ca",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_dfl001.tar.gz"
+  },
+  "LPnetlib/lp_e226": {
+   "bundle": true,
+   "bytes": 14636,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "dfdc5651d4962f10f186bb0b497f9bbde53f1ad42531f2711327db57b03c43ea",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_e226.tar.gz"
+  },
+  "LPnetlib/lp_fit2p": {
+   "bundle": false,
+   "bytes": 142752,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "74118fcb6e9f139f7c2207b2cff33103d3c1dd02ad876ea6fe6c95c4d9eebe48",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_fit2p.tar.gz"
+  },
+  "LPnetlib/lp_greenbea": {
+   "bundle": false,
+   "bytes": 140455,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "0f41090f58a7cabc984d37fd2e82ad5b765429bd789750763d610d620ed22a83",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_greenbea.tar.gz"
+  },
+  "LPnetlib/lp_israel": {
+   "bundle": true,
+   "bytes": 10747,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "88946d6afd2c80bd198dd4f07ffba4c79d2c45f417f62846b00da6c6890b5de0",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_israel.tar.gz"
+  },
+  "LPnetlib/lp_kb2": {
+   "bundle": false,
+   "bytes": 3129,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "be9830588e66f2ddfd56a268a89a505cd444e873a4029c88b3864d2af6f5be7c",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_kb2.tar.gz"
+  },
+  "LPnetlib/lp_ken_07": {
+   "bundle": false,
+   "bytes": 48703,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "b1e6127c3aa64b80b32bcf3220592c1c335cc0cb31e51f1184b775865566dfc5",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_ken_07.tar.gz"
+  },
+  "LPnetlib/lp_ken_13": {
+   "bundle": false,
+   "bytes": 535432,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "54123b3d73348efc6f80d79bec47eb13d517d713970ad18c8a9a17e8c6af3e36",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_ken_13.tar.gz"
+  },
+  "LPnetlib/lp_maros_r7": {
+   "bundle": false,
+   "bytes": 541127,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "5777a7af944605e824509179eaa6f0e76071c77633b5e14d62268529bb1eeb9c",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_maros_r7.tar.gz"
+  },
+  "LPnetlib/lp_osa_07": {
+   "bundle": false,
+   "bytes": 533259,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "4ffa887b38f58f025815ba71c4d66c33e51d266a6d2296f3c39ae536623edeed",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_osa_07.tar.gz"
+  },
+  "LPnetlib/lp_osa_30": {
+   "bundle": false,
+   "bytes": 2191070,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "6343261a5c7470e75f816046a943432f0623381f108ff8eebe43bedd1ec2bf65",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_osa_30.tar.gz"
+  },
+  "LPnetlib/lp_pds_02": {
+   "bundle": false,
+   "bytes": 71399,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "6b997773dde4021bc4af84b71aef48aaa725203211781ab142bc3477f97ed10e",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_pds_02.tar.gz"
+  },
+  "LPnetlib/lp_pds_10": {
+   "bundle": false,
+   "bytes": 435466,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "5542e0221b84899d05bb24751e66c991df54abdd7456efeef30252fdc630ebc8",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_pds_10.tar.gz"
+  },
+  "LPnetlib/lp_perold": {
+   "bundle": false,
+   "bytes": 34870,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "b797d49fc5511498196a3bbf354a78d0f647b5fbbb87affcba35a6017747a45c",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_perold.tar.gz"
+  },
+  "LPnetlib/lp_pilot": {
+   "bundle": false,
+   "bytes": 207281,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "2be3043c00ad784968a0c908fefa128cc8e7d6a18a1c9977288be939a1ef27ee",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_pilot.tar.gz"
+  },
+  "LPnetlib/lp_pilot87": {
+   "bundle": false,
+   "bytes": 385230,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "520c923622369c71271575621d659db83d0665a6423697155e6956a3bbb82d7b",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_pilot87.tar.gz"
+  },
+  "LPnetlib/lp_qap8": {
+   "bundle": false,
+   "bytes": 24925,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "052142a5f120792d7a7f21ca12475fd1aed26f5ad0de21088d170debcf002c9f",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_qap8.tar.gz"
+  },
+  "LPnetlib/lp_sc105": {
+   "bundle": true,
+   "bytes": 2655,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "4908608ae6c7906d8e8fc5094de1bbdd6017b246ba51cd705312241c3d75bd69",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_sc105.tar.gz"
+  },
+  "LPnetlib/lp_sc50a": {
+   "bundle": true,
+   "bytes": 2018,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "0cf237fb2f53db7e4c9d07598fd93c6470c5c32e5b9b0c81b79c9ec021492001",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_sc50a.tar.gz"
+  },
+  "LPnetlib/lp_scfxm1": {
+   "bundle": true,
+   "bytes": 13265,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "1f0502ab4ad8e6350cee593bc05936fa72675aadf2720b5696a84c2798657511",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_scfxm1.tar.gz"
+  },
+  "LPnetlib/lp_share1b": {
+   "bundle": true,
+   "bytes": 6840,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "b000de31a76008b18b46420f0abd8d07c1857ca4ee4b6d4a3b856df4655d19dd",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_share1b.tar.gz"
+  },
+  "LPnetlib/lp_stocfor1": {
+   "bundle": true,
+   "bytes": 4067,
+   "family": "lp_netlib",
+   "licence": "CC-BY-4.0",
+   "sha256": "cf716e515d769f5fadc42a7d168e487fa6638cb8622c335af22264fd8da89af1",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/LPnetlib/lp_stocfor1.tar.gz"
+  },
+  "Mallya/lhr01": {
+   "bundle": false,
+   "bytes": 186355,
+   "family": "chemical_process",
+   "licence": "CC-BY-4.0",
+   "sha256": "b34d4a5c7a8f11d18151322b7ad12b5f14fdd6d1ceaaa4bd4e15ebf5082ad0c3",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/Mallya/lhr01.tar.gz"
+  },
+  "Mallya/lhr10": {
+   "bundle": false,
+   "bytes": 2148486,
+   "family": "chemical_process",
+   "licence": "CC-BY-4.0",
+   "sha256": "2be07cae779330801bd20b1733ca89121572f7863735ba3000c0ef060986c992",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/Mallya/lhr10.tar.gz"
+  },
+  "Mallya/lhr71c": {
+   "bundle": false,
+   "bytes": 10138276,
+   "family": "chemical_process",
+   "licence": "CC-BY-4.0",
+   "sha256": "25d6ab1905daf11fff65b898764acc690cebbafc9f6dc45684992c876ab985e6",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/Mallya/lhr71c.tar.gz"
+  },
+  "Rajat/rajat03": {
+   "bundle": false,
+   "bytes": 131367,
+   "family": "circuit",
+   "licence": "CC-BY-4.0",
+   "sha256": "cd687617ea4b49b50f7ff0aa2d8a978c0142c0fed8ff446a4c938ee23992d982",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/Rajat/rajat03.tar.gz"
+  },
+  "Rajat/rajat11": {
+   "bundle": true,
+   "bytes": 3870,
+   "family": "circuit",
+   "licence": "CC-BY-4.0",
+   "sha256": "3ea4eb61560074c9d701faa4ce879cd0876f53d9e966400986bdba29598b6f17",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/Rajat/rajat11.tar.gz"
+  },
+  "Rajat/rajat14": {
+   "bundle": true,
+   "bytes": 8853,
+   "family": "circuit",
+   "licence": "CC-BY-4.0",
+   "sha256": "b5e97367beb37eef9d62aac755f9314768afeaa80e9b514b83483851ce13b295",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/Rajat/rajat14.tar.gz"
+  },
+  "Rajat/rajat15": {
+   "bundle": false,
+   "bytes": 2955803,
+   "family": "circuit",
+   "licence": "CC-BY-4.0",
+   "sha256": "e01300ff5faa7a61c1a1ac9ae41e5866210d81f6e36f9972c40337bd0b638e8b",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/Rajat/rajat15.tar.gz"
+  },
+  "Rajat/rajat19": {
+   "bundle": true,
+   "bytes": 23468,
+   "family": "circuit",
+   "licence": "CC-BY-4.0",
+   "sha256": "7dbddf59286522f2d1dda8a3c582445e09da82186f55059e4658958aebcbd550",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/Rajat/rajat19.tar.gz"
+  },
+  "Sandia/ASIC_100ks": {
+   "bundle": false,
+   "bytes": 3570228,
+   "family": "circuit",
+   "licence": "CC-BY-4.0",
+   "sha256": "ff01aa75f3047325eb90c0278fdbbca3714c2a64962ca62b5f9e5f99de07d354",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/Sandia/ASIC_100ks.tar.gz"
+  },
+  "Sandia/oscil_dcop_01": {
+   "bundle": true,
+   "bytes": 9142,
+   "family": "circuit",
+   "licence": "CC-BY-4.0",
+   "sha256": "ead2e7322e5d821dfeb71f627d43bd749f2f412011f4a5b507eea1591c3c705e",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/Sandia/oscil_dcop_01.tar.gz"
+  },
+  "Shen/e40r0100": {
+   "bundle": false,
+   "bytes": 3224133,
+   "family": "cfd_pivoting",
+   "licence": "CC-BY-4.0",
+   "sha256": "0fb658d47d683b3789aaded43b83a6101ee4f1489cf160a87b7e6182c3464b56",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/Shen/e40r0100.tar.gz"
+  },
+  "Simon/raefsky3": {
+   "bundle": false,
+   "bytes": 12019976,
+   "family": "cfd_pivoting",
+   "licence": "CC-BY-4.0",
+   "sha256": "3dd1856a5a553179c9850ed9c3f389da83ebea3d265b0e47e7412f33942632e7",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/Simon/raefsky3.tar.gz"
+  },
+  "Simon/venkat01": {
+   "bundle": false,
+   "bytes": 19333789,
+   "family": "cfd_pivoting",
+   "licence": "CC-BY-4.0",
+   "sha256": "d27a084b932640eb1145673172704eeba02fa476f0903eb53447d56a0cc4f912",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/Simon/venkat01.tar.gz"
+  },
+  "TSOPF/TSOPF_FS_b39_c7": {
+   "bundle": false,
+   "bytes": 1254181,
+   "family": "power_opf",
+   "licence": "CC-BY-4.0",
+   "sha256": "b326f5b317acfb3ef65d4f513c68653604294ce4f2310af2f239ce51dc92dc15",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/TSOPF/TSOPF_FS_b39_c7.tar.gz"
+  },
+  "TSOPF/TSOPF_RS_b162_c1": {
+   "bundle": false,
+   "bytes": 1341323,
+   "family": "power_opf",
+   "licence": "CC-BY-4.0",
+   "sha256": "b170d97e6479b11d27fa59723575931ee3ff77fc3f2779074ffb2ae513aac084",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/TSOPF/TSOPF_RS_b162_c1.tar.gz"
+  },
+  "TSOPF/TSOPF_RS_b39_c7": {
+   "bundle": false,
+   "bytes": 752003,
+   "family": "power_opf",
+   "licence": "CC-BY-4.0",
+   "sha256": "78d83c27f7a914687d00074770011556194dbbb903b20b686ecc2b47f8eb38eb",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/TSOPF/TSOPF_RS_b39_c7.tar.gz"
+  },
+  "Vavasis/av41092": {
+   "bundle": false,
+   "bytes": 16637278,
+   "family": "hard_pivoting",
+   "licence": "CC-BY-4.0",
+   "sha256": "d459b7af04c5e49cfe822c3968f1e041cb0a250404cbb9508fc62115df1475fd",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/Vavasis/av41092.tar.gz"
+  },
+  "Wang/wang3": {
+   "bundle": false,
+   "bytes": 595794,
+   "family": "hard_pivoting",
+   "licence": "CC-BY-4.0",
+   "sha256": "8c97606ed6fe8c0a77d08c8e50eae1a48e379325a432d917b6f77dd21eccba57",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/Wang/wang3.tar.gz"
+  },
+  "Zhao/Zhao1": {
+   "bundle": false,
+   "bytes": 798915,
+   "family": "hard_pivoting",
+   "licence": "CC-BY-4.0",
+   "sha256": "c049bfee3de1e49e5cca380adaa23a15c4cf2c27e08e95e0ff5ab2dbd5f73dc2",
+   "source": "suitesparse",
+   "tier": "T2",
+   "url": "https://sparse.tamu.edu/MM/Zhao/Zhao1.tar.gz"
+  },
+  "Zitney/hydr1": {
+   "bundle": false,
+   "bytes": 167938,
+   "family": "chemical_process",
+   "licence": "CC-BY-4.0",
+   "sha256": "b686c1c2bc113dd2eae687a58c1e523a7c4becd3c7a7460e86fa818a721a7f9f",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/Zitney/hydr1.tar.gz"
+  },
+  "Zitney/radfr1": {
+   "bundle": true,
+   "bytes": 135895,
+   "family": "chemical_process",
+   "licence": "CC-BY-4.0",
+   "sha256": "d9d0fa125b8b557d72fb29fd994f727f417ceaad6c0837791b0785891d351617",
+   "source": "suitesparse",
+   "tier": "T0",
+   "url": "https://sparse.tamu.edu/MM/Zitney/radfr1.tar.gz"
+  },
+  "Zitney/rdist1": {
+   "bundle": false,
+   "bytes": 971657,
+   "family": "chemical_process",
+   "licence": "CC-BY-4.0",
+   "sha256": "b4c31d2d7b60141db2a559170f7bd7aa27881d7a88d4208f4683974a07699da7",
+   "source": "suitesparse",
+   "tier": "T1",
+   "url": "https://sparse.tamu.edu/MM/Zitney/rdist1.tar.gz"
+  },
+  "miplib/30n20b8": {
+   "bundle": false,
+   "bytes": 523719,
+   "family": "miplib",
+   "licence": "per-instance terms (collection page: CC-BY-SA-4.0); ShareAlike, so fetch-only",
+   "sha256": "61681c962ef830c2f958cb39bc03d6a1799f44158e5efeb97a1e6c3592f2ac40",
+   "source": "miplib2017",
+   "tier": "T2",
+   "url": "https://miplib.zib.de/WebData/instances/30n20b8.mps.gz"
+  },
+  "miplib/air05": {
+   "bundle": false,
+   "bytes": 208038,
+   "family": "miplib",
+   "licence": "per-instance terms (collection page: CC-BY-SA-4.0); ShareAlike, so fetch-only",
+   "sha256": "8e03d2b90834dc1fe15c908247fdd8baf76e208aa310508caa0734e5245692cc",
+   "source": "miplib2017",
+   "tier": "T1",
+   "url": "https://miplib.zib.de/WebData/instances/air05.mps.gz"
+  },
+  "miplib/gen-ip002": {
+   "bundle": false,
+   "bytes": 10577,
+   "family": "miplib",
+   "licence": "per-instance terms (collection page: CC-BY-SA-4.0); ShareAlike, so fetch-only",
+   "sha256": "cb37e723fa2187947981215bf9c8ba40d452984d7b9be3467e9f9d18f0343f78",
+   "source": "miplib2017",
+   "tier": "T1",
+   "url": "https://miplib.zib.de/WebData/instances/gen-ip002.mps.gz"
+  },
+  "miplib/neos-5052403-cygnet": {
+   "bundle": false,
+   "bytes": 14440631,
+   "family": "miplib",
+   "licence": "per-instance terms (collection page: CC-BY-SA-4.0); ShareAlike, so fetch-only",
+   "sha256": "eb42f79d34b6420b518e513734ebcb8ebcc67f6e0a54d1aee7f390e3b4eed554",
+   "source": "miplib2017",
+   "tier": "T2",
+   "url": "https://miplib.zib.de/WebData/instances/neos-5052403-cygnet.mps.gz"
+  },
+  "miplib/neos-911970": {
+   "bundle": false,
+   "bytes": 16586,
+   "family": "miplib",
+   "licence": "per-instance terms (collection page: CC-BY-SA-4.0); ShareAlike, so fetch-only",
+   "sha256": "cf9ad35ade0015d140f33ce83a593d76672c09fd8cc30c0539213be7e4a65ebb",
+   "source": "miplib2017",
+   "tier": "T1",
+   "url": "https://miplib.zib.de/WebData/instances/neos-911970.mps.gz"
+  },
+  "miplib/pk1": {
+   "bundle": false,
+   "bytes": 4005,
+   "family": "miplib",
+   "licence": "per-instance terms (collection page: CC-BY-SA-4.0); ShareAlike, so fetch-only",
+   "sha256": "6c64530538b254a8ae648f8f8f188847366ae52da560fdec0ad290c642973ba0",
+   "source": "miplib2017",
+   "tier": "T1",
+   "url": "https://miplib.zib.de/WebData/instances/pk1.mps.gz"
+  },
+  "miplib/qiu": {
+   "bundle": false,
+   "bytes": 17455,
+   "family": "miplib",
+   "licence": "per-instance terms (collection page: CC-BY-SA-4.0); ShareAlike, so fetch-only",
+   "sha256": "2670e7e9f5d1d29a4d1dc4a4c188a3dd71f28cfcf33a6bf4b6622e65395f9254",
+   "source": "miplib2017",
+   "tier": "T1",
+   "url": "https://miplib.zib.de/WebData/instances/qiu.mps.gz"
+  },
+  "mittelmann/ex10": {
+   "bundle": false,
+   "bytes": 4427438,
+   "family": "lp_mittelmann",
+   "licence": "no stated licence (unclear): fetch-only",
+   "sha256": "c6ef7ba5e1b4f57502993fcbbad4e9ba008c16e617c22562d1e08fb98406d89e",
+   "source": "mittelmann",
+   "tier": "T2",
+   "url": "https://plato.asu.edu/ftp/lptestset/ex10.mps.bz2"
+  },
+  "mittelmann/irish-electricity": {
+   "bundle": false,
+   "bytes": 1650055,
+   "family": "lp_mittelmann",
+   "licence": "no stated licence (unclear): fetch-only",
+   "sha256": "1c1c117d1fda3922e5aaff5cadb14581522f1b8b5dc6741cddc318cf1d9ae875",
+   "source": "mittelmann",
+   "tier": "T2",
+   "url": "https://plato.asu.edu/ftp/lptestset/irish-electricity.mps.bz2"
+  },
+  "mittelmann/qap15": {
+   "bundle": false,
+   "bytes": 282733,
+   "family": "lp_mittelmann",
+   "licence": "no stated licence (unclear): fetch-only",
+   "sha256": "edc084e9e3d8ccc5dd25f30c6593e6dbb00cba86c5e664c471d1de37ae28b68a",
+   "source": "mittelmann",
+   "tier": "T2",
+   "url": "https://plato.asu.edu/ftp/lptestset/qap15.mps.bz2"
+  }
+ },
+ "version": 1
+}

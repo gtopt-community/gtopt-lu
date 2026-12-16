@@ -1,0 +1,1064 @@
+{
+ "version": 1,
+ "description": "Rectangular (least-squares / minimum-norm / rank / basis / null-space) cases of gtlu_bench_lsq, kind lsq. Generated cases are always there; real cases read ${GTLU_REAL_MATRICES_DIR} (the extraction staging dir) and are skipped when it is unset. Shape: tall (m >= n) or wide. Results are private (never committed).",
+ "matrices": [
+  {
+   "name": "gen/lauchli10_1e-3",
+   "tier": "T0",
+   "family": "lauchli",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "normal_lu",
+    "augmented_lu",
+    "peters_wilkinson"
+   ],
+   "generator": {
+    "name": "lauchli",
+    "size": 10,
+    "param": 0.001
+   },
+   "m": 11,
+   "n": 10
+  },
+  {
+   "name": "gen/random_tall30",
+   "tier": "T0",
+   "family": "random",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "normal_lu",
+    "augmented_lu",
+    "peters_wilkinson"
+   ],
+   "generator": {
+    "name": "random_tall",
+    "size": 30,
+    "seed": 1
+   },
+   "m": 60,
+   "n": 30
+  },
+  {
+   "name": "gen/se40",
+   "tier": "T0",
+   "family": "state_estimation",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "normal_lu",
+    "augmented_lu",
+    "peters_wilkinson"
+   ],
+   "generator": {
+    "name": "se",
+    "size": 40,
+    "seed": 2
+   }
+  },
+  {
+   "name": "gen/random_wide20",
+   "tier": "T0",
+   "family": "random",
+   "kind": "lsq",
+   "shape": "wide",
+   "task": "min_norm",
+   "factor": "qr",
+   "generator": {
+    "name": "random_wide",
+    "size": 20,
+    "seed": 3
+   },
+   "m": 20,
+   "n": 40
+  },
+  {
+   "name": "gen/dupcol20_rank",
+   "tier": "T0",
+   "family": "rank_deficient",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "rank",
+   "factor": "rect_lu",
+   "generator": {
+    "name": "dupcol",
+    "size": 20,
+    "seed": 4
+   },
+   "m": 40,
+   "n": 20
+  },
+  {
+   "name": "gen/dupcol20_null",
+   "tier": "T0",
+   "family": "rank_deficient",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "null_space",
+   "factor": "rect_lu",
+   "generator": {
+    "name": "dupcol",
+    "size": 20,
+    "seed": 4
+   },
+   "m": 40,
+   "n": 20
+  },
+  {
+   "name": "gen/se400",
+   "tier": "T1",
+   "family": "state_estimation",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "normal_lu",
+    "augmented_lu",
+    "peters_wilkinson"
+   ],
+   "generator": {
+    "name": "se",
+    "size": 400,
+    "seed": 2
+   }
+  },
+  {
+   "name": "gen/incidence400",
+   "tier": "T1",
+   "family": "incidence",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "normal_lu",
+    "augmented_lu",
+    "peters_wilkinson"
+   ],
+   "generator": {
+    "name": "incidence",
+    "size": 400,
+    "seed": 2
+   }
+  },
+  {
+   "name": "gen/branch_flow400",
+   "tier": "T1",
+   "family": "b_ptdf",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "normal_lu",
+    "augmented_lu",
+    "peters_wilkinson"
+   ],
+   "generator": {
+    "name": "branch_flow",
+    "size": 400,
+    "seed": 2
+   }
+  },
+  {
+   "name": "gen/se_tie400_1e-5",
+   "tier": "T1",
+   "family": "weak_tie",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "normal_lu",
+    "augmented_lu",
+    "peters_wilkinson"
+   ],
+   "generator": {
+    "name": "se_tie",
+    "size": 400,
+    "seed": 2,
+    "param": 1e-05
+   }
+  },
+  {
+   "name": "gen/lauchli50_1e-6",
+   "tier": "T1",
+   "family": "lauchli",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "normal_lu",
+    "augmented_lu",
+    "peters_wilkinson"
+   ],
+   "generator": {
+    "name": "lauchli",
+    "size": 50,
+    "param": 1e-06
+   }
+  },
+  {
+   "name": "real/peru se",
+   "tier": "T1",
+   "family": "state_estimation",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "peters_wilkinson"
+   ],
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/peru/peru_coes_mrfo_2026/network/peru_coes_mrfo_2026_stage001_Bbus_pu.mtx",
+    "build": "se"
+   }
+  },
+  {
+   "name": "real/uc_small [A|I] basis",
+   "tier": "T1",
+   "family": "lp",
+   "kind": "lsq",
+   "shape": "wide",
+   "task": "basis_select",
+   "factor": "rect_lu",
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/src/lp/uc_small.mps",
+    "build": "lp",
+    "slacks": true
+   }
+  },
+  {
+   "name": "real/bolivia se",
+   "tier": "T2",
+   "family": "state_estimation",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "peters_wilkinson"
+   ],
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/bolivia/bolivia_sin_2026_sddp/network/bolivia_sin_2026_sddp_stage001_Bbus_pu.mtx",
+    "build": "se"
+   }
+  },
+  {
+   "name": "real/bolivia incidence rank",
+   "tier": "T2",
+   "family": "incidence",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "rank",
+   "factor": "rect_lu",
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/bolivia/bolivia_sin_2026_sddp/network/bolivia_sin_2026_sddp_stage001_Bbus_pu.mtx",
+    "build": "incidence"
+   }
+  },
+  {
+   "name": "real/bolivia branch_flow",
+   "tier": "T2",
+   "family": "b_ptdf",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "peters_wilkinson"
+   ],
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/bolivia/bolivia_sin_2026_sddp/network/bolivia_sin_2026_sddp_stage001_Bbus_pu.mtx",
+    "build": "branch_flow"
+   }
+  },
+  {
+   "name": "real/bolivia Bred stacked",
+   "tier": "T2",
+   "family": "stacked",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "normal_lu",
+    "augmented_lu",
+    "peters_wilkinson"
+   ],
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/bolivia/bolivia_sin_2026_sddp/network/bolivia_sin_2026_sddp_stage001_Bred_pu.mtx",
+    "build": "stacked"
+   },
+   "noise": true
+  },
+  {
+   "name": "real/guatemala se",
+   "tier": "T2",
+   "family": "state_estimation",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "peters_wilkinson"
+   ],
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/guatemala/guatemala_sddp_plp_2025-2026/network/guatemala_sddp_plp_2025-2026_stage001_Bbus_pu.mtx",
+    "build": "se"
+   }
+  },
+  {
+   "name": "real/guatemala incidence rank",
+   "tier": "T2",
+   "family": "incidence",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "rank",
+   "factor": "rect_lu",
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/guatemala/guatemala_sddp_plp_2025-2026/network/guatemala_sddp_plp_2025-2026_stage001_Bbus_pu.mtx",
+    "build": "incidence"
+   }
+  },
+  {
+   "name": "real/guatemala branch_flow",
+   "tier": "T2",
+   "family": "b_ptdf",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "peters_wilkinson"
+   ],
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/guatemala/guatemala_sddp_plp_2025-2026/network/guatemala_sddp_plp_2025-2026_stage001_Bbus_pu.mtx",
+    "build": "branch_flow"
+   }
+  },
+  {
+   "name": "real/guatemala Bred stacked",
+   "tier": "T2",
+   "family": "stacked",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "normal_lu",
+    "augmented_lu",
+    "peters_wilkinson"
+   ],
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/guatemala/guatemala_sddp_plp_2025-2026/network/guatemala_sddp_plp_2025-2026_stage001_Bred_pu.mtx",
+    "build": "stacked"
+   },
+   "noise": true
+  },
+  {
+   "name": "real/pet27 se",
+   "tier": "T2",
+   "family": "state_estimation",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "peters_wilkinson"
+   ],
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/pet27/pet27_e01/network/pet27_e01_stage001_Bbus_pu.mtx",
+    "build": "se"
+   }
+  },
+  {
+   "name": "real/pet27 incidence rank",
+   "tier": "T2",
+   "family": "incidence",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "rank",
+   "factor": "rect_lu",
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/pet27/pet27_e01/network/pet27_e01_stage001_Bbus_pu.mtx",
+    "build": "incidence"
+   }
+  },
+  {
+   "name": "real/pet27 branch_flow",
+   "tier": "T2",
+   "family": "b_ptdf",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "peters_wilkinson"
+   ],
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/pet27/pet27_e01/network/pet27_e01_stage001_Bbus_pu.mtx",
+    "build": "branch_flow"
+   }
+  },
+  {
+   "name": "real/pet27 Bred stacked",
+   "tier": "T2",
+   "family": "stacked",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "normal_lu",
+    "augmented_lu",
+    "peters_wilkinson"
+   ],
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/pet27/pet27_e01/network/pet27_e01_stage001_Bred_pu.mtx",
+    "build": "stacked"
+   },
+   "noise": true
+  },
+  {
+   "name": "real/plp_2y se",
+   "tier": "T2",
+   "family": "state_estimation",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "peters_wilkinson"
+   ],
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/plp/plp_2y/network/plp_2y_stage001_Bbus_pu.mtx",
+    "build": "se"
+   }
+  },
+  {
+   "name": "real/plp_2y incidence rank",
+   "tier": "T2",
+   "family": "incidence",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "rank",
+   "factor": "rect_lu",
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/plp/plp_2y/network/plp_2y_stage001_Bbus_pu.mtx",
+    "build": "incidence"
+   }
+  },
+  {
+   "name": "real/plp_2y branch_flow",
+   "tier": "T2",
+   "family": "b_ptdf",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "peters_wilkinson"
+   ],
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/plp/plp_2y/network/plp_2y_stage001_Bbus_pu.mtx",
+    "build": "branch_flow"
+   }
+  },
+  {
+   "name": "real/plp_2y Bred stacked",
+   "tier": "T2",
+   "family": "stacked",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "normal_lu",
+    "augmented_lu",
+    "peters_wilkinson"
+   ],
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/plp/plp_2y/network/plp_2y_stage001_Bred_pu.mtx",
+    "build": "stacked"
+   },
+   "noise": true
+  },
+  {
+   "name": "real/plp_5y se",
+   "tier": "T2",
+   "family": "state_estimation",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "peters_wilkinson"
+   ],
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/plp/plp_5y/network/plp_5y_stage001_Bbus_pu.mtx",
+    "build": "se"
+   }
+  },
+  {
+   "name": "real/plp_5y incidence rank",
+   "tier": "T2",
+   "family": "incidence",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "rank",
+   "factor": "rect_lu",
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/plp/plp_5y/network/plp_5y_stage001_Bbus_pu.mtx",
+    "build": "incidence"
+   }
+  },
+  {
+   "name": "real/plp_5y branch_flow",
+   "tier": "T2",
+   "family": "b_ptdf",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "peters_wilkinson"
+   ],
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/plp/plp_5y/network/plp_5y_stage001_Bbus_pu.mtx",
+    "build": "branch_flow"
+   }
+  },
+  {
+   "name": "real/plp_5y Bred stacked",
+   "tier": "T2",
+   "family": "stacked",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "normal_lu",
+    "augmented_lu",
+    "peters_wilkinson"
+   ],
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/plp/plp_5y/network/plp_5y_stage001_Bred_pu.mtx",
+    "build": "stacked"
+   },
+   "noise": true
+  },
+  {
+   "name": "real/plp_23y se",
+   "tier": "T2",
+   "family": "state_estimation",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "peters_wilkinson"
+   ],
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/plp/plp_23y/network/plp_23y_stage001_Bbus_pu.mtx",
+    "build": "se"
+   }
+  },
+  {
+   "name": "real/plp_23y incidence rank",
+   "tier": "T2",
+   "family": "incidence",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "rank",
+   "factor": "rect_lu",
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/plp/plp_23y/network/plp_23y_stage001_Bbus_pu.mtx",
+    "build": "incidence"
+   }
+  },
+  {
+   "name": "real/plp_23y branch_flow",
+   "tier": "T2",
+   "family": "b_ptdf",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "peters_wilkinson"
+   ],
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/plp/plp_23y/network/plp_23y_stage001_Bbus_pu.mtx",
+    "build": "branch_flow"
+   }
+  },
+  {
+   "name": "real/plp_23y Bred stacked",
+   "tier": "T2",
+   "family": "stacked",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "normal_lu",
+    "augmented_lu",
+    "peters_wilkinson"
+   ],
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/plp/plp_23y/network/plp_23y_stage001_Bred_pu.mtx",
+    "build": "stacked"
+   },
+   "noise": true
+  },
+  {
+   "name": "real/peru incidence rank",
+   "tier": "T2",
+   "family": "incidence",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "rank",
+   "factor": "rect_lu",
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/peru/peru_coes_mrfo_2026/network/peru_coes_mrfo_2026_stage001_Bbus_pu.mtx",
+    "build": "incidence"
+   }
+  },
+  {
+   "name": "real/peru branch_flow",
+   "tier": "T2",
+   "family": "b_ptdf",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "peters_wilkinson"
+   ],
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/peru/peru_coes_mrfo_2026/network/peru_coes_mrfo_2026_stage001_Bbus_pu.mtx",
+    "build": "branch_flow"
+   }
+  },
+  {
+   "name": "real/peru Bred stacked",
+   "tier": "T2",
+   "family": "stacked",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "normal_lu",
+    "augmented_lu",
+    "peters_wilkinson"
+   ],
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/peru/peru_coes_mrfo_2026/network/peru_coes_mrfo_2026_stage001_Bred_pu.mtx",
+    "build": "stacked"
+   },
+   "noise": true
+  },
+  {
+   "name": "real/uc_small [A] rank",
+   "tier": "T2",
+   "family": "lp",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "rank",
+   "factor": "rect_lu",
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/src/lp/uc_small.mps",
+    "build": "lp",
+    "slacks": false
+   }
+  },
+  {
+   "name": "real/uc_small [A] null",
+   "tier": "T2",
+   "family": "lp",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "null_space",
+   "factor": "rect_lu",
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/src/lp/uc_small.mps",
+    "build": "lp",
+    "slacks": false
+   }
+  },
+  {
+   "name": "real/uc_small [A] min_norm",
+   "tier": "T2",
+   "family": "lp",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "min_norm",
+   "factor": "qr",
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/src/lp/uc_small.mps",
+    "build": "lp",
+    "slacks": false
+   }
+  },
+  {
+   "name": "real/ieee_24b_tep [A|I] basis",
+   "tier": "T2",
+   "family": "lp",
+   "kind": "lsq",
+   "shape": "wide",
+   "task": "basis_select",
+   "factor": "rect_lu",
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/src/lp/ieee_24b_tep.mps",
+    "build": "lp",
+    "slacks": true
+   }
+  },
+  {
+   "name": "real/ieee_24b_tep [A] rank",
+   "tier": "T2",
+   "family": "lp",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "rank",
+   "factor": "rect_lu",
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/src/lp/ieee_24b_tep.mps",
+    "build": "lp",
+    "slacks": false
+   }
+  },
+  {
+   "name": "real/ieee_24b_tep [A] null",
+   "tier": "T2",
+   "family": "lp",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "null_space",
+   "factor": "rect_lu",
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/src/lp/ieee_24b_tep.mps",
+    "build": "lp",
+    "slacks": false
+   }
+  },
+  {
+   "name": "real/ieee_24b_tep [A] min_norm",
+   "tier": "T2",
+   "family": "lp",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "min_norm",
+   "factor": "qr",
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/src/lp/ieee_24b_tep.mps",
+    "build": "lp",
+    "slacks": false
+   }
+  },
+  {
+   "name": "real/ieee_9b [A|I] basis",
+   "tier": "T2",
+   "family": "lp",
+   "kind": "lsq",
+   "shape": "wide",
+   "task": "basis_select",
+   "factor": "rect_lu",
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/src/lp/ieee_9b.mps",
+    "build": "lp",
+    "slacks": true
+   }
+  },
+  {
+   "name": "real/ieee_9b [A] rank",
+   "tier": "T2",
+   "family": "lp",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "rank",
+   "factor": "rect_lu",
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/src/lp/ieee_9b.mps",
+    "build": "lp",
+    "slacks": false
+   }
+  },
+  {
+   "name": "real/ieee_9b [A] null",
+   "tier": "T2",
+   "family": "lp",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "null_space",
+   "factor": "rect_lu",
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/src/lp/ieee_9b.mps",
+    "build": "lp",
+    "slacks": false
+   }
+  },
+  {
+   "name": "real/ieee_9b [A] min_norm",
+   "tier": "T2",
+   "family": "lp",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "min_norm",
+   "factor": "qr",
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/src/lp/ieee_9b.mps",
+    "build": "lp",
+    "slacks": false
+   }
+  },
+  {
+   "name": "real/uc_daily_breaks [A|I] basis",
+   "tier": "T2",
+   "family": "lp",
+   "kind": "lsq",
+   "shape": "wide",
+   "task": "basis_select",
+   "factor": "rect_lu",
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/src/lp/uc_daily_breaks.mps",
+    "build": "lp",
+    "slacks": true
+   }
+  },
+  {
+   "name": "real/uc_daily_breaks [A] rank",
+   "tier": "T2",
+   "family": "lp",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "rank",
+   "factor": "rect_lu",
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/src/lp/uc_daily_breaks.mps",
+    "build": "lp",
+    "slacks": false
+   }
+  },
+  {
+   "name": "real/uc_daily_breaks [A] null",
+   "tier": "T2",
+   "family": "lp",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "null_space",
+   "factor": "rect_lu",
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/src/lp/uc_daily_breaks.mps",
+    "build": "lp",
+    "slacks": false
+   }
+  },
+  {
+   "name": "real/uc_daily_breaks [A] min_norm",
+   "tier": "T2",
+   "family": "lp",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "min_norm",
+   "factor": "qr",
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/src/lp/uc_daily_breaks.mps",
+    "build": "lp",
+    "slacks": false
+   }
+  },
+  {
+   "name": "real/ieee_14b [A|I] basis",
+   "tier": "T2",
+   "family": "lp",
+   "kind": "lsq",
+   "shape": "wide",
+   "task": "basis_select",
+   "factor": "rect_lu",
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/src/lp/ieee_14b.mps",
+    "build": "lp",
+    "slacks": true
+   }
+  },
+  {
+   "name": "real/ieee_14b [A] rank",
+   "tier": "T2",
+   "family": "lp",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "rank",
+   "factor": "rect_lu",
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/src/lp/ieee_14b.mps",
+    "build": "lp",
+    "slacks": false
+   }
+  },
+  {
+   "name": "real/ieee_14b [A] null",
+   "tier": "T2",
+   "family": "lp",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "null_space",
+   "factor": "rect_lu",
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/src/lp/ieee_14b.mps",
+    "build": "lp",
+    "slacks": false
+   }
+  },
+  {
+   "name": "real/ieee_14b [A] min_norm",
+   "tier": "T2",
+   "family": "lp",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "min_norm",
+   "factor": "qr",
+   "source": {
+    "path": "${GTLU_REAL_MATRICES_DIR}/src/lp/ieee_14b.mps",
+    "build": "lp",
+    "slacks": false
+   }
+  },
+  {
+   "name": "gen/dupcol200_lsq",
+   "tier": "T2",
+   "family": "rank_deficient",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "peters_wilkinson"
+   ],
+   "generator": {
+    "name": "dupcol",
+    "size": 200,
+    "seed": 5
+   }
+  },
+  {
+   "name": "gen/duprow100_min_norm",
+   "tier": "T2",
+   "family": "rank_deficient",
+   "kind": "lsq",
+   "shape": "wide",
+   "task": "min_norm",
+   "factor": "qr",
+   "generator": {
+    "name": "duprow",
+    "size": 100,
+    "seed": 5
+   }
+  },
+  {
+   "name": "gen/se400_noise",
+   "tier": "T2",
+   "family": "state_estimation",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "normal_lu",
+    "augmented_lu",
+    "peters_wilkinson"
+   ],
+   "generator": {
+    "name": "se",
+    "size": 400,
+    "seed": 7
+   },
+   "noise": true
+  },
+  {
+   "name": "gen/se_tie400_1e-3_noise",
+   "tier": "T2",
+   "family": "weak_tie",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "normal_lu",
+    "augmented_lu",
+    "peters_wilkinson"
+   ],
+   "generator": {
+    "name": "se_tie",
+    "size": 400,
+    "seed": 7,
+    "param": 0.001
+   },
+   "noise": true
+  },
+  {
+   "name": "gen/lauchli20_1e-4_noise",
+   "tier": "T2",
+   "family": "lauchli",
+   "kind": "lsq",
+   "shape": "tall",
+   "task": "lsq",
+   "factor": [
+    "qr",
+    "csne",
+    "normal_lu",
+    "augmented_lu",
+    "peters_wilkinson"
+   ],
+   "generator": {
+    "name": "lauchli",
+    "size": 20,
+    "param": 0.0001
+   },
+   "noise": true
+  }
+ ]
+}

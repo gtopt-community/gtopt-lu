@@ -1,0 +1,13 @@
+{
+  "comment": "Eigen benchmark cases for tools/eig_bench.py. kind: eig (E = I) or geig (descriptor pencil J x = lambda E x). shifts: [re, im] pairs; nev: eigenvalues per shift; abscissa: omega_max of the rightmost-eigenvalue search (omitted = none).",
+  "cases": [
+    {"name": "kundur", "tier": "T1", "kind": "geig", "source": "Kundur 1994, Example 12.6",
+     "shifts": [[0.0, 3.4], [0.0, 6.9]], "nev": 6, "abscissa": 12.0},
+    {"name": "wscc9", "tier": "T1", "kind": "geig", "source": "Anderson & Fouad 2003, Sauer & Pai 1998",
+     "shifts": [[0.0, 8.0], [0.0, 13.0]], "nev": 4, "abscissa": 16.0},
+    {"name": "kundur_x10", "tier": "T2", "kind": "geig", "source": "10 tied copies of Kundur (stand-in for the CEN SEN pencils)",
+     "shifts": [[0.0, 3.4], [0.0, 6.9]], "nev": 8, "abscissa": 12.0},
+    {"name": "kundur_x100", "tier": "T2", "kind": "geig", "source": "100 tied copies of Kundur",
+     "shifts": [[0.0, 3.4], [0.0, 6.9]], "nev": 8, "abscissa": 12.0}
+  ]
+}

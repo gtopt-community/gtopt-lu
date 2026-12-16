@@ -1,0 +1,5138 @@
+{
+ "version": 1,
+ "description": "Provisional gtlu_bench suite: generated, synthetic, singular, gallery, random and Kronecker cases (made on the fly) and the SuiteSparse power matrices of tools/get_lu_test_matrices.sh (skipped when GTLU_TEST_MATRICES_DIR is unset). The real-case bundle adds its own index in the same format (docs/benchmarks.md).",
+ "matrices": [
+  {
+   "name": "gal/kms5x",
+   "tier": "T2",
+   "family": "gallery",
+   "kind": "gallery",
+   "gallery": {
+    "name": "kms",
+    "n": 5
+   }
+  },
+  {
+   "name": "gal/lehmer6x",
+   "tier": "T2",
+   "family": "gallery",
+   "kind": "gallery",
+   "gallery": {
+    "name": "lehmer",
+    "n": 6
+   }
+  },
+  {
+   "name": "gen/grid20",
+   "tier": "T0",
+   "family": "convection_diffusion",
+   "generator": {
+    "name": "grid",
+    "size": 20,
+    "seed": 1
+   }
+  },
+  {
+   "name": "gen/tridiag200",
+   "tier": "T0",
+   "family": "tridiagonal",
+   "generator": {
+    "name": "tridiag",
+    "size": 200,
+    "seed": 1
+   }
+  },
+  {
+   "name": "gen/random300",
+   "tier": "T0",
+   "family": "random_dominant",
+   "generator": {
+    "name": "random",
+    "size": 300,
+    "seed": 1
+   }
+  },
+  {
+   "name": "gen/arrow100",
+   "tier": "T0",
+   "family": "arrow",
+   "generator": {
+    "name": "arrow",
+    "size": 100,
+    "seed": 1
+   }
+  },
+  {
+   "name": "gen/ring_jacobian60",
+   "tier": "T0",
+   "family": "ring_jacobian",
+   "generator": {
+    "name": "ring_jacobian",
+    "size": 60,
+    "seed": 1
+   }
+  },
+  {
+   "name": "gen/saddle80",
+   "tier": "T0",
+   "family": "kkt",
+   "generator": {
+    "name": "saddle",
+    "size": 80,
+    "seed": 1
+   }
+  },
+  {
+   "name": "gen/block_pairs40",
+   "tier": "T0",
+   "family": "block_pairs",
+   "generator": {
+    "name": "block_pairs",
+    "size": 40,
+    "seed": 1
+   }
+  },
+  {
+   "name": "ss/bcspwr01",
+   "tier": "T1",
+   "family": "power_network",
+   "kind": "literature",
+   "path": "${GTLU_TEST_MATRICES_DIR}/bcspwr01/bcspwr01/bcspwr01.mtx"
+  },
+  {
+   "name": "ss/bcspwr02",
+   "tier": "T1",
+   "family": "power_network",
+   "kind": "literature",
+   "path": "${GTLU_TEST_MATRICES_DIR}/bcspwr02/bcspwr02/bcspwr02.mtx"
+  },
+  {
+   "name": "ss/bcspwr03",
+   "tier": "T1",
+   "family": "power_network",
+   "kind": "literature",
+   "path": "${GTLU_TEST_MATRICES_DIR}/bcspwr03/bcspwr03/bcspwr03.mtx"
+  },
+  {
+   "name": "ss/bcspwr04",
+   "tier": "T1",
+   "family": "power_network",
+   "kind": "literature",
+   "path": "${GTLU_TEST_MATRICES_DIR}/bcspwr04/bcspwr04/bcspwr04.mtx"
+  },
+  {
+   "name": "ss/bcspwr05",
+   "tier": "T1",
+   "family": "power_network",
+   "kind": "literature",
+   "path": "${GTLU_TEST_MATRICES_DIR}/bcspwr05/bcspwr05/bcspwr05.mtx"
+  },
+  {
+   "name": "ss/bcspwr06",
+   "tier": "T1",
+   "family": "power_network",
+   "kind": "literature",
+   "path": "${GTLU_TEST_MATRICES_DIR}/bcspwr06/bcspwr06/bcspwr06.mtx"
+  },
+  {
+   "name": "ss/bcspwr07",
+   "tier": "T1",
+   "family": "power_network",
+   "kind": "literature",
+   "path": "${GTLU_TEST_MATRICES_DIR}/bcspwr07/bcspwr07/bcspwr07.mtx"
+  },
+  {
+   "name": "ss/bcspwr08",
+   "tier": "T1",
+   "family": "power_network",
+   "kind": "literature",
+   "path": "${GTLU_TEST_MATRICES_DIR}/bcspwr08/bcspwr08/bcspwr08.mtx"
+  },
+  {
+   "name": "ss/bcspwr09",
+   "tier": "T1",
+   "family": "power_network",
+   "kind": "literature",
+   "path": "${GTLU_TEST_MATRICES_DIR}/bcspwr09/bcspwr09/bcspwr09.mtx"
+  },
+  {
+   "name": "ss/bcspwr10",
+   "tier": "T1",
+   "family": "power_network",
+   "kind": "literature",
+   "path": "${GTLU_TEST_MATRICES_DIR}/bcspwr10/bcspwr10/bcspwr10.mtx"
+  },
+  {
+   "name": "ss/TSOPF_FS_b9_c1",
+   "tier": "T1",
+   "family": "opf",
+   "kind": "kkt",
+   "path": "${GTLU_TEST_MATRICES_DIR}/TSOPF_FS_b9_c1/TSOPF_FS_b9_c1/TSOPF_FS_b9_c1.mtx"
+  },
+  {
+   "name": "ss/TSOPF_RS_b9_c6",
+   "tier": "T2",
+   "family": "opf",
+   "kind": "kkt",
+   "path": "${GTLU_TEST_MATRICES_DIR}/TSOPF_RS_b9_c6/TSOPF_RS_b9_c6/TSOPF_RS_b9_c6.mtx"
+  },
+  {
+   "name": "ss/TSOPF_FS_b9_c6",
+   "tier": "T2",
+   "family": "opf",
+   "kind": "kkt",
+   "path": "${GTLU_TEST_MATRICES_DIR}/TSOPF_FS_b9_c6/TSOPF_FS_b9_c6/TSOPF_FS_b9_c6.mtx"
+  },
+  {
+   "name": "syn/grid20~values_noise:1e-06",
+   "tier": "T0",
+   "base": "gen/grid20",
+   "transform": "values_noise",
+   "level": 1e-06,
+   "seed": 1
+  },
+  {
+   "name": "syn/tridiag200~bad_scaling:2",
+   "tier": "T0",
+   "base": "gen/tridiag200",
+   "transform": "bad_scaling",
+   "level": 2,
+   "seed": 1
+  },
+  {
+   "name": "syn/random300~rhs-noise:1e-08",
+   "tier": "T0",
+   "base": "gen/random300",
+   "transform": "rhs-noise",
+   "level": 1e-08,
+   "seed": 1
+  },
+  {
+   "name": "syn/ring_jacobian60~values+rhs-noise:1e-08,1e-08",
+   "tier": "T0",
+   "base": "gen/ring_jacobian60",
+   "transform": "values+rhs-noise",
+   "level": 1e-08,
+   "seed": 1,
+   "level_b": 1e-08
+  },
+  {
+   "name": "syn/tridiag200~lsq-normal_lu:0.5",
+   "tier": "T0",
+   "base": "gen/tridiag200",
+   "transform": "lsq-normal_lu",
+   "level": 0.5,
+   "seed": 1
+  },
+  {
+   "name": "syn/grid20~lsq-augmented_lu:0.5",
+   "tier": "T0",
+   "base": "gen/grid20",
+   "transform": "lsq-augmented_lu",
+   "level": 0.5,
+   "seed": 1
+  },
+  {
+   "name": "syn/bcspwr06~values_noise:1e-10",
+   "tier": "T1",
+   "base": "ss/bcspwr06",
+   "transform": "values_noise",
+   "level": 1e-10,
+   "seed": 1
+  },
+  {
+   "name": "syn/bcspwr06~values_noise:1e-06",
+   "tier": "T1",
+   "base": "ss/bcspwr06",
+   "transform": "values_noise",
+   "level": 1e-06,
+   "seed": 1
+  },
+  {
+   "name": "syn/bcspwr06~bad_scaling:2",
+   "tier": "T1",
+   "base": "ss/bcspwr06",
+   "transform": "bad_scaling",
+   "level": 2,
+   "seed": 1
+  },
+  {
+   "name": "syn/bcspwr06~rhs-noise:1e-12",
+   "tier": "T1",
+   "base": "ss/bcspwr06",
+   "transform": "rhs-noise",
+   "level": 1e-12,
+   "seed": 1
+  },
+  {
+   "name": "syn/bcspwr06~rhs-noise:1e-08",
+   "tier": "T1",
+   "base": "ss/bcspwr06",
+   "transform": "rhs-noise",
+   "level": 1e-08,
+   "seed": 1
+  },
+  {
+   "name": "syn/bcspwr06~values+rhs-noise:1e-12,1e-12",
+   "tier": "T1",
+   "base": "ss/bcspwr06",
+   "transform": "values+rhs-noise",
+   "level": 1e-12,
+   "seed": 1,
+   "level_b": 1e-12
+  },
+  {
+   "name": "syn/bcspwr06~values+rhs-noise:1e-08,1e-08",
+   "tier": "T1",
+   "base": "ss/bcspwr06",
+   "transform": "values+rhs-noise",
+   "level": 1e-08,
+   "seed": 1,
+   "level_b": 1e-08
+  },
+  {
+   "name": "syn/bcspwr06~values+rhs-noise:1e-12,1e-08",
+   "tier": "T1",
+   "base": "ss/bcspwr06",
+   "transform": "values+rhs-noise",
+   "level": 1e-12,
+   "seed": 1,
+   "level_b": 1e-08
+  },
+  {
+   "name": "syn/TSOPF_FS_b9_c1~values_noise:1e-10",
+   "tier": "T1",
+   "base": "ss/TSOPF_FS_b9_c1",
+   "transform": "values_noise",
+   "level": 1e-10,
+   "seed": 1
+  },
+  {
+   "name": "syn/TSOPF_FS_b9_c1~values_noise:1e-06",
+   "tier": "T1",
+   "base": "ss/TSOPF_FS_b9_c1",
+   "transform": "values_noise",
+   "level": 1e-06,
+   "seed": 1
+  },
+  {
+   "name": "syn/TSOPF_FS_b9_c1~bad_scaling:2",
+   "tier": "T1",
+   "base": "ss/TSOPF_FS_b9_c1",
+   "transform": "bad_scaling",
+   "level": 2,
+   "seed": 1
+  },
+  {
+   "name": "syn/TSOPF_FS_b9_c1~rhs-noise:1e-12",
+   "tier": "T1",
+   "base": "ss/TSOPF_FS_b9_c1",
+   "transform": "rhs-noise",
+   "level": 1e-12,
+   "seed": 1
+  },
+  {
+   "name": "syn/TSOPF_FS_b9_c1~rhs-noise:1e-08",
+   "tier": "T1",
+   "base": "ss/TSOPF_FS_b9_c1",
+   "transform": "rhs-noise",
+   "level": 1e-08,
+   "seed": 1
+  },
+  {
+   "name": "syn/TSOPF_FS_b9_c1~values+rhs-noise:1e-12,1e-12",
+   "tier": "T1",
+   "base": "ss/TSOPF_FS_b9_c1",
+   "transform": "values+rhs-noise",
+   "level": 1e-12,
+   "seed": 1,
+   "level_b": 1e-12
+  },
+  {
+   "name": "syn/TSOPF_FS_b9_c1~values+rhs-noise:1e-08,1e-08",
+   "tier": "T1",
+   "base": "ss/TSOPF_FS_b9_c1",
+   "transform": "values+rhs-noise",
+   "level": 1e-08,
+   "seed": 1,
+   "level_b": 1e-08
+  },
+  {
+   "name": "syn/TSOPF_FS_b9_c1~values+rhs-noise:1e-12,1e-08",
+   "tier": "T1",
+   "base": "ss/TSOPF_FS_b9_c1",
+   "transform": "values+rhs-noise",
+   "level": 1e-12,
+   "seed": 1,
+   "level_b": 1e-08
+  },
+  {
+   "name": "syn/bcspwr06~lsq-normal_lu:0.3",
+   "tier": "T1",
+   "base": "ss/bcspwr06",
+   "transform": "lsq-normal_lu",
+   "level": 0.3,
+   "seed": 1
+  },
+  {
+   "name": "syn/bcspwr06~lsq-augmented_lu:0.3",
+   "tier": "T1",
+   "base": "ss/bcspwr06",
+   "transform": "lsq-augmented_lu",
+   "level": 0.3,
+   "seed": 1
+  },
+  {
+   "name": "syn/grid20~values_noise:0.001",
+   "tier": "T2",
+   "base": "gen/grid20",
+   "transform": "values_noise",
+   "level": 0.001,
+   "seed": 1
+  },
+  {
+   "name": "syn/grid20~values_noise:0.1",
+   "tier": "T2",
+   "base": "gen/grid20",
+   "transform": "values_noise",
+   "level": 0.1,
+   "seed": 1
+  },
+  {
+   "name": "syn/grid20~drift:0.001",
+   "tier": "T2",
+   "base": "gen/grid20",
+   "transform": "drift",
+   "level": 0.001,
+   "seed": 1
+  },
+  {
+   "name": "syn/grid20~bad_scaling:4",
+   "tier": "T2",
+   "base": "gen/grid20",
+   "transform": "bad_scaling",
+   "level": 4,
+   "seed": 1
+  },
+  {
+   "name": "syn/grid20~bad_scaling:8",
+   "tier": "T2",
+   "base": "gen/grid20",
+   "transform": "bad_scaling",
+   "level": 8,
+   "seed": 1
+  },
+  {
+   "name": "syn/grid20~near_singular_col:1e-06",
+   "tier": "T2",
+   "base": "gen/grid20",
+   "transform": "near_singular_col",
+   "level": 1e-06,
+   "seed": 1
+  },
+  {
+   "name": "syn/grid20~near_singular_row:1e-06",
+   "tier": "T2",
+   "base": "gen/grid20",
+   "transform": "near_singular_row",
+   "level": 1e-06,
+   "seed": 1
+  },
+  {
+   "name": "syn/grid20~near_singular_col:1e-10",
+   "tier": "T2",
+   "base": "gen/grid20",
+   "transform": "near_singular_col",
+   "level": 1e-10,
+   "seed": 1
+  },
+  {
+   "name": "syn/grid20~near_singular_row:1e-10",
+   "tier": "T2",
+   "base": "gen/grid20",
+   "transform": "near_singular_row",
+   "level": 1e-10,
+   "seed": 1
+  },
+  {
+   "name": "syn/grid20~near_singular_col:1e-14",
+   "tier": "T2",
+   "base": "gen/grid20",
+   "transform": "near_singular_col",
+   "level": 1e-14,
+   "seed": 1
+  },
+  {
+   "name": "syn/grid20~near_singular_row:1e-14",
+   "tier": "T2",
+   "base": "gen/grid20",
+   "transform": "near_singular_row",
+   "level": 1e-14,
+   "seed": 1
+  },
+  {
+   "name": "syn/grid20~pivot_hostile:1e-08",
+   "tier": "T2",
+   "base": "gen/grid20",
+   "transform": "pivot_hostile",
+   "level": 1e-08,
+   "seed": 1
+  },
+  {
+   "name": "syn/grid20~pattern_perturbation:0.001",
+   "tier": "T2",
+   "base": "gen/grid20",
+   "transform": "pattern_perturbation",
+   "level": 0.001,
+   "seed": 1
+  },
+  {
+   "name": "syn/grid20~pattern_perturbation:0.01",
+   "tier": "T2",
+   "base": "gen/grid20",
+   "transform": "pattern_perturbation",
+   "level": 0.01,
+   "seed": 1
+  },
+  {
+   "name": "syn/grid20~rhs-noise:0.0001",
+   "tier": "T2",
+   "base": "gen/grid20",
+   "transform": "rhs-noise",
+   "level": 0.0001,
+   "seed": 1
+  },
+  {
+   "name": "syn/grid20~rhs-noise:0.01",
+   "tier": "T2",
+   "base": "gen/grid20",
+   "transform": "rhs-noise",
+   "level": 0.01,
+   "seed": 1
+  },
+  {
+   "name": "syn/grid20~values+rhs-noise:0.0001,0.0001",
+   "tier": "T2",
+   "base": "gen/grid20",
+   "transform": "values+rhs-noise",
+   "level": 0.0001,
+   "seed": 1,
+   "level_b": 0.0001
+  },
+  {
+   "name": "syn/grid20~values+rhs-noise:0.01,0.01",
+   "tier": "T2",
+   "base": "gen/grid20",
+   "transform": "values+rhs-noise",
+   "level": 0.01,
+   "seed": 1,
+   "level_b": 0.01
+  },
+  {
+   "name": "syn/grid20~values+rhs-noise:1e-12,0.0001",
+   "tier": "T2",
+   "base": "gen/grid20",
+   "transform": "values+rhs-noise",
+   "level": 1e-12,
+   "seed": 1,
+   "level_b": 0.0001
+  },
+  {
+   "name": "syn/grid20~values+rhs-noise:0.0001,1e-12",
+   "tier": "T2",
+   "base": "gen/grid20",
+   "transform": "values+rhs-noise",
+   "level": 0.0001,
+   "seed": 1,
+   "level_b": 1e-12
+  },
+  {
+   "name": "syn/grid20~values+rhs-noise:1e-08,0.01",
+   "tier": "T2",
+   "base": "gen/grid20",
+   "transform": "values+rhs-noise",
+   "level": 1e-08,
+   "seed": 1,
+   "level_b": 0.01
+  },
+  {
+   "name": "syn/grid20~values+rhs-noise:0.01,1e-08",
+   "tier": "T2",
+   "base": "gen/grid20",
+   "transform": "values+rhs-noise",
+   "level": 0.01,
+   "seed": 1,
+   "level_b": 1e-08
+  },
+  {
+   "name": "syn/grid20~lsq-normal_lu:1",
+   "tier": "T2",
+   "base": "gen/grid20",
+   "transform": "lsq-normal_lu",
+   "level": 1.0,
+   "seed": 1
+  },
+  {
+   "name": "syn/grid20~lsq-augmented_lu:1",
+   "tier": "T2",
+   "base": "gen/grid20",
+   "transform": "lsq-augmented_lu",
+   "level": 1.0,
+   "seed": 1
+  },
+  {
+   "name": "syn/ring_jacobian60~values_noise:0.001",
+   "tier": "T2",
+   "base": "gen/ring_jacobian60",
+   "transform": "values_noise",
+   "level": 0.001,
+   "seed": 1
+  },
+  {
+   "name": "syn/ring_jacobian60~values_noise:0.1",
+   "tier": "T2",
+   "base": "gen/ring_jacobian60",
+   "transform": "values_noise",
+   "level": 0.1,
+   "seed": 1
+  },
+  {
+   "name": "syn/ring_jacobian60~drift:0.001",
+   "tier": "T2",
+   "base": "gen/ring_jacobian60",
+   "transform": "drift",
+   "level": 0.001,
+   "seed": 1
+  },
+  {
+   "name": "syn/ring_jacobian60~bad_scaling:4",
+   "tier": "T2",
+   "base": "gen/ring_jacobian60",
+   "transform": "bad_scaling",
+   "level": 4,
+   "seed": 1
+  },
+  {
+   "name": "syn/ring_jacobian60~bad_scaling:8",
+   "tier": "T2",
+   "base": "gen/ring_jacobian60",
+   "transform": "bad_scaling",
+   "level": 8,
+   "seed": 1
+  },
+  {
+   "name": "syn/ring_jacobian60~near_singular_col:1e-06",
+   "tier": "T2",
+   "base": "gen/ring_jacobian60",
+   "transform": "near_singular_col",
+   "level": 1e-06,
+   "seed": 1
+  },
+  {
+   "name": "syn/ring_jacobian60~near_singular_row:1e-06",
+   "tier": "T2",
+   "base": "gen/ring_jacobian60",
+   "transform": "near_singular_row",
+   "level": 1e-06,
+   "seed": 1
+  },
+  {
+   "name": "syn/ring_jacobian60~near_singular_col:1e-10",
+   "tier": "T2",
+   "base": "gen/ring_jacobian60",
+   "transform": "near_singular_col",
+   "level": 1e-10,
+   "seed": 1
+  },
+  {
+   "name": "syn/ring_jacobian60~near_singular_row:1e-10",
+   "tier": "T2",
+   "base": "gen/ring_jacobian60",
+   "transform": "near_singular_row",
+   "level": 1e-10,
+   "seed": 1
+  },
+  {
+   "name": "syn/ring_jacobian60~near_singular_col:1e-14",
+   "tier": "T2",
+   "base": "gen/ring_jacobian60",
+   "transform": "near_singular_col",
+   "level": 1e-14,
+   "seed": 1
+  },
+  {
+   "name": "syn/ring_jacobian60~near_singular_row:1e-14",
+   "tier": "T2",
+   "base": "gen/ring_jacobian60",
+   "transform": "near_singular_row",
+   "level": 1e-14,
+   "seed": 1
+  },
+  {
+   "name": "syn/ring_jacobian60~pivot_hostile:1e-08",
+   "tier": "T2",
+   "base": "gen/ring_jacobian60",
+   "transform": "pivot_hostile",
+   "level": 1e-08,
+   "seed": 1
+  },
+  {
+   "name": "syn/ring_jacobian60~pattern_perturbation:0.001",
+   "tier": "T2",
+   "base": "gen/ring_jacobian60",
+   "transform": "pattern_perturbation",
+   "level": 0.001,
+   "seed": 1
+  },
+  {
+   "name": "syn/ring_jacobian60~pattern_perturbation:0.01",
+   "tier": "T2",
+   "base": "gen/ring_jacobian60",
+   "transform": "pattern_perturbation",
+   "level": 0.01,
+   "seed": 1
+  },
+  {
+   "name": "syn/ring_jacobian60~rhs-noise:0.0001",
+   "tier": "T2",
+   "base": "gen/ring_jacobian60",
+   "transform": "rhs-noise",
+   "level": 0.0001,
+   "seed": 1
+  },
+  {
+   "name": "syn/ring_jacobian60~rhs-noise:0.01",
+   "tier": "T2",
+   "base": "gen/ring_jacobian60",
+   "transform": "rhs-noise",
+   "level": 0.01,
+   "seed": 1
+  },
+  {
+   "name": "syn/ring_jacobian60~values+rhs-noise:0.0001,0.0001",
+   "tier": "T2",
+   "base": "gen/ring_jacobian60",
+   "transform": "values+rhs-noise",
+   "level": 0.0001,
+   "seed": 1,
+   "level_b": 0.0001
+  },
+  {
+   "name": "syn/ring_jacobian60~values+rhs-noise:0.01,0.01",
+   "tier": "T2",
+   "base": "gen/ring_jacobian60",
+   "transform": "values+rhs-noise",
+   "level": 0.01,
+   "seed": 1,
+   "level_b": 0.01
+  },
+  {
+   "name": "syn/ring_jacobian60~values+rhs-noise:1e-12,0.0001",
+   "tier": "T2",
+   "base": "gen/ring_jacobian60",
+   "transform": "values+rhs-noise",
+   "level": 1e-12,
+   "seed": 1,
+   "level_b": 0.0001
+  },
+  {
+   "name": "syn/ring_jacobian60~values+rhs-noise:0.0001,1e-12",
+   "tier": "T2",
+   "base": "gen/ring_jacobian60",
+   "transform": "values+rhs-noise",
+   "level": 0.0001,
+   "seed": 1,
+   "level_b": 1e-12
+  },
+  {
+   "name": "syn/ring_jacobian60~values+rhs-noise:1e-08,0.01",
+   "tier": "T2",
+   "base": "gen/ring_jacobian60",
+   "transform": "values+rhs-noise",
+   "level": 1e-08,
+   "seed": 1,
+   "level_b": 0.01
+  },
+  {
+   "name": "syn/ring_jacobian60~values+rhs-noise:0.01,1e-08",
+   "tier": "T2",
+   "base": "gen/ring_jacobian60",
+   "transform": "values+rhs-noise",
+   "level": 0.01,
+   "seed": 1,
+   "level_b": 1e-08
+  },
+  {
+   "name": "syn/ring_jacobian60~lsq-normal_lu:1",
+   "tier": "T2",
+   "base": "gen/ring_jacobian60",
+   "transform": "lsq-normal_lu",
+   "level": 1.0,
+   "seed": 1
+  },
+  {
+   "name": "syn/ring_jacobian60~lsq-augmented_lu:1",
+   "tier": "T2",
+   "base": "gen/ring_jacobian60",
+   "transform": "lsq-augmented_lu",
+   "level": 1.0,
+   "seed": 1
+  },
+  {
+   "name": "syn/bcspwr06~values_noise:0.001",
+   "tier": "T2",
+   "base": "ss/bcspwr06",
+   "transform": "values_noise",
+   "level": 0.001,
+   "seed": 1
+  },
+  {
+   "name": "syn/bcspwr06~values_noise:0.1",
+   "tier": "T2",
+   "base": "ss/bcspwr06",
+   "transform": "values_noise",
+   "level": 0.1,
+   "seed": 1
+  },
+  {
+   "name": "syn/bcspwr06~drift:0.001",
+   "tier": "T2",
+   "base": "ss/bcspwr06",
+   "transform": "drift",
+   "level": 0.001,
+   "seed": 1
+  },
+  {
+   "name": "syn/bcspwr06~bad_scaling:4",
+   "tier": "T2",
+   "base": "ss/bcspwr06",
+   "transform": "bad_scaling",
+   "level": 4,
+   "seed": 1
+  },
+  {
+   "name": "syn/bcspwr06~bad_scaling:8",
+   "tier": "T2",
+   "base": "ss/bcspwr06",
+   "transform": "bad_scaling",
+   "level": 8,
+   "seed": 1
+  },
+  {
+   "name": "syn/bcspwr06~near_singular_col:1e-06",
+   "tier": "T2",
+   "base": "ss/bcspwr06",
+   "transform": "near_singular_col",
+   "level": 1e-06,
+   "seed": 1
+  },
+  {
+   "name": "syn/bcspwr06~near_singular_row:1e-06",
+   "tier": "T2",
+   "base": "ss/bcspwr06",
+   "transform": "near_singular_row",
+   "level": 1e-06,
+   "seed": 1
+  },
+  {
+   "name": "syn/bcspwr06~near_singular_col:1e-10",
+   "tier": "T2",
+   "base": "ss/bcspwr06",
+   "transform": "near_singular_col",
+   "level": 1e-10,
+   "seed": 1
+  },
+  {
+   "name": "syn/bcspwr06~near_singular_row:1e-10",
+   "tier": "T2",
+   "base": "ss/bcspwr06",
+   "transform": "near_singular_row",
+   "level": 1e-10,
+   "seed": 1
+  },
+  {
+   "name": "syn/bcspwr06~near_singular_col:1e-14",
+   "tier": "T2",
+   "base": "ss/bcspwr06",
+   "transform": "near_singular_col",
+   "level": 1e-14,
+   "seed": 1
+  },
+  {
+   "name": "syn/bcspwr06~near_singular_row:1e-14",
+   "tier": "T2",
+   "base": "ss/bcspwr06",
+   "transform": "near_singular_row",
+   "level": 1e-14,
+   "seed": 1
+  },
+  {
+   "name": "syn/bcspwr06~pivot_hostile:1e-08",
+   "tier": "T2",
+   "base": "ss/bcspwr06",
+   "transform": "pivot_hostile",
+   "level": 1e-08,
+   "seed": 1
+  },
+  {
+   "name": "syn/bcspwr06~pattern_perturbation:0.001",
+   "tier": "T2",
+   "base": "ss/bcspwr06",
+   "transform": "pattern_perturbation",
+   "level": 0.001,
+   "seed": 1
+  },
+  {
+   "name": "syn/bcspwr06~pattern_perturbation:0.01",
+   "tier": "T2",
+   "base": "ss/bcspwr06",
+   "transform": "pattern_perturbation",
+   "level": 0.01,
+   "seed": 1
+  },
+  {
+   "name": "syn/bcspwr06~rhs-noise:0.0001",
+   "tier": "T2",
+   "base": "ss/bcspwr06",
+   "transform": "rhs-noise",
+   "level": 0.0001,
+   "seed": 1
+  },
+  {
+   "name": "syn/bcspwr06~rhs-noise:0.01",
+   "tier": "T2",
+   "base": "ss/bcspwr06",
+   "transform": "rhs-noise",
+   "level": 0.01,
+   "seed": 1
+  },
+  {
+   "name": "syn/bcspwr06~values+rhs-noise:0.0001,0.0001",
+   "tier": "T2",
+   "base": "ss/bcspwr06",
+   "transform": "values+rhs-noise",
+   "level": 0.0001,
+   "seed": 1,
+   "level_b": 0.0001
+  },
+  {
+   "name": "syn/bcspwr06~values+rhs-noise:0.01,0.01",
+   "tier": "T2",
+   "base": "ss/bcspwr06",
+   "transform": "values+rhs-noise",
+   "level": 0.01,
+   "seed": 1,
+   "level_b": 0.01
+  },
+  {
+   "name": "syn/bcspwr06~values+rhs-noise:1e-12,0.0001",
+   "tier": "T2",
+   "base": "ss/bcspwr06",
+   "transform": "values+rhs-noise",
+   "level": 1e-12,
+   "seed": 1,
+   "level_b": 0.0001
+  },
+  {
+   "name": "syn/bcspwr06~values+rhs-noise:0.0001,1e-12",
+   "tier": "T2",
+   "base": "ss/bcspwr06",
+   "transform": "values+rhs-noise",
+   "level": 0.0001,
+   "seed": 1,
+   "level_b": 1e-12
+  },
+  {
+   "name": "syn/bcspwr06~values+rhs-noise:1e-08,0.01",
+   "tier": "T2",
+   "base": "ss/bcspwr06",
+   "transform": "values+rhs-noise",
+   "level": 1e-08,
+   "seed": 1,
+   "level_b": 0.01
+  },
+  {
+   "name": "syn/bcspwr06~values+rhs-noise:0.01,1e-08",
+   "tier": "T2",
+   "base": "ss/bcspwr06",
+   "transform": "values+rhs-noise",
+   "level": 0.01,
+   "seed": 1,
+   "level_b": 1e-08
+  },
+  {
+   "name": "syn/bcspwr06~lsq-normal_lu:1",
+   "tier": "T2",
+   "base": "ss/bcspwr06",
+   "transform": "lsq-normal_lu",
+   "level": 1.0,
+   "seed": 1
+  },
+  {
+   "name": "syn/bcspwr06~lsq-augmented_lu:1",
+   "tier": "T2",
+   "base": "ss/bcspwr06",
+   "transform": "lsq-augmented_lu",
+   "level": 1.0,
+   "seed": 1
+  },
+  {
+   "name": "sing/island_b40",
+   "tier": "T1",
+   "family": "singular",
+   "kind": "singular",
+   "singular": {
+    "name": "island_b",
+    "size": 40,
+    "seed": 1
+   }
+  },
+  {
+   "name": "sing/empty_row200",
+   "tier": "T2",
+   "family": "singular",
+   "kind": "singular",
+   "singular": {
+    "name": "empty_row",
+    "size": 200,
+    "seed": 1
+   }
+  },
+  {
+   "name": "sing/empty_col200",
+   "tier": "T2",
+   "family": "singular",
+   "kind": "singular",
+   "singular": {
+    "name": "empty_col",
+    "size": 200,
+    "seed": 1
+   }
+  },
+  {
+   "name": "sing/structural_deficient200",
+   "tier": "T2",
+   "family": "singular",
+   "kind": "singular",
+   "singular": {
+    "name": "structural_deficient",
+    "size": 200,
+    "seed": 1
+   }
+  },
+  {
+   "name": "sing/duplicate_row200",
+   "tier": "T2",
+   "family": "singular",
+   "kind": "singular",
+   "singular": {
+    "name": "duplicate_row",
+    "size": 200,
+    "seed": 1
+   }
+  },
+  {
+   "name": "sing/duplicate_col200",
+   "tier": "T2",
+   "family": "singular",
+   "kind": "singular",
+   "singular": {
+    "name": "duplicate_col",
+    "size": 200,
+    "seed": 1
+   }
+  },
+  {
+   "name": "sing/combination_row200",
+   "tier": "T2",
+   "family": "singular",
+   "kind": "singular",
+   "singular": {
+    "name": "combination_row",
+    "size": 200,
+    "seed": 1
+   }
+  },
+  {
+   "name": "sing/cancellation200",
+   "tier": "T2",
+   "family": "singular",
+   "kind": "singular",
+   "singular": {
+    "name": "cancellation",
+    "size": 200,
+    "seed": 1
+   }
+  },
+  {
+   "name": "sing/low_rank200",
+   "tier": "T2",
+   "family": "singular",
+   "kind": "singular",
+   "singular": {
+    "name": "low_rank",
+    "size": 200,
+    "seed": 1
+   }
+  },
+  {
+   "name": "sing/island_b200",
+   "tier": "T2",
+   "family": "singular",
+   "kind": "singular",
+   "singular": {
+    "name": "island_b",
+    "size": 200,
+    "seed": 1
+   }
+  },
+  {
+   "name": "sing/laplacian200",
+   "tier": "T2",
+   "family": "singular",
+   "kind": "singular",
+   "singular": {
+    "name": "laplacian",
+    "size": 200,
+    "seed": 1
+   }
+  },
+  {
+   "name": "sing/ac_nose200",
+   "tier": "T2",
+   "family": "singular",
+   "kind": "singular",
+   "singular": {
+    "name": "ac_nose",
+    "size": 200,
+    "seed": 1
+   }
+  },
+  {
+   "name": "sing/lp_basis200",
+   "tier": "T2",
+   "family": "singular",
+   "kind": "singular",
+   "singular": {
+    "name": "lp_basis",
+    "size": 200,
+    "seed": 1
+   }
+  },
+  {
+   "name": "sing/dae_loop200",
+   "tier": "T2",
+   "family": "singular",
+   "kind": "singular",
+   "singular": {
+    "name": "dae_loop",
+    "size": 200,
+    "seed": 1
+   }
+  },
+  {
+   "name": "gal/hilbert4",
+   "tier": "T0",
+   "family": "gallery",
+   "kind": "gallery",
+   "family_also": [
+    "hankel"
+   ],
+   "gallery": {
+    "name": "hilbert",
+    "n": 4
+   }
+  },
+  {
+   "name": "gal/hilbert5",
+   "tier": "T0",
+   "family": "gallery",
+   "kind": "gallery",
+   "family_also": [
+    "hankel"
+   ],
+   "gallery": {
+    "name": "hilbert",
+    "n": 5
+   }
+  },
+  {
+   "name": "gal/hilbert6",
+   "tier": "T0",
+   "family": "gallery",
+   "kind": "gallery",
+   "family_also": [
+    "hankel"
+   ],
+   "gallery": {
+    "name": "hilbert",
+    "n": 6
+   }
+  },
+  {
+   "name": "gal/hilbert7",
+   "tier": "T0",
+   "family": "gallery",
+   "kind": "gallery",
+   "family_also": [
+    "hankel"
+   ],
+   "gallery": {
+    "name": "hilbert",
+    "n": 7
+   }
+  },
+  {
+   "name": "gal/hilbert8",
+   "tier": "T0",
+   "family": "gallery",
+   "kind": "gallery",
+   "family_also": [
+    "hankel"
+   ],
+   "gallery": {
+    "name": "hilbert",
+    "n": 8
+   }
+  },
+  {
+   "name": "gal/hilbert10",
+   "tier": "T1",
+   "family": "gallery",
+   "kind": "gallery",
+   "family_also": [
+    "hankel"
+   ],
+   "gallery": {
+    "name": "hilbert",
+    "n": 10
+   }
+  },
+  {
+   "name": "gal/hilbert11",
+   "tier": "T1",
+   "family": "gallery",
+   "kind": "gallery",
+   "family_also": [
+    "hankel"
+   ],
+   "gallery": {
+    "name": "hilbert",
+    "n": 11
+   }
+  },
+  {
+   "name": "gal/hilbert12",
+   "tier": "T1",
+   "family": "gallery",
+   "kind": "gallery",
+   "family_also": [
+    "hankel"
+   ],
+   "gallery": {
+    "name": "hilbert",
+    "n": 12
+   }
+  },
+  {
+   "name": "gal/hilbert13",
+   "tier": "T2",
+   "family": "gallery",
+   "kind": "gallery",
+   "family_also": [
+    "hankel"
+   ],
+   "gallery": {
+    "name": "hilbert",
+    "n": 13
+   }
+  },
+  {
+   "name": "gal/hilbert14",
+   "tier": "T2",
+   "family": "gallery",
+   "kind": "gallery",
+   "family_also": [
+    "hankel"
+   ],
+   "gallery": {
+    "name": "hilbert",
+    "n": 14
+   }
+  },
+  {
+   "name": "gal/hilbert16",
+   "tier": "T2",
+   "family": "gallery",
+   "kind": "gallery",
+   "family_also": [
+    "hankel"
+   ],
+   "gallery": {
+    "name": "hilbert",
+    "n": 16
+   }
+  },
+  {
+   "name": "gal/pascal10",
+   "tier": "T0",
+   "family": "gallery",
+   "kind": "gallery",
+   "gallery": {
+    "name": "pascal",
+    "n": 10
+   }
+  },
+  {
+   "name": "gal/kahan10",
+   "tier": "T0",
+   "family": "gallery",
+   "kind": "gallery",
+   "gallery": {
+    "name": "kahan",
+    "n": 10
+   }
+  },
+  {
+   "name": "gal/hadamard8",
+   "tier": "T0",
+   "family": "gallery",
+   "kind": "gallery",
+   "gallery": {
+    "name": "hadamard",
+    "n": 8
+   }
+  },
+  {
+   "name": "gal/hadamard16",
+   "tier": "T0",
+   "family": "gallery",
+   "kind": "gallery",
+   "gallery": {
+    "name": "hadamard",
+    "n": 16
+   }
+  },
+  {
+   "name": "gal/hadamard1024",
+   "tier": "T2",
+   "family": "gallery",
+   "kind": "gallery",
+   "gallery": {
+    "name": "hadamard",
+    "n": 1024
+   }
+  },
+  {
+   "name": "gal/wilkinson50",
+   "tier": "T1",
+   "family": "gallery",
+   "kind": "gallery",
+   "gallery": {
+    "name": "wilkinson",
+    "n": 50
+   }
+  },
+  {
+   "name": "gal/invhilbert8",
+   "tier": "T2",
+   "family": "gallery",
+   "kind": "gallery",
+   "gallery": {
+    "name": "invhilbert",
+    "n": 8
+   }
+  },
+  {
+   "name": "gal/lotkin10",
+   "tier": "T2",
+   "family": "gallery",
+   "kind": "gallery",
+   "gallery": {
+    "name": "lotkin",
+    "n": 10
+   }
+  },
+  {
+   "name": "gal/frank12",
+   "tier": "T2",
+   "family": "gallery",
+   "kind": "gallery",
+   "gallery": {
+    "name": "frank",
+    "n": 12
+   }
+  },
+  {
+   "name": "gal/lehmer50",
+   "tier": "T2",
+   "family": "gallery",
+   "kind": "gallery",
+   "gallery": {
+    "name": "lehmer",
+    "n": 50
+   }
+  },
+  {
+   "name": "gal/minij50",
+   "tier": "T2",
+   "family": "gallery",
+   "kind": "gallery",
+   "gallery": {
+    "name": "minij",
+    "n": 50
+   }
+  },
+  {
+   "name": "gal/pascal20",
+   "tier": "T2",
+   "family": "gallery",
+   "kind": "gallery",
+   "gallery": {
+    "name": "pascal",
+    "n": 20
+   }
+  },
+  {
+   "name": "gal/kahan50",
+   "tier": "T2",
+   "family": "gallery",
+   "kind": "gallery",
+   "gallery": {
+    "name": "kahan",
+    "n": 50
+   }
+  },
+  {
+   "name": "gal/wilkinson20",
+   "tier": "T2",
+   "family": "gallery",
+   "kind": "gallery",
+   "gallery": {
+    "name": "wilkinson",
+    "n": 20
+   }
+  },
+  {
+   "name": "gal/sparse_wilkinson500",
+   "tier": "T2",
+   "family": "gallery",
+   "kind": "gallery",
+   "gallery": {
+    "name": "sparse_wilkinson",
+    "n": 500
+   }
+  },
+  {
+   "name": "gal/hilbert_blocks400",
+   "tier": "T2",
+   "family": "gallery",
+   "kind": "gallery",
+   "gallery": {
+    "name": "hilbert_blocks",
+    "n": 400
+   }
+  },
+  {
+   "name": "gal/sparse_kahan200",
+   "tier": "T2",
+   "family": "gallery",
+   "kind": "gallery",
+   "gallery": {
+    "name": "sparse_kahan",
+    "n": 200
+   }
+  },
+  {
+   "name": "gal/pascal_involutory12",
+   "tier": "T2",
+   "family": "gallery",
+   "kind": "gallery",
+   "gallery": {
+    "name": "pascal_involutory",
+    "n": 12
+   }
+  },
+  {
+   "name": "gal/vandermonde:equi016",
+   "tier": "T0",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:equi01",
+    "n": 6
+   }
+  },
+  {
+   "name": "gal/vandermonde:cheb6",
+   "tier": "T0",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:cheb",
+    "n": 6
+   }
+  },
+  {
+   "name": "gal/vandermonde:cheb20",
+   "tier": "T1",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:cheb",
+    "n": 20
+   }
+  },
+  {
+   "name": "gal/vandermonde:cheb30",
+   "tier": "T1",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:cheb",
+    "n": 30
+   }
+  },
+  {
+   "name": "gal/vandermonde:cheb40",
+   "tier": "T1",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:cheb",
+    "n": 40
+   }
+  },
+  {
+   "name": "gal/vandermonde:equi0110",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:equi01",
+    "n": 10
+   }
+  },
+  {
+   "name": "gal/vandermonde:equi01:dual10",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:equi01:dual",
+    "n": 10
+   }
+  },
+  {
+   "name": "gal/vandermonde:equi0120",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:equi01",
+    "n": 20
+   }
+  },
+  {
+   "name": "gal/vandermonde:equi01:dual20",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:equi01:dual",
+    "n": 20
+   }
+  },
+  {
+   "name": "gal/vandermonde:equi0140",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:equi01",
+    "n": 40
+   }
+  },
+  {
+   "name": "gal/vandermonde:equi01:dual40",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:equi01:dual",
+    "n": 40
+   }
+  },
+  {
+   "name": "gal/vandermonde:equi1110",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:equi11",
+    "n": 10
+   }
+  },
+  {
+   "name": "gal/vandermonde:equi11:dual10",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:equi11:dual",
+    "n": 10
+   }
+  },
+  {
+   "name": "gal/vandermonde:equi1120",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:equi11",
+    "n": 20
+   }
+  },
+  {
+   "name": "gal/vandermonde:equi11:dual20",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:equi11:dual",
+    "n": 20
+   }
+  },
+  {
+   "name": "gal/vandermonde:equi1140",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:equi11",
+    "n": 40
+   }
+  },
+  {
+   "name": "gal/vandermonde:equi11:dual40",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:equi11:dual",
+    "n": 40
+   }
+  },
+  {
+   "name": "gal/vandermonde:lobatto10",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:lobatto",
+    "n": 10
+   }
+  },
+  {
+   "name": "gal/vandermonde:lobatto:dual10",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:lobatto:dual",
+    "n": 10
+   }
+  },
+  {
+   "name": "gal/vandermonde:lobatto20",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:lobatto",
+    "n": 20
+   }
+  },
+  {
+   "name": "gal/vandermonde:lobatto:dual20",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:lobatto:dual",
+    "n": 20
+   }
+  },
+  {
+   "name": "gal/vandermonde:lobatto40",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:lobatto",
+    "n": 40
+   }
+  },
+  {
+   "name": "gal/vandermonde:lobatto:dual40",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:lobatto:dual",
+    "n": 40
+   }
+  },
+  {
+   "name": "gal/vandermonde:clustered10",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:clustered",
+    "n": 10
+   }
+  },
+  {
+   "name": "gal/vandermonde:clustered:dual10",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:clustered:dual",
+    "n": 10
+   }
+  },
+  {
+   "name": "gal/vandermonde:clustered20",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:clustered",
+    "n": 20
+   }
+  },
+  {
+   "name": "gal/vandermonde:clustered:dual20",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:clustered:dual",
+    "n": 20
+   }
+  },
+  {
+   "name": "gal/vandermonde:clustered40",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:clustered",
+    "n": 40
+   }
+  },
+  {
+   "name": "gal/vandermonde:clustered:dual40",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:clustered:dual",
+    "n": 40
+   }
+  },
+  {
+   "name": "gal/vandermonde:positive10",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:positive",
+    "n": 10
+   }
+  },
+  {
+   "name": "gal/vandermonde:positive:dual10",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:positive:dual",
+    "n": 10
+   }
+  },
+  {
+   "name": "gal/vandermonde:positive20",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:positive",
+    "n": 20
+   }
+  },
+  {
+   "name": "gal/vandermonde:positive:dual20",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:positive:dual",
+    "n": 20
+   }
+  },
+  {
+   "name": "gal/vandermonde:positive40",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:positive",
+    "n": 40
+   }
+  },
+  {
+   "name": "gal/vandermonde:positive:dual40",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:positive:dual",
+    "n": 40
+   }
+  },
+  {
+   "name": "gal/vandermonde:random10",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:random",
+    "n": 10
+   }
+  },
+  {
+   "name": "gal/vandermonde:random:dual10",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:random:dual",
+    "n": 10
+   }
+  },
+  {
+   "name": "gal/vandermonde:random20",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:random",
+    "n": 20
+   }
+  },
+  {
+   "name": "gal/vandermonde:random:dual20",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:random:dual",
+    "n": 20
+   }
+  },
+  {
+   "name": "gal/vandermonde:random40",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:random",
+    "n": 40
+   }
+  },
+  {
+   "name": "gal/vandermonde:random:dual40",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:random:dual",
+    "n": 40
+   }
+  },
+  {
+   "name": "gal/confluent_vandermonde:cheb:212",
+   "tier": "T0",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "confluent_vandermonde:cheb:2",
+    "n": 12
+   }
+  },
+  {
+   "name": "gal/confluent_vandermonde:cheb:312",
+   "tier": "T0",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "confluent_vandermonde:cheb:3",
+    "n": 12
+   }
+  },
+  {
+   "name": "gal/confluent_vandermonde:equi11:212",
+   "tier": "T0",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "confluent_vandermonde:equi11:2",
+    "n": 12
+   }
+  },
+  {
+   "name": "gal/confluent_vandermonde:equi11:312",
+   "tier": "T0",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "confluent_vandermonde:equi11:3",
+    "n": 12
+   }
+  },
+  {
+   "name": "gal/confluent_vandermonde:cheb:230",
+   "tier": "T1",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "confluent_vandermonde:cheb:2",
+    "n": 30
+   }
+  },
+  {
+   "name": "gal/confluent_vandermonde:cheb:2:dual30",
+   "tier": "T1",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "confluent_vandermonde:cheb:2:dual",
+    "n": 30
+   }
+  },
+  {
+   "name": "gal/confluent_vandermonde:equi11:324",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "confluent_vandermonde:equi11:3",
+    "n": 24
+   }
+  },
+  {
+   "name": "gal/confluent_vandermonde:equi11:3:dual24",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "confluent_vandermonde:equi11:3:dual",
+    "n": 24
+   }
+  },
+  {
+   "name": "gal/confluent_vandermonde:equi11:424",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "confluent_vandermonde:equi11:4",
+    "n": 24
+   }
+  },
+  {
+   "name": "gal/confluent_vandermonde:equi11:4:dual24",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "confluent_vandermonde:equi11:4:dual",
+    "n": 24
+   }
+  },
+  {
+   "name": "gal/vandermonde:nearconf1e-48",
+   "tier": "T0",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:nearconf1e-4",
+    "n": 8
+   }
+  },
+  {
+   "name": "gal/vandermonde:nearconf1e-88",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:nearconf1e-8",
+    "n": 8
+   }
+  },
+  {
+   "name": "gal/vandermonde:nearconf1e-812",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "vandermonde:nearconf1e-8",
+    "n": 12
+   }
+  },
+  {
+   "name": "gal/naive_confluent:cheb10",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "naive_confluent:cheb",
+    "n": 10
+   }
+  },
+  {
+   "name": "gal/dft32",
+   "tier": "T2",
+   "family": "gallery:vandermonde",
+   "kind": "gallery",
+   "gallery": {
+    "name": "dft",
+    "n": 32
+   }
+  },
+  {
+   "name": "gal/cauchy:interlaced6",
+   "tier": "T0",
+   "family": "structured:cauchy",
+   "kind": "gallery",
+   "gallery": {
+    "name": "cauchy:interlaced",
+    "n": 6
+   }
+  },
+  {
+   "name": "gal/cauchy:clustered12",
+   "tier": "T2",
+   "family": "structured:cauchy",
+   "kind": "gallery",
+   "gallery": {
+    "name": "cauchy:clustered",
+    "n": 12
+   }
+  },
+  {
+   "name": "gal/cauchy:random12",
+   "tier": "T2",
+   "family": "structured:cauchy",
+   "kind": "gallery",
+   "gallery": {
+    "name": "cauchy:random",
+    "n": 12
+   }
+  },
+  {
+   "name": "gal/cauchy:hilbert12",
+   "tier": "T2",
+   "family": "structured:cauchy",
+   "kind": "gallery",
+   "gallery": {
+    "name": "cauchy:hilbert",
+    "n": 12
+   }
+  },
+  {
+   "name": "gal/cauchy:interlaced40",
+   "tier": "T2",
+   "family": "structured:cauchy",
+   "kind": "gallery",
+   "gallery": {
+    "name": "cauchy:interlaced",
+    "n": 40
+   }
+  },
+  {
+   "name": "gal/cauchy_like12",
+   "tier": "T2",
+   "family": "structured:cauchy",
+   "kind": "gallery",
+   "gallery": {
+    "name": "cauchy_like",
+    "n": 12
+   }
+  },
+  {
+   "name": "gal/kms10",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "gallery": {
+    "name": "kms",
+    "n": 10
+   }
+  },
+  {
+   "name": "gal/kms1000",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "gallery": {
+    "name": "kms",
+    "n": 1000
+   }
+  },
+  {
+   "name": "gal/toeplitz_bidiag200",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "gallery": {
+    "name": "toeplitz_bidiag",
+    "n": 200
+   }
+  },
+  {
+   "name": "gal/prolate16",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "gallery": {
+    "name": "prolate",
+    "n": 16
+   }
+  },
+  {
+   "name": "gal/prolate32",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "gallery": {
+    "name": "prolate",
+    "n": 32
+   }
+  },
+  {
+   "name": "gal/prolate64",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "gallery": {
+    "name": "prolate",
+    "n": 64
+   }
+  },
+  {
+   "name": "st/hankel:kms@8",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "hankel:kms",
+    "n": 8
+   }
+  },
+  {
+   "name": "st/hankel:prolate@64",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "hankel:prolate",
+    "n": 64
+   }
+  },
+  {
+   "name": "st/hankel:circulant:random@32",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "hankel:circulant:random",
+    "n": 32
+   }
+  },
+  {
+   "name": "st/circulant:random@16",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "circulant:random",
+    "n": 16
+   }
+  },
+  {
+   "name": "st/circulant:zero_sum@12",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "circulant:zero_sum",
+    "n": 12
+   }
+  },
+  {
+   "name": "st/circulant:zero_sum2@12",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "circulant:zero_sum2",
+    "n": 12
+   }
+  },
+  {
+   "name": "st/circulant:laplacian@64",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "circulant:laplacian",
+    "n": 64
+   }
+  },
+  {
+   "name": "st/circulant:laplacian:0.5@64",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "circulant:laplacian:0.5",
+    "n": 64
+   }
+  },
+  {
+   "name": "st/circulant:laplacian:0.5@10000",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "circulant:laplacian:0.5",
+    "n": 10000
+   }
+  },
+  {
+   "name": "st/circulant:band3@10000",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "circulant:band3",
+    "n": 10000
+   }
+  },
+  {
+   "name": "st/circulant:laplacian:1e-12@256",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "circulant:laplacian:1e-12",
+    "n": 256
+   }
+  },
+  {
+   "name": "st/circulant:laplacian:1e-14@256",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "circulant:laplacian:1e-14",
+    "n": 256
+   }
+  },
+  {
+   "name": "st/th:neumann@32",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "th:neumann",
+    "n": 32
+   }
+  },
+  {
+   "name": "st/th:neumann:0.25@64",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "th:neumann:0.25",
+    "n": 64
+   }
+  },
+  {
+   "name": "st/th:neumann:1e-12@256",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "th:neumann:1e-12",
+    "n": 256
+   }
+  },
+  {
+   "name": "st/th:neumann2d@100x100",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "kronecker",
+   "family_also": [
+    "block_toeplitz"
+   ],
+   "kronecker": {
+    "a": "st/th:neumann:0.25@100",
+    "b": "st/th:neumann:0.25@100",
+    "op": "sum"
+   }
+  },
+  {
+   "name": "st/th:neumann:0.25@100",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "th:neumann:0.25",
+    "n": 100
+   }
+  },
+  {
+   "name": "st/moment_hankel:legendre@8",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "moment_hankel:legendre",
+    "n": 8
+   }
+  },
+  {
+   "name": "st/th:chebyshev_moments@16",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "th:chebyshev_moments",
+    "n": 16
+   }
+  },
+  {
+   "name": "st/moment_hankel:legendre@12",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "moment_hankel:legendre",
+    "n": 12
+   }
+  },
+  {
+   "name": "st/th:chebyshev_moments@12",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "th:chebyshev_moments",
+    "n": 12
+   }
+  },
+  {
+   "name": "st/moment_hankel:legendre@16",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "moment_hankel:legendre",
+    "n": 16
+   }
+  },
+  {
+   "name": "st/moment_hankel:legendre@20",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "moment_hankel:legendre",
+    "n": 20
+   }
+  },
+  {
+   "name": "st/th:chebyshev_moments@20",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "th:chebyshev_moments",
+    "n": 20
+   }
+  },
+  {
+   "name": "st/moment_hankel:laguerre@12",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "moment_hankel:laguerre",
+    "n": 12
+   }
+  },
+  {
+   "name": "st/moment_hankel:chebyshev@16",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "moment_hankel:chebyshev",
+    "n": 16
+   }
+  },
+  {
+   "name": "st/signal_hankel:two_area:clean@16",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "signal_hankel:two_area:clean",
+    "n": 16
+   }
+  },
+  {
+   "name": "st/signal_hankel:two_area:40@30",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "signal_hankel:two_area:40",
+    "n": 30
+   }
+  },
+  {
+   "name": "st/signal_hankel:two_area:20@30",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "signal_hankel:two_area:20",
+    "n": 30
+   }
+  },
+  {
+   "name": "st/signal_hankel:three_mode:40@30",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "signal_hankel:three_mode:40",
+    "n": 30
+   }
+  },
+  {
+   "name": "st/signal_hankel:double_pole:40@20",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "signal_hankel:double_pole:40",
+    "n": 20
+   }
+  },
+  {
+   "name": "st/signal_hankel:three_mode:20@200",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "signal_hankel:three_mode:20",
+    "n": 200
+   }
+  },
+  {
+   "name": "sig/kundur_k2a_dw13",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "signal_file": {
+    "path": "${GTLU_SIGNALS_DIR}/kundur_k2a_dw13.mtx",
+    "rows": 40
+   }
+  },
+  {
+   "name": "st/toeplitz:kms@1000",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:kms",
+    "n": 1000
+   }
+  },
+  {
+   "name": "st/toeplitz:prolate@1000",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:prolate",
+    "n": 1000
+   }
+  },
+  {
+   "name": "st/line:transposed3@6",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "line:transposed3",
+    "n": 6
+   }
+  },
+  {
+   "name": "st/line:double6@12",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "line:double6",
+    "n": 12
+   }
+  },
+  {
+   "name": "st/ring:5@2000",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "ring:5",
+    "n": 2000
+   }
+  },
+  {
+   "name": "st/cauchy_like:1:interlaced@8",
+   "tier": "T0",
+   "family": "structured:cauchy",
+   "kind": "gallery",
+   "structured": {
+    "name": "cauchy_like:1:interlaced",
+    "n": 8
+   }
+  },
+  {
+   "name": "st/cauchy_like:2:interlaced@8",
+   "tier": "T0",
+   "family": "structured:cauchy",
+   "kind": "gallery",
+   "structured": {
+    "name": "cauchy_like:2:interlaced",
+    "n": 8
+   }
+  },
+  {
+   "name": "st/cauchy_like:3:interlaced@8",
+   "tier": "T0",
+   "family": "structured:cauchy",
+   "kind": "gallery",
+   "structured": {
+    "name": "cauchy_like:3:interlaced",
+    "n": 8
+   }
+  },
+  {
+   "name": "st/cauchy_like:2:clustered@16",
+   "tier": "T2",
+   "family": "structured:cauchy",
+   "kind": "gallery",
+   "structured": {
+    "name": "cauchy_like:2:clustered",
+    "n": 16
+   }
+  },
+  {
+   "name": "st/cauchy_like:3:random@32",
+   "tier": "T2",
+   "family": "structured:cauchy",
+   "kind": "gallery",
+   "structured": {
+    "name": "cauchy_like:3:random",
+    "n": 32
+   }
+  },
+  {
+   "name": "st/loewner:rlc6@6",
+   "tier": "T0",
+   "family": "structured:cauchy",
+   "kind": "gallery",
+   "structured": {
+    "name": "loewner:rlc6",
+    "n": 6
+   }
+  },
+  {
+   "name": "st/loewner:rlc6@10",
+   "tier": "T0",
+   "family": "structured:cauchy",
+   "kind": "gallery",
+   "structured": {
+    "name": "loewner:rlc6",
+    "n": 10
+   }
+  },
+  {
+   "name": "st/loewner:rlc6:shifted@10",
+   "tier": "T1",
+   "family": "structured:cauchy",
+   "kind": "gallery",
+   "structured": {
+    "name": "loewner:rlc6:shifted",
+    "n": 10
+   }
+  },
+  {
+   "name": "st/loewner:em2@20",
+   "tier": "T2",
+   "family": "structured:cauchy",
+   "kind": "gallery",
+   "structured": {
+    "name": "loewner:em2",
+    "n": 20
+   }
+  },
+  {
+   "name": "st/block_toeplitz:var:2:2@4",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "block_toeplitz:var:2:2",
+    "n": 4
+   }
+  },
+  {
+   "name": "st/block_toeplitz:var:3:4@12",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "block_toeplitz:var:3:4",
+    "n": 12
+   }
+  },
+  {
+   "name": "st/block_toeplitz:var:4:3:0.9@12",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "block_toeplitz:var:4:3:0.9",
+    "n": 12
+   }
+  },
+  {
+   "name": "st/block_toeplitz:var:10:6@60",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "block_toeplitz:var:10:6",
+    "n": 60
+   }
+  },
+  {
+   "name": "st/block_toeplitz:var:10:6:0.999999@60",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "block_toeplitz:var:10:6:0.999999",
+    "n": 60
+   }
+  },
+  {
+   "name": "st/block_toeplitz:var:6:6:0.99999999@36",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "block_toeplitz:var:6:6:0.99999999",
+    "n": 36
+   }
+  },
+  {
+   "name": "st/block_toeplitz:var:10:12@120",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "block_toeplitz:var:10:12",
+    "n": 120
+   }
+  },
+  {
+   "name": "st/bttb:exp:2@36",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "bttb:exp:2",
+    "n": 36
+   }
+  },
+  {
+   "name": "st/bccb:exp:2@36",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "bccb:exp:2",
+    "n": 36
+   }
+  },
+  {
+   "name": "st/bccb:stencil9:0.1@64",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "bccb:stencil9:0.1",
+    "n": 64
+   }
+  },
+  {
+   "name": "st/bttb:exp:2@400",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "bttb:exp:2",
+    "n": 400
+   }
+  },
+  {
+   "name": "st/bttb:stencil9:0.1@10000",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "bttb:stencil9:0.1",
+    "n": 10000
+   }
+  },
+  {
+   "name": "st/bccb:stencil9:0.1@10000",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "bccb:stencil9:0.1",
+    "n": 10000
+   }
+  },
+  {
+   "name": "st/bttb:exp:20@400",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "bttb:exp:20",
+    "n": 400
+   }
+  },
+  {
+   "name": "st/bccb:stencil9:1e-12@1024",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "bccb:stencil9:1e-12",
+    "n": 1024
+   }
+  },
+  {
+   "name": "st/toeplitz:ar:2:0.9@32",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:ar:2:0.9",
+    "n": 32
+   }
+  },
+  {
+   "name": "st/toeplitz:ar:6:0.7@64",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:ar:6:0.7",
+    "n": 64
+   }
+  },
+  {
+   "name": "st/toeplitz:ar:4:0.95:3@1000",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:ar:4:0.95:3",
+    "n": 1000
+   }
+  },
+  {
+   "name": "st/toeplitz:ar:2:0.9@2000",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:ar:2:0.9",
+    "n": 2000
+   }
+  },
+  {
+   "name": "st/toeplitz:ar:2:0.99999@64",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:ar:2:0.99999",
+    "n": 64
+   }
+  },
+  {
+   "name": "st/toeplitz:ar:4:0.999999@200",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:ar:4:0.999999",
+    "n": 200
+   }
+  },
+  {
+   "name": "st/toeplitz:ar:2:0.99999@2000",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:ar:2:0.99999",
+    "n": 2000
+   }
+  },
+  {
+   "name": "st/toeplitz:indef:zero_diag@16",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:indef:zero_diag",
+    "n": 16
+   },
+   "tags": [
+    "levinson_breakdown"
+   ]
+  },
+  {
+   "name": "st/toeplitz:indef:minor2@32",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:indef:minor2",
+    "n": 32
+   },
+   "tags": [
+    "levinson_breakdown"
+   ]
+  },
+  {
+   "name": "st/toeplitz:indef:minor2:7@1000",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:indef:minor2:7",
+    "n": 1000
+   },
+   "tags": [
+    "levinson_breakdown"
+   ]
+  },
+  {
+   "name": "st/toeplitz:grcar:3@32",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:grcar:3",
+    "n": 32
+   }
+  },
+  {
+   "name": "st/toeplitz:grcar:3@1000",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:grcar:3",
+    "n": 1000
+   }
+  },
+  {
+   "name": "st/toeplitz:convdiff:0.1@64",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:convdiff:0.1",
+    "n": 64
+   }
+  },
+  {
+   "name": "st/toeplitz:convdiff:1.9@64",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:convdiff:1.9",
+    "n": 64
+   }
+  },
+  {
+   "name": "st/toeplitz:convdiff:2.1@64",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:convdiff:2.1",
+    "n": 64
+   }
+  },
+  {
+   "name": "st/toeplitz:convdiff:10@64",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:convdiff:10",
+    "n": 64
+   }
+  },
+  {
+   "name": "st/toeplitz:convdiff:1@1000",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:convdiff:1",
+    "n": 1000
+   }
+  },
+  {
+   "name": "st/toeplitz:convdiff:10@1000",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:convdiff:10",
+    "n": 1000
+   }
+  },
+  {
+   "name": "st/toeplitz:convdiff:100@1000",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:convdiff:100",
+    "n": 1000
+   }
+  },
+  {
+   "name": "st/toeplitz:convdiff:1000@1000",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:convdiff:1000",
+    "n": 1000
+   }
+  },
+  {
+   "name": "st/toeplitz:lower:0.9@64",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:lower:0.9",
+    "n": 64
+   }
+  },
+  {
+   "name": "st/toeplitz:upper:1.05:5@64",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:upper:1.05:5",
+    "n": 64
+   }
+  },
+  {
+   "name": "st/toeplitz:lower:1.2:0@64",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:lower:1.2:0",
+    "n": 64
+   }
+  },
+  {
+   "name": "st/toeplitz:lower:0.99@1000",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:lower:0.99",
+    "n": 1000
+   }
+  },
+  {
+   "name": "st/toeplitz:upper:0.9:5@1000",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:upper:0.9:5",
+    "n": 1000
+   }
+  },
+  {
+   "name": "st/toeplitz:lower:1.05:0@1000",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:lower:1.05:0",
+    "n": 1000
+   }
+  },
+  {
+   "name": "st/toeplitz:upper:1.2@1000",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:upper:1.2",
+    "n": 1000
+   }
+  },
+  {
+   "name": "st/toeplitz:deconv:1.5@64",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:deconv:1.5",
+    "n": 64
+   }
+  },
+  {
+   "name": "st/toeplitz:deconv:2:1.6@1000",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:deconv:2:1.6",
+    "n": 1000
+   }
+  },
+  {
+   "name": "st/toeplitz:deconv:3@64",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:deconv:3",
+    "n": 64
+   }
+  },
+  {
+   "name": "st/toeplitz:deconv:2.5@1000",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "structured": {
+    "name": "toeplitz:deconv:2.5",
+    "n": 1000
+   }
+  },
+  {
+   "name": "inflow/par6/site0",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "family_also": [],
+   "inflow": {
+    "path": "${GTOPT_CASES_DIR}/chile/medium_long_term/plp_2y/source/plpaflce.dat.xz",
+    "sites": 1,
+    "p": 6,
+    "first": 0
+   },
+   "provenance": "CEN PLP input set (plp_2y, plpaflce.dat: monthly-mean inflows of 68 historical hydrologies), public data of the Coordinador Electrico Nacional; in gtopt-cases chile/medium_long_term/plp_2y/source"
+  },
+  {
+   "name": "inflow/par12/site3",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "family_also": [],
+   "inflow": {
+    "path": "${GTOPT_CASES_DIR}/chile/medium_long_term/plp_2y/source/plpaflce.dat.xz",
+    "sites": 1,
+    "p": 12,
+    "first": 3
+   },
+   "provenance": "CEN PLP input set (plp_2y, plpaflce.dat: monthly-mean inflows of 68 historical hydrologies), public data of the Coordinador Electrico Nacional; in gtopt-cases chile/medium_long_term/plp_2y/source"
+  },
+  {
+   "name": "inflow/par64/site0",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "family_also": [],
+   "inflow": {
+    "path": "${GTOPT_CASES_DIR}/chile/medium_long_term/plp_2y/source/plpaflce.dat.xz",
+    "sites": 1,
+    "p": 64,
+    "first": 0
+   },
+   "provenance": "CEN PLP input set (plp_2y, plpaflce.dat: monthly-mean inflows of 68 historical hydrologies), public data of the Coordinador Electrico Nacional; in gtopt-cases chile/medium_long_term/plp_2y/source"
+  },
+  {
+   "name": "inflow/var2/b4",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "family_also": [
+    "block_toeplitz"
+   ],
+   "inflow": {
+    "path": "${GTOPT_CASES_DIR}/chile/medium_long_term/plp_2y/source/plpaflce.dat.xz",
+    "sites": 4,
+    "p": 2,
+    "first": 0
+   },
+   "provenance": "CEN PLP input set (plp_2y, plpaflce.dat: monthly-mean inflows of 68 historical hydrologies), public data of the Coordinador Electrico Nacional; in gtopt-cases chile/medium_long_term/plp_2y/source"
+  },
+  {
+   "name": "inflow/var6/b10",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "family_also": [
+    "block_toeplitz"
+   ],
+   "inflow": {
+    "path": "${GTOPT_CASES_DIR}/chile/medium_long_term/plp_2y/source/plpaflce.dat.xz",
+    "sites": 10,
+    "p": 6,
+    "first": 0
+   },
+   "provenance": "CEN PLP input set (plp_2y, plpaflce.dat: monthly-mean inflows of 68 historical hydrologies), public data of the Coordinador Electrico Nacional; in gtopt-cases chile/medium_long_term/plp_2y/source"
+  },
+  {
+   "name": "inflow/var12/b10",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "family_also": [
+    "block_toeplitz"
+   ],
+   "inflow": {
+    "path": "${GTOPT_CASES_DIR}/chile/medium_long_term/plp_2y/source/plpaflce.dat.xz",
+    "sites": 10,
+    "p": 12,
+    "first": 0
+   },
+   "provenance": "CEN PLP input set (plp_2y, plpaflce.dat: monthly-mean inflows of 68 historical hydrologies), public data of the Coordinador Electrico Nacional; in gtopt-cases chile/medium_long_term/plp_2y/source"
+  },
+  {
+   "name": "inflow/var24/b10",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "family_also": [
+    "block_toeplitz"
+   ],
+   "inflow": {
+    "path": "${GTOPT_CASES_DIR}/chile/medium_long_term/plp_2y/source/plpaflce.dat.xz",
+    "sites": 10,
+    "p": 24,
+    "first": 0
+   },
+   "provenance": "CEN PLP input set (plp_2y, plpaflce.dat: monthly-mean inflows of 68 historical hydrologies), public data of the Coordinador Electrico Nacional; in gtopt-cases chile/medium_long_term/plp_2y/source"
+  },
+  {
+   "name": "inflow/par400/site0",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "family_also": [],
+   "inflow": {
+    "path": "${GTOPT_CASES_DIR}/chile/medium_long_term/plp_2y/source/plpaflce.dat.xz",
+    "sites": 1,
+    "p": 400,
+    "first": 0
+   },
+   "provenance": "CEN PLP input set (plp_2y, plpaflce.dat: monthly-mean inflows of 68 historical hydrologies), public data of the Coordinador Electrico Nacional; in gtopt-cases chile/medium_long_term/plp_2y/source"
+  },
+  {
+   "name": "dae_st/kundur_k2a/bdf1/T4",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "dae_spacetime",
+   "family_also": [
+    "block_toeplitz"
+   ],
+   "spacetime": {
+    "newton": "${GTLU_REAL_DIR}/kundur_k2a/dae_newton_prefault.mtx",
+    "reinit": "${GTLU_REAL_DIR}/kundur_k2a/dae_reinit_fault.mtx",
+    "t": 4,
+    "order": 1,
+    "h": 0.0001,
+    "alpha_dump": 10000.0
+   }
+  },
+  {
+   "name": "dae_st/kundur_k2a/bdf2/T4",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "dae_spacetime",
+   "family_also": [
+    "block_toeplitz"
+   ],
+   "spacetime": {
+    "newton": "${GTLU_REAL_DIR}/kundur_k2a/dae_newton_prefault.mtx",
+    "reinit": "${GTLU_REAL_DIR}/kundur_k2a/dae_reinit_fault.mtx",
+    "t": 4,
+    "order": 2,
+    "h": 0.0001,
+    "alpha_dump": 10000.0
+   }
+  },
+  {
+   "name": "task/fgmres/kundur_k2a/bdf2/T4",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "dae_spacetime",
+   "task": "fgmres",
+   "branch": "feat/recovered-lu-work",
+   "spacetime": {
+    "newton": "${GTLU_REAL_DIR}/kundur_k2a/dae_newton_prefault.mtx",
+    "reinit": "${GTLU_REAL_DIR}/kundur_k2a/dae_reinit_fault.mtx",
+    "t": 4,
+    "order": 2,
+    "h": 0.0001,
+    "alpha_dump": 10000.0
+   },
+   "preconditioner": {
+    "spacetime": {
+     "newton": "${GTLU_REAL_DIR}/kundur_k2a/dae_newton_prefault.mtx",
+     "reinit": "${GTLU_REAL_DIR}/kundur_k2a/dae_reinit_fault.mtx",
+     "t": 4,
+     "order": 2,
+     "h": 0.0001,
+     "alpha_dump": 10000.0,
+     "alpha_circ": 0.01
+    }
+   },
+   "reference": "block forward substitution"
+  },
+  {
+   "name": "dae_st/kundur_k2a/bdf1/T8",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "dae_spacetime",
+   "family_also": [
+    "block_toeplitz"
+   ],
+   "spacetime": {
+    "newton": "${GTLU_REAL_DIR}/kundur_k2a/dae_newton_prefault.mtx",
+    "reinit": "${GTLU_REAL_DIR}/kundur_k2a/dae_reinit_fault.mtx",
+    "t": 8,
+    "order": 1,
+    "h": 0.0001,
+    "alpha_dump": 10000.0
+   }
+  },
+  {
+   "name": "dae_st/kundur_k2a/bdf2/T8",
+   "tier": "T0",
+   "family": "structured:toeplitz",
+   "kind": "dae_spacetime",
+   "family_also": [
+    "block_toeplitz"
+   ],
+   "spacetime": {
+    "newton": "${GTLU_REAL_DIR}/kundur_k2a/dae_newton_prefault.mtx",
+    "reinit": "${GTLU_REAL_DIR}/kundur_k2a/dae_reinit_fault.mtx",
+    "t": 8,
+    "order": 2,
+    "h": 0.0001,
+    "alpha_dump": 10000.0
+   }
+  },
+  {
+   "name": "task/fgmres/kundur_k2a/bdf2/T8",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "dae_spacetime",
+   "task": "fgmres",
+   "branch": "feat/recovered-lu-work",
+   "spacetime": {
+    "newton": "${GTLU_REAL_DIR}/kundur_k2a/dae_newton_prefault.mtx",
+    "reinit": "${GTLU_REAL_DIR}/kundur_k2a/dae_reinit_fault.mtx",
+    "t": 8,
+    "order": 2,
+    "h": 0.0001,
+    "alpha_dump": 10000.0
+   },
+   "preconditioner": {
+    "spacetime": {
+     "newton": "${GTLU_REAL_DIR}/kundur_k2a/dae_newton_prefault.mtx",
+     "reinit": "${GTLU_REAL_DIR}/kundur_k2a/dae_reinit_fault.mtx",
+     "t": 8,
+     "order": 2,
+     "h": 0.0001,
+     "alpha_dump": 10000.0,
+     "alpha_circ": 0.01
+    }
+   },
+   "reference": "block forward substitution"
+  },
+  {
+   "name": "dae_st/ieee39_ufls/bdf1/T16",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "dae_spacetime",
+   "family_also": [
+    "block_toeplitz"
+   ],
+   "spacetime": {
+    "newton": "${GTLU_REAL_DIR}/ieee39_ufls/dae_newton_prefault.mtx",
+    "reinit": "${GTLU_REAL_DIR}/ieee39_ufls/dae_reinit_fault.mtx",
+    "t": 16,
+    "order": 1,
+    "h": 0.0001,
+    "alpha_dump": 10000.0
+   }
+  },
+  {
+   "name": "dae_st/ieee39_ufls/bdf2/T16",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "dae_spacetime",
+   "family_also": [
+    "block_toeplitz"
+   ],
+   "spacetime": {
+    "newton": "${GTLU_REAL_DIR}/ieee39_ufls/dae_newton_prefault.mtx",
+    "reinit": "${GTLU_REAL_DIR}/ieee39_ufls/dae_reinit_fault.mtx",
+    "t": 16,
+    "order": 2,
+    "h": 0.0001,
+    "alpha_dump": 10000.0
+   }
+  },
+  {
+   "name": "task/fgmres/ieee39_ufls/bdf2/T16",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "dae_spacetime",
+   "task": "fgmres",
+   "branch": "feat/recovered-lu-work",
+   "spacetime": {
+    "newton": "${GTLU_REAL_DIR}/ieee39_ufls/dae_newton_prefault.mtx",
+    "reinit": "${GTLU_REAL_DIR}/ieee39_ufls/dae_reinit_fault.mtx",
+    "t": 16,
+    "order": 2,
+    "h": 0.0001,
+    "alpha_dump": 10000.0
+   },
+   "preconditioner": {
+    "spacetime": {
+     "newton": "${GTLU_REAL_DIR}/ieee39_ufls/dae_newton_prefault.mtx",
+     "reinit": "${GTLU_REAL_DIR}/ieee39_ufls/dae_reinit_fault.mtx",
+     "t": 16,
+     "order": 2,
+     "h": 0.0001,
+     "alpha_dump": 10000.0,
+     "alpha_circ": 0.01
+    }
+   },
+   "reference": "block forward substitution"
+  },
+  {
+   "name": "dae_st/cen_sen_2602/bdf1/T4",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "dae_spacetime",
+   "family_also": [
+    "block_toeplitz"
+   ],
+   "spacetime": {
+    "newton": "${GTLU_REAL_DIR}/cen_sen_2602/dae_newton_fault.mtx",
+    "reinit": "${GTLU_REAL_DIR}/cen_sen_2602/dae_reinit_fault.mtx",
+    "t": 4,
+    "order": 1,
+    "h": 0.0,
+    "alpha_dump": 0.0
+   }
+  },
+  {
+   "name": "dae_st/cen_sen_2602/bdf2/T4",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "dae_spacetime",
+   "family_also": [
+    "block_toeplitz"
+   ],
+   "spacetime": {
+    "newton": "${GTLU_REAL_DIR}/cen_sen_2602/dae_newton_fault.mtx",
+    "reinit": "${GTLU_REAL_DIR}/cen_sen_2602/dae_reinit_fault.mtx",
+    "t": 4,
+    "order": 2,
+    "h": 0.0,
+    "alpha_dump": 0.0
+   }
+  },
+  {
+   "name": "task/fgmres/cen_sen_2602/bdf2/T4",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "dae_spacetime",
+   "task": "fgmres",
+   "branch": "feat/recovered-lu-work",
+   "spacetime": {
+    "newton": "${GTLU_REAL_DIR}/cen_sen_2602/dae_newton_fault.mtx",
+    "reinit": "${GTLU_REAL_DIR}/cen_sen_2602/dae_reinit_fault.mtx",
+    "t": 4,
+    "order": 2,
+    "h": 0.0,
+    "alpha_dump": 0.0
+   },
+   "preconditioner": {
+    "spacetime": {
+     "newton": "${GTLU_REAL_DIR}/cen_sen_2602/dae_newton_fault.mtx",
+     "reinit": "${GTLU_REAL_DIR}/cen_sen_2602/dae_reinit_fault.mtx",
+     "t": 4,
+     "order": 2,
+     "h": 0.0,
+     "alpha_dump": 0.0,
+     "alpha_circ": 0.01
+    }
+   },
+   "reference": "block forward substitution"
+  },
+  {
+   "name": "dae_st/cen_sen_2602/bdf1/T16",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "dae_spacetime",
+   "family_also": [
+    "block_toeplitz"
+   ],
+   "spacetime": {
+    "newton": "${GTLU_REAL_DIR}/cen_sen_2602/dae_newton_fault.mtx",
+    "reinit": "${GTLU_REAL_DIR}/cen_sen_2602/dae_reinit_fault.mtx",
+    "t": 16,
+    "order": 1,
+    "h": 0.0,
+    "alpha_dump": 0.0
+   }
+  },
+  {
+   "name": "dae_st/cen_sen_2602/bdf2/T16",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "dae_spacetime",
+   "family_also": [
+    "block_toeplitz"
+   ],
+   "spacetime": {
+    "newton": "${GTLU_REAL_DIR}/cen_sen_2602/dae_newton_fault.mtx",
+    "reinit": "${GTLU_REAL_DIR}/cen_sen_2602/dae_reinit_fault.mtx",
+    "t": 16,
+    "order": 2,
+    "h": 0.0,
+    "alpha_dump": 0.0
+   }
+  },
+  {
+   "name": "dae_st/cen_sen_2602/bdf1/T32",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "dae_spacetime",
+   "family_also": [
+    "block_toeplitz"
+   ],
+   "spacetime": {
+    "newton": "${GTLU_REAL_DIR}/cen_sen_2602/dae_newton_fault.mtx",
+    "reinit": "${GTLU_REAL_DIR}/cen_sen_2602/dae_reinit_fault.mtx",
+    "t": 32,
+    "order": 1,
+    "h": 0.0,
+    "alpha_dump": 0.0
+   }
+  },
+  {
+   "name": "dae_st/cen_sen_2602/bdf2/T32",
+   "tier": "T2",
+   "family": "structured:toeplitz",
+   "kind": "dae_spacetime",
+   "family_also": [
+    "block_toeplitz"
+   ],
+   "spacetime": {
+    "newton": "${GTLU_REAL_DIR}/cen_sen_2602/dae_newton_fault.mtx",
+    "reinit": "${GTLU_REAL_DIR}/cen_sen_2602/dae_reinit_fault.mtx",
+    "t": 32,
+    "order": 2,
+    "h": 0.0,
+    "alpha_dump": 0.0
+   }
+  },
+  {
+   "name": "task/eig/circulant:random@64",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "eig",
+   "branch": "feat/eigen",
+   "structured": {
+    "name": "circulant:random",
+    "n": 64
+   }
+  },
+  {
+   "name": "task/svd/circulant:random@64",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "svd",
+   "branch": "feat/svd",
+   "structured": {
+    "name": "circulant:random",
+    "n": 64
+   }
+  },
+  {
+   "name": "task/cond/circulant:random@64",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "cond",
+   "branch": "feat/condition-estimators",
+   "structured": {
+    "name": "circulant:random",
+    "n": 64
+   }
+  },
+  {
+   "name": "task/eig/circulant:laplacian:1e-14@512",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "eig",
+   "branch": "feat/eigen",
+   "structured": {
+    "name": "circulant:laplacian:1e-14",
+    "n": 512
+   }
+  },
+  {
+   "name": "task/svd/circulant:laplacian:1e-14@512",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "svd",
+   "branch": "feat/svd",
+   "structured": {
+    "name": "circulant:laplacian:1e-14",
+    "n": 512
+   }
+  },
+  {
+   "name": "task/cond/circulant:laplacian:1e-14@512",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "cond",
+   "branch": "feat/condition-estimators",
+   "structured": {
+    "name": "circulant:laplacian:1e-14",
+    "n": 512
+   }
+  },
+  {
+   "name": "task/eig/th:neumann:0.25@256",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "eig",
+   "branch": "feat/eigen",
+   "structured": {
+    "name": "th:neumann:0.25",
+    "n": 256
+   }
+  },
+  {
+   "name": "task/svd/th:neumann:0.25@256",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "svd",
+   "branch": "feat/svd",
+   "structured": {
+    "name": "th:neumann:0.25",
+    "n": 256
+   }
+  },
+  {
+   "name": "task/cond/th:neumann:0.25@256",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "cond",
+   "branch": "feat/condition-estimators",
+   "structured": {
+    "name": "th:neumann:0.25",
+    "n": 256
+   }
+  },
+  {
+   "name": "task/svd/signal_hankel:two_area:clean@20",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "svd",
+   "branch": "feat/svd",
+   "structured": {
+    "name": "signal_hankel:two_area:clean",
+    "n": 20,
+    "shape": "rect"
+   }
+  },
+  {
+   "name": "task/geig/signal_hankel:two_area:clean@20",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "geig",
+   "branch": "feat/eigen",
+   "structured": {
+    "name": "signal_hankel:two_area:clean",
+    "n": 20,
+    "shape": "pencil"
+   }
+  },
+  {
+   "name": "task/svd/signal_hankel:two_area:40@20",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "svd",
+   "branch": "feat/svd",
+   "structured": {
+    "name": "signal_hankel:two_area:40",
+    "n": 20,
+    "shape": "rect"
+   }
+  },
+  {
+   "name": "task/geig/signal_hankel:two_area:40@20",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "geig",
+   "branch": "feat/eigen",
+   "structured": {
+    "name": "signal_hankel:two_area:40",
+    "n": 20,
+    "shape": "pencil"
+   }
+  },
+  {
+   "name": "task/svd/signal_hankel:double_pole:40@20",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "svd",
+   "branch": "feat/svd",
+   "structured": {
+    "name": "signal_hankel:double_pole:40",
+    "n": 20,
+    "shape": "rect"
+   }
+  },
+  {
+   "name": "task/geig/signal_hankel:double_pole:40@20",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "geig",
+   "branch": "feat/eigen",
+   "structured": {
+    "name": "signal_hankel:double_pole:40",
+    "n": 20,
+    "shape": "pencil"
+   }
+  },
+  {
+   "name": "task/svd/loewner:rlc6@10",
+   "tier": "T1",
+   "family": "structured:cauchy",
+   "kind": "gallery",
+   "task": "svd",
+   "branch": "feat/svd",
+   "structured": {
+    "name": "loewner:rlc6",
+    "n": 10
+   }
+  },
+  {
+   "name": "task/geig/loewner:rlc6@6",
+   "tier": "T1",
+   "family": "structured:cauchy",
+   "kind": "gallery",
+   "task": "geig",
+   "branch": "feat/eigen",
+   "structured": {
+    "name": "loewner:rlc6",
+    "n": 6,
+    "pencil": "loewner:rlc6:shifted"
+   }
+  },
+  {
+   "name": "task/complex-lu/line:transposed3@3",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "complex-lu",
+   "branch": "feat/complex-lu",
+   "structured": {
+    "name": "line:transposed3",
+    "n": 3
+   }
+  },
+  {
+   "name": "task/complex-lu/line:double6@6",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "complex-lu",
+   "branch": "feat/complex-lu",
+   "structured": {
+    "name": "line:double6",
+    "n": 6
+   }
+  },
+  {
+   "name": "task/cholesky/moment_hankel:legendre@16",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "cholesky",
+   "branch": "feat/cholesky",
+   "structured": {
+    "name": "moment_hankel:legendre",
+    "n": 16
+   }
+  },
+  {
+   "name": "task/cholesky/th:chebyshev_moments@16",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "cholesky",
+   "branch": "feat/cholesky",
+   "structured": {
+    "name": "th:chebyshev_moments",
+    "n": 16
+   }
+  },
+  {
+   "name": "task/cholesky/toeplitz:kms@64",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "cholesky",
+   "branch": "feat/cholesky",
+   "structured": {
+    "name": "toeplitz:kms",
+    "n": 64
+   }
+  },
+  {
+   "name": "task/cholesky/toeplitz:ar:2:0.9@64",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "cholesky",
+   "branch": "feat/cholesky",
+   "structured": {
+    "name": "toeplitz:ar:2:0.9",
+    "n": 64
+   }
+  },
+  {
+   "name": "task/cholesky/toeplitz:ar:2:0.999@256",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "cholesky",
+   "branch": "feat/cholesky",
+   "structured": {
+    "name": "toeplitz:ar:2:0.999",
+    "n": 256
+   }
+  },
+  {
+   "name": "task/eig/toeplitz:tridiag:2:-1@100",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "eig",
+   "branch": "feat/eigen",
+   "structured": {
+    "name": "toeplitz:tridiag:2:-1",
+    "n": 100
+   }
+  },
+  {
+   "name": "task/eig/toeplitz:convdiff:1@100",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "eig",
+   "branch": "feat/eigen",
+   "structured": {
+    "name": "toeplitz:convdiff:1",
+    "n": 100
+   }
+  },
+  {
+   "name": "task/eig/toeplitz:convdiff:10@100",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "eig",
+   "branch": "feat/eigen",
+   "structured": {
+    "name": "toeplitz:convdiff:10",
+    "n": 100
+   }
+  },
+  {
+   "name": "task/eig/toeplitz:grcar:3@100",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "eig",
+   "branch": "feat/eigen",
+   "structured": {
+    "name": "toeplitz:grcar:3",
+    "n": 100,
+    "generator": "eig_util.hpp grcar(n, 3)"
+   }
+  },
+  {
+   "name": "task/lsq/toeplitz:deconv:2@64/feat/sparse-qr",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "lsq",
+   "branch": "feat/sparse-qr",
+   "structured": {
+    "name": "toeplitz:deconv:2",
+    "n": 64,
+    "tikhonov": [
+     1e-10,
+     1e-06,
+     0.001
+    ]
+   }
+  },
+  {
+   "name": "task/lsq/toeplitz:deconv:3@64/feat/sparse-qr",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "lsq",
+   "branch": "feat/sparse-qr",
+   "structured": {
+    "name": "toeplitz:deconv:3",
+    "n": 64,
+    "tikhonov": [
+     1e-10,
+     1e-06,
+     0.001
+    ]
+   }
+  },
+  {
+   "name": "task/lsq/toeplitz:deconv:2@64/feat/svd",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "lsq",
+   "branch": "feat/svd",
+   "structured": {
+    "name": "toeplitz:deconv:2",
+    "n": 64,
+    "tikhonov": [
+     1e-10,
+     1e-06,
+     0.001
+    ]
+   }
+  },
+  {
+   "name": "task/lsq/toeplitz:deconv:3@64/feat/svd",
+   "tier": "T1",
+   "family": "structured:toeplitz",
+   "kind": "gallery",
+   "task": "lsq",
+   "branch": "feat/svd",
+   "structured": {
+    "name": "toeplitz:deconv:3",
+    "n": 64,
+    "tikhonov": [
+     1e-10,
+     1e-06,
+     0.001
+    ]
+   }
+  },
+  {
+   "name": "rnd/er:n=100,d=4:1",
+   "tier": "T0",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 100,
+     "d": 4
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/dd:n=100,d=4:1",
+   "tier": "T0",
+   "family": "random:dd",
+   "kind": "random",
+   "random": {
+    "generator": "dd",
+    "params": {
+     "n": 100,
+     "d": 4
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/geometric:n=100,d=5,form=1:1",
+   "tier": "T0",
+   "family": "random:geometric",
+   "kind": "random",
+   "random": {
+    "generator": "geometric",
+    "params": {
+     "n": 100,
+     "d": 5,
+     "form": 1
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/geometric:n=1000,d=5,form=1:1",
+   "tier": "T1",
+   "family": "random:geometric",
+   "kind": "random",
+   "random": {
+    "generator": "geometric",
+    "params": {
+     "n": 1000,
+     "d": 5,
+     "form": 1
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/geometric:n=10000,d=5,form=1:1",
+   "tier": "T1",
+   "family": "random:geometric",
+   "kind": "random",
+   "random": {
+    "generator": "geometric",
+    "params": {
+     "n": 10000,
+     "d": 5,
+     "form": 1
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/geometric:n=100000,d=5,form=1:1",
+   "tier": "T1",
+   "family": "random:geometric",
+   "kind": "random",
+   "random": {
+    "generator": "geometric",
+    "params": {
+     "n": 100000,
+     "d": 5,
+     "form": 1
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=100,d=2,values=0:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 100,
+     "d": 2,
+     "values": 0
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=100,d=2,values=1:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 100,
+     "d": 2,
+     "values": 1
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=100,d=2,values=2:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 100,
+     "d": 2,
+     "values": 2
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=100,d=4,values=0:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 100,
+     "d": 4,
+     "values": 0
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=100,d=4,values=1:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 100,
+     "d": 4,
+     "values": 1
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=100,d=4,values=2:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 100,
+     "d": 4,
+     "values": 2
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=100,d=8,values=0:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 100,
+     "d": 8,
+     "values": 0
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=100,d=8,values=1:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 100,
+     "d": 8,
+     "values": 1
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=100,d=8,values=2:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 100,
+     "d": 8,
+     "values": 2
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=100,d=16,values=0:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 100,
+     "d": 16,
+     "values": 0
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=100,d=16,values=1:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 100,
+     "d": 16,
+     "values": 1
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=100,d=16,values=2:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 100,
+     "d": 16,
+     "values": 2
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=1000,d=2,values=0:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 1000,
+     "d": 2,
+     "values": 0
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=1000,d=2,values=1:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 1000,
+     "d": 2,
+     "values": 1
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=1000,d=2,values=2:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 1000,
+     "d": 2,
+     "values": 2
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=1000,d=4,values=0:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 1000,
+     "d": 4,
+     "values": 0
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=1000,d=4,values=1:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 1000,
+     "d": 4,
+     "values": 1
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=1000,d=4,values=2:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 1000,
+     "d": 4,
+     "values": 2
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=1000,d=8,values=0:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 1000,
+     "d": 8,
+     "values": 0
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=1000,d=8,values=1:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 1000,
+     "d": 8,
+     "values": 1
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=1000,d=8,values=2:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 1000,
+     "d": 8,
+     "values": 2
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=1000,d=16,values=0:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 1000,
+     "d": 16,
+     "values": 0
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=1000,d=16,values=1:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 1000,
+     "d": 16,
+     "values": 1
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=1000,d=16,values=2:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 1000,
+     "d": 16,
+     "values": 2
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=10000,d=2,values=0:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 10000,
+     "d": 2,
+     "values": 0
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=10000,d=2,values=1:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 10000,
+     "d": 2,
+     "values": 1
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=10000,d=2,values=2:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 10000,
+     "d": 2,
+     "values": 2
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=10000,d=4,values=0:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 10000,
+     "d": 4,
+     "values": 0
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=10000,d=4,values=1:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 10000,
+     "d": 4,
+     "values": 1
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=10000,d=4,values=2:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 10000,
+     "d": 4,
+     "values": 2
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=10000,d=8,values=0:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 10000,
+     "d": 8,
+     "values": 0
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=10000,d=8,values=1:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 10000,
+     "d": 8,
+     "values": 1
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=10000,d=8,values=2:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 10000,
+     "d": 8,
+     "values": 2
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=10000,d=16,values=0:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 10000,
+     "d": 16,
+     "values": 0
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=10000,d=16,values=1:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 10000,
+     "d": 16,
+     "values": 1
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=10000,d=16,values=2:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 10000,
+     "d": 16,
+     "values": 2
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=100000,d=2,values=0:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 100000,
+     "d": 2,
+     "values": 0
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=100000,d=2,values=1:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 100000,
+     "d": 2,
+     "values": 1
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=100000,d=2,values=2:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 100000,
+     "d": 2,
+     "values": 2
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=100000,d=4,values=0:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 100000,
+     "d": 4,
+     "values": 0
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=100000,d=4,values=1:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 100000,
+     "d": 4,
+     "values": 1
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=100000,d=4,values=2:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 100000,
+     "d": 4,
+     "values": 2
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=100000,d=8,values=0:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 100000,
+     "d": 8,
+     "values": 0
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=100000,d=8,values=1:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 100000,
+     "d": 8,
+     "values": 1
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=100000,d=8,values=2:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 100000,
+     "d": 8,
+     "values": 2
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=100000,d=16,values=0:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 100000,
+     "d": 16,
+     "values": 0
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=100000,d=16,values=1:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 100000,
+     "d": 16,
+     "values": 1
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=100000,d=16,values=2:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 100000,
+     "d": 16,
+     "values": 2
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/geometric:n=1000,d=5,form=0:1",
+   "tier": "T2",
+   "family": "random:geometric",
+   "kind": "random",
+   "random": {
+    "generator": "geometric",
+    "params": {
+     "n": 1000,
+     "d": 5,
+     "form": 0
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/geometric:n=10000,d=5,form=0:1",
+   "tier": "T2",
+   "family": "random:geometric",
+   "kind": "random",
+   "random": {
+    "generator": "geometric",
+    "params": {
+     "n": 10000,
+     "d": 5,
+     "form": 0
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/geometric:n=1000,d=5,form=2:1",
+   "tier": "T2",
+   "family": "random:geometric",
+   "kind": "random",
+   "random": {
+    "generator": "geometric",
+    "params": {
+     "n": 1000,
+     "d": 5,
+     "form": 2
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/geometric:n=10000,d=5,form=2:1",
+   "tier": "T2",
+   "family": "random:geometric",
+   "kind": "random",
+   "random": {
+    "generator": "geometric",
+    "params": {
+     "n": 10000,
+     "d": 5,
+     "form": 2
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/smallworld:n=1000,d=5,form=0:1",
+   "tier": "T2",
+   "family": "random:smallworld",
+   "kind": "random",
+   "random": {
+    "generator": "smallworld",
+    "params": {
+     "n": 1000,
+     "d": 5,
+     "form": 0
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/smallworld:n=10000,d=5,form=0:1",
+   "tier": "T2",
+   "family": "random:smallworld",
+   "kind": "random",
+   "random": {
+    "generator": "smallworld",
+    "params": {
+     "n": 10000,
+     "d": 5,
+     "form": 0
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/smallworld:n=1000,d=5,form=1:1",
+   "tier": "T2",
+   "family": "random:smallworld",
+   "kind": "random",
+   "random": {
+    "generator": "smallworld",
+    "params": {
+     "n": 1000,
+     "d": 5,
+     "form": 1
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/smallworld:n=10000,d=5,form=1:1",
+   "tier": "T2",
+   "family": "random:smallworld",
+   "kind": "random",
+   "random": {
+    "generator": "smallworld",
+    "params": {
+     "n": 10000,
+     "d": 5,
+     "form": 1
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/smallworld:n=1000,d=5,form=2:1",
+   "tier": "T2",
+   "family": "random:smallworld",
+   "kind": "random",
+   "random": {
+    "generator": "smallworld",
+    "params": {
+     "n": 1000,
+     "d": 5,
+     "form": 2
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/smallworld:n=10000,d=5,form=2:1",
+   "tier": "T2",
+   "family": "random:smallworld",
+   "kind": "random",
+   "random": {
+    "generator": "smallworld",
+    "params": {
+     "n": 10000,
+     "d": 5,
+     "form": 2
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/radial:n=1000,d=5,form=0:1",
+   "tier": "T2",
+   "family": "random:radial",
+   "kind": "random",
+   "random": {
+    "generator": "radial",
+    "params": {
+     "n": 1000,
+     "d": 5,
+     "form": 0
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/radial:n=10000,d=5,form=0:1",
+   "tier": "T2",
+   "family": "random:radial",
+   "kind": "random",
+   "random": {
+    "generator": "radial",
+    "params": {
+     "n": 10000,
+     "d": 5,
+     "form": 0
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/radial:n=1000,d=5,form=1:1",
+   "tier": "T2",
+   "family": "random:radial",
+   "kind": "random",
+   "random": {
+    "generator": "radial",
+    "params": {
+     "n": 1000,
+     "d": 5,
+     "form": 1
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/radial:n=10000,d=5,form=1:1",
+   "tier": "T2",
+   "family": "random:radial",
+   "kind": "random",
+   "random": {
+    "generator": "radial",
+    "params": {
+     "n": 10000,
+     "d": 5,
+     "form": 1
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/radial:n=1000,d=5,form=2:1",
+   "tier": "T2",
+   "family": "random:radial",
+   "kind": "random",
+   "random": {
+    "generator": "radial",
+    "params": {
+     "n": 1000,
+     "d": 5,
+     "form": 2
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/radial:n=10000,d=5,form=2:1",
+   "tier": "T2",
+   "family": "random:radial",
+   "kind": "random",
+   "random": {
+    "generator": "radial",
+    "params": {
+     "n": 10000,
+     "d": 5,
+     "form": 2
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/er:n=1000,d=4,diag=0:1",
+   "tier": "T2",
+   "family": "random:er",
+   "kind": "random",
+   "random": {
+    "generator": "er",
+    "params": {
+     "n": 1000,
+     "d": 4,
+     "diag": 0
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/spd:n=5000,d=6:1",
+   "tier": "T2",
+   "family": "random:spd",
+   "kind": "random",
+   "random": {
+    "generator": "spd",
+    "params": {
+     "n": 5000,
+     "d": 6
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/indefinite:n=5000,d=6,p=2000:1",
+   "tier": "T2",
+   "family": "random:indefinite",
+   "kind": "random",
+   "random": {
+    "generator": "indefinite",
+    "params": {
+     "n": 5000,
+     "d": 6,
+     "p": 2000
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/nonnormal:n=200,kappa=1e+08:1",
+   "tier": "T2",
+   "family": "random:nonnormal",
+   "kind": "random",
+   "random": {
+    "generator": "nonnormal",
+    "params": {
+     "n": 200,
+     "kappa": 100000000.0
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "rnd/lpbasis:n=5000,d=4:1",
+   "tier": "T2",
+   "family": "random:lpbasis",
+   "kind": "random",
+   "random": {
+    "generator": "lpbasis",
+    "params": {
+     "n": 5000,
+     "d": 4
+    },
+    "seed": 1
+   }
+  },
+  {
+   "name": "kron/lehmer6xkms5",
+   "tier": "T0",
+   "family": "kronecker",
+   "kind": "kronecker",
+   "kronecker": {
+    "a": "gal/lehmer6x",
+    "b": "gal/kms5x",
+    "op": "product"
+   }
+  },
+  {
+   "name": "kron/periods24_bcspwr06",
+   "tier": "T1",
+   "family": "kronecker",
+   "kind": "kronecker",
+   "kronecker": {
+    "a": "ss/bcspwr06",
+    "op": "periods",
+    "t": 24,
+    "coupling": 0.0
+   }
+  },
+  {
+   "name": "kron/hilbert8xpascal8",
+   "tier": "T2",
+   "family": "kronecker",
+   "kind": "kronecker",
+   "kronecker": {
+    "a": "gal/hilbert8",
+    "b": "gal/pascal8x",
+    "op": "product"
+   }
+  },
+  {
+   "name": "gal/pascal8x",
+   "tier": "T2",
+   "family": "gallery",
+   "kind": "gallery",
+   "gallery": {
+    "name": "pascal",
+    "n": 8
+   }
+  },
+  {
+   "name": "kron/kms300xminij300",
+   "tier": "T2",
+   "family": "kronecker",
+   "kind": "kronecker",
+   "kronecker": {
+    "a": "gal/kms300x",
+    "b": "gal/minij300x",
+    "op": "product"
+   }
+  },
+  {
+   "name": "gal/kms300x",
+   "tier": "T2",
+   "family": "gallery",
+   "kind": "gallery",
+   "gallery": {
+    "name": "kms",
+    "n": 300
+   }
+  },
+  {
+   "name": "gal/minij300x",
+   "tier": "T2",
+   "family": "gallery",
+   "kind": "gallery",
+   "gallery": {
+    "name": "minij",
+    "n": 300
+   }
+  },
+  {
+   "name": "kron/periods24c_bcspwr06",
+   "tier": "T2",
+   "family": "kronecker",
+   "kind": "kronecker",
+   "family_also": [
+    "block_toeplitz"
+   ],
+   "kronecker": {
+    "a": "ss/bcspwr06",
+    "op": "periods",
+    "t": 24,
+    "coupling": -0.5
+   }
+  }
+ ]
+}

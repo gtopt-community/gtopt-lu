@@ -122,12 +122,16 @@ struct ColumnOrder
 /// graph, ordered upper block triangular, the matched row preferred.
 /// `singular` with `index` an unmatched column when the pattern is
 /// structurally singular.  `btf_md` adds the minimum-degree order inside
-/// the blocks.  O(n + nnz) for natural; the transversal is
-/// O(n · nnz) worst case, near O(nnz) in practice.
+/// the blocks, `btf_amd` the approximate minimum-degree order.  O(n + nnz) for
+/// natural; the transversal is O(n · nnz) worst case, near O(nnz) in practice.
 [[nodiscard]] Status column_order(const Pattern& p,
                                   Ordering ordering,
                                   ColumnOrder& out,
                                   Index& index) noexcept;
+/// The approximate minimum-degree elimination order of a symmetric graph
+/// (`adj`: sorted neighbours, no self loop), sparse_lu_pivoting.cpp.
+[[nodiscard]] std::vector<Index> amd_graph_order(
+    std::vector<std::vector<Index>> adj);
 /// Row / column power-of-two max scaling (`Scaling::max`) of A =
 /// `values`: r_i = 2^-e with max_j |a_ij| in [2^(e-1), 2^e), then c_j
 /// likewise on R A.  Empty / non-finite rows or columns get 1 (the pivot
@@ -146,6 +150,8 @@ struct ThresholdLu
   IndexVector<Index> pinv {}, lp {}, li {}, up {}, ui {}, mark {}, stack {},
       pstack {}, reach {};
   IndexVector<double> lx {}, ux {}, x {};
+  /// `ThresholdParams::row_test`: max_j |c_ij| per row of A, by row
+  IndexVector<double> rmax {};
   /// growth (as `NumericStats`), off-preferred pivots of the last factor
   double growth {-1.0};
   double row_growth {-1.0};
@@ -153,12 +159,27 @@ struct ThresholdLu
   Index growth_row {0};  ///< pivot position of max|U|
   Index off_preferred {0};
 };
+/// Roundoff floor of every builtin pivot test, whatever
+/// `Options::pivot_tolerance` and `pivot_mode` are: a pivot with
+/// |d| <= k_pivot_roundoff · s, s the magnitude its test reads (the
+/// largest entry of its row, or its column, of A and of U), is noise
+/// left by cancellation, not a pivot, and fails (`tiny_pivot`, or
+/// `singular` when exactly 0).  c · eps with c = 1e3 (2.2e-13).  The
+/// tolerance then only adds to it: `pivot_tolerance = 0` means "no
+/// tolerance above roundoff".  Before, 0 accepted a roundoff pivot and
+/// factored the rest of the matrix on multipliers of about 1e16.
+inline constexpr double k_pivot_roundoff =
+    1e3 * std::numeric_limits<double>::epsilon();
+
 /// What `threshold_factor` judges a pivot by.
 struct ThresholdParams
 {
   double u {0.001};  ///< `Options::pivot_threshold`, in (0, 1]
   double tol {1e-12};  ///< `Options::pivot_tolerance`
   bool relative {true};  ///< `PivotMode::relative`: column-relative test
+  /// `Options::threshold_row_test` (with `relative`): the pivot judged
+  /// against the largest |entry| of its row of the (scaled) A
+  bool row_test {false};
 };
 /// Threshold partial pivoting of C = P (R A Cs) Q, Q = `order.q`
 /// (Gilbert–Peierls: per column a sparse triangular solve on the
@@ -182,6 +203,36 @@ struct ThresholdParams
                                       IndexVector<double>& u,
                                       IndexVector<double>& d,
                                       Index& index) noexcept;
+/// A read-only view of the builtin factors of one `Numeric`, for the
+/// kernels that solve with them outside the backend table (the
+/// multi-right-hand-side and low-rank update solves, multi_rhs.cpp):
+/// P R A C Q = L (D + U), L unit lower and U strictly upper, both by rows
+/// in pivot order.  A solve of A x = b is y_k = rs_k b_{prow_k}, then
+/// L (D + U) z = y, then x_{q_k} = cs_k z_k.  Valid until the next
+/// factor / refactor of that Numeric (the arrays may be reallocated).
+struct FactorView
+{
+  Index n {0};
+  const Index* l_ptr {nullptr};  ///< row k of L: [l_ptr[k], l_ptr[k+1])
+  const Index* l_col {nullptr};
+  const Index* u_ptr {nullptr};  ///< row k of U
+  const Index* u_col {nullptr};
+  const double* l {nullptr};
+  const double* u {nullptr};
+  const double* d {nullptr};
+  const Index* prow {nullptr};  ///< pivot k -> row of A; nullptr: k
+  const Index* q {nullptr};  ///< pivot k -> column of A; nullptr: k
+  const double* rs {nullptr};  ///< row scale by pivot; nullptr: 1
+  const double* cs {nullptr};  ///< column scale by pivot; nullptr: 1
+  /// 2x2 block pivots in the last factor: the scalar view above does not
+  /// describe the factors (the multi-RHS kernels refuse it)
+  bool block_pivots {false};
+};
+/// The view of `numeric` (a builtin numeric handle of `sym`, factored):
+/// true and `out` filled, or false (another backend, no handle).
+[[nodiscard]] bool builtin_factor_view(const Symbolic& sym,
+                                       const void* numeric,
+                                       FactorView& out) noexcept;
 /// The builtin backend's table (sparse_lu.cpp).
 [[nodiscard]] const Symbolic::Ops* builtin_ops() noexcept;
 /// Eigen's table, or nullptr when built without Eigen.

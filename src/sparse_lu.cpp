@@ -22,14 +22,22 @@
 #include <new>
 #include <numeric>
 #include <optional>
+#include <ranges>
 #include <stdexcept>
 #include <string>
 #include <string_view>
 #include <utility>
 #include <vector>
 
+#include <gtlu/condition.hpp>
+#include <gtlu/executor.hpp>
 #include <gtlu/sparse_lu.hpp>
 #include <gtlu/sparse_lu_backend.hpp>
+
+#include "sparse_internal.hpp"
+#include "sparse_lu_block.hpp"
+#include "sparse_lu_builtin.hpp"
+#include "sparse_lu_rows.hpp"
 
 namespace gtlu
 {
@@ -64,10 +72,8 @@ namespace
 [[nodiscard]] constexpr bool ascii_iequals(std::string_view text,
                                            std::string_view name) noexcept
 {
-  return std::ranges::equal(text,
-                            name,
-                            [](char a, char b)
-                            { return to_lower_char(a) == b; });
+  return std::ranges::equal(
+      text, name, [](char a, char b) { return to_lower_char(a) == b; });
 }
 }  // namespace
 
@@ -129,6 +135,8 @@ std::string_view ordering_name(Ordering o) noexcept
       return "btf";
     case Ordering::btf_md:
       return "btf_md";
+    case Ordering::btf_amd:
+      return "btf_amd";
   }
   return "?";
 }
@@ -156,7 +164,9 @@ std::optional<Pivoting> parse_pivoting(std::string_view name) noexcept
 
 std::optional<Ordering> parse_ordering(std::string_view name) noexcept
 {
-  for (const auto o : {Ordering::natural, Ordering::btf, Ordering::btf_md}) {
+  for (const auto o :
+       {Ordering::natural, Ordering::btf, Ordering::btf_md, Ordering::btf_amd})
+  {
     if (ascii_iequals(name, ordering_name(o))) {
       return o;
     }
@@ -245,46 +255,52 @@ Pattern detail::finish_pattern(Index n,
 namespace
 {
 
-struct BuiltinSymbolic : detail::BuiltinRows
+/// The symbolic structure (src/sparse_lu_builtin.hpp): shared with the
+/// complex numeric object, which factors on the same analysis.
+using detail::BuiltinSymbolic;
+
+struct ParallelRowsDeleter
 {
-  Index n {0};
-  /// Options::pivoting / scaling.  `threshold`: the BuiltinRows above
-  /// stay empty (the structure depends on the pivots: it lives in the
-  /// numeric object), `order` is the column pre-order.  `pattern` is a
-  /// copy of the CSC pattern, kept when the threshold factor or the
-  /// equilibration needs it (the factor entry points get only values).
-  Pivoting pivoting {Pivoting::static_order};
-  Scaling scaling {Scaling::none};
-  detail::ColumnOrder order {};
-  Pattern pattern {};
-  /// Options::threshold_fallback (static order): `order` is computed too;
-  /// `static_ok` false when the static structure failed (a structurally
-  /// zero diagonal): every factor is then a threshold one
-  bool fallback {false};
-  bool static_ok {true};
-  /// Options::block_pivot_starts (empty: none declared): 1 at each k of
-  /// a declared pair (k, k+1); u01[k] = 1 when U(k, :) starts with k+1
-  /// (the block's B01 slot), l10[k] = 1 when L(k+1, :) ends with k (B10)
-  IndexVector<char> block_start {}, u01 {}, l10 {};
+  void operator()(detail::ParallelRows* p) const noexcept
+  {
+    detail::free_parallel_rows(p);
+  }
 };
 
 struct BuiltinNumeric
 {
+  // members by alignment (containers / pointers, doubles, 64-bit, int32s,
+  // flags): no padding
   IndexVector<double> l, u, d, w;
-  double tol {1e-12};
-  PivotMode mode {PivotMode::relative};
-  double growth_limit {0.0};  ///< 0 = off
-  /// Options::pivot_perturbation / perturbation_limit
-  bool perturb {false};
-  std::int32_t perturb_limit {0};
-  std::int32_t perturbations {0};  ///< of the last factor
   /// 2x2 block pivots of the last factor (sized n only when pairs are
   /// declared): blk[k] = 1 when (k, k+1) is a block pivot, its
   /// off-diagonals B01 / B10 (d[k], d[k+1] hold B00 / B11; the U slot of
   /// B01 and the L slot of B10 hold 0)
   IndexVector<char> blk {};
   IndexVector<double> b01 {}, b10 {};
-  std::int32_t nblocks {0};
+  /// Options::pivoting threshold: the pivots, the structure of P A Q and
+  /// the Gilbert–Peierls workspace; `tf_valid` once a factor succeeded
+  /// (a refactor then runs the static kernel on `rows`)
+  detail::ThresholdLu tf {};
+  detail::BuiltinRows rows {};
+  /// Options::scaling max: r / c by row / column of A, rs / cs by pivot
+  /// position (rs[k] = r[prow[k]], cs[k] = c[q[k]]); 1 without scaling.
+  /// `tmp` is the solve's permuted right-hand side.
+  IndexVector<double> r {}, c {}, rs {}, cs {}, tmp {};
+  /// Options::condition_ice: the ICE workspace (n), empty when off
+  std::vector<double> ice {};
+  /// Options::max_threads > 1: the parallel kernel's state
+  /// (sparse_lu_parallel.cpp), nullptr otherwise; `rows_gen` counts the
+  /// threshold factors (each one may change `rows`)
+  std::unique_ptr<detail::ParallelRows, ParallelRowsDeleter> par {};
+  /// the block path (BuiltinSymbolic::block): its factors; whether the
+  /// last factor handed the matrix to the threshold fallback (a pivot
+  /// block singular / ill-conditioned, or growth) is `block_fell_back`,
+  /// at which block (block order) `block_fail`, and the largest κ1 of a
+  /// pivot block `block_cond`
+  std::unique_ptr<detail::BlockNumeric> block {};
+  double tol {1e-12};
+  double growth_limit {0.0};  ///< 0 = off
   /// Element growth of the last factor (NumericStats::last_growth, ...):
   /// max|U| / max|A| (U with its diagonal), and the largest per-row
   /// ratio max(|d_k|, max_j |u_kj|) / max_j |a_kj| with its row; -1 when
@@ -292,12 +308,19 @@ struct BuiltinNumeric
   /// or the factor failed before its end
   double growth {-1.0};
   double row_growth {-1.0};
-  Index row_growth_row {-1};
   /// min |d_k| / max |d_k| of the last successful factor, -1 none
   double pivot_ratio {-1.0};
-  /// Options::pivoting threshold: the pivots, the structure of P A Q and
-  /// the Gilbert–Peierls workspace; `tf_valid` once a factor succeeded
-  /// (a refactor then runs the static kernel on `rows`)
+  double block_cond {-1.0};  ///< the block path, see `block` above
+  double u_threshold {0.1};
+  std::uint64_t rows_gen {0};
+  /// Options::pivot_perturbation / perturbation_limit
+  std::int32_t perturb_limit {0};
+  std::int32_t perturbations {0};  ///< of the last factor
+  std::int32_t nblocks {0};
+  Index row_growth_row {-1};
+  Index block_fail {-1};  ///< the block path, see `block` above
+  PivotMode mode {PivotMode::relative};
+  bool perturb {false};
   /// `threshold`: the factors held are threshold ones (P A Q, `rows`);
   /// `threshold_mode`: Pivoting::threshold configured; `fallback`:
   /// Options::threshold_fallback; `fell_back`: the last factor did
@@ -305,15 +328,13 @@ struct BuiltinNumeric
   bool threshold_mode {false};
   bool fallback {false};
   bool fell_back {false};
-  double u_threshold {0.1};
-  detail::ThresholdLu tf {};
-  detail::BuiltinRows rows {};
+  bool block_fell_back {false};  ///< the block path, see `block` above
+  bool row_test {false};  ///< Options::threshold_row_test
+  /// Options::threshold_retry_partial; `retried`: the last factor did
+  bool retry_partial {true};
+  bool retried {false};
   bool tf_valid {false};
-  /// Options::scaling max: r / c by row / column of A, rs / cs by pivot
-  /// position (rs[k] = r[prow[k]], cs[k] = c[q[k]]); 1 without scaling.
-  /// `tmp` is the solve's permuted right-hand side.
   bool scaled {false};
-  IndexVector<double> r {}, c {}, rs {}, cs {}, tmp {};
 };
 
 /// The growth record of a factor: the totals and the worst row.
@@ -382,6 +403,31 @@ Status builtin_analyze(const Pattern& p,
     s->n = p.n;
     s->pivoting = opts.pivoting;
     s->scaling = opts.scaling;
+    if (opts.block_size > 1 || !opts.block_partition.empty()) {
+      // the block path; the threshold factor (on the block order, or on
+      // a scalar order when a diagonal block is absent) is its fallback
+      s->pattern = p;
+      s->fallback = true;
+      s->static_ok = false;
+      auto blk = std::make_shared<detail::BlockSymbolic>();
+      const auto st = detail::block_analyze(p, opts, *blk, s->order, *index);
+      if (st == Status::ok) {
+        s->block = std::move(blk);
+      } else if (st == Status::singular) {
+        // a structurally zero pivot block: threshold factors only
+        if (const auto st2 =
+                detail::column_order(p, opts.ordering, s->order, *index);
+            st2 != Status::ok)
+        {
+          return st2;
+        }
+        *index = -1;
+      } else {
+        return st;
+      }
+      *out = s.release();
+      return Status::ok;
+    }
     const bool thr = opts.pivoting == Pivoting::threshold;
     s->fallback = !thr && opts.threshold_fallback;
     if (thr || s->fallback || opts.scaling != Scaling::none) {
@@ -454,7 +500,8 @@ std::size_t builtin_symbolic_bytes(const void* sp) noexcept
             + s.u_col.capacity() + s.order.q.capacity()
             + s.order.prefer.capacity() + s.pattern.col_ptr.capacity()
             + s.pattern.row_idx.capacity()))
-      + s.block_start.capacity() + s.u01.capacity() + s.l10.capacity();
+      + s.block_start.capacity() + s.u01.capacity() + s.l10.capacity()
+      + (s.block ? detail::block_symbolic_bytes(*s.block) : 0);
 }
 
 Status builtin_create(  // the sizes come from the symbolic object
@@ -479,6 +526,8 @@ Status builtin_create(  // the sizes come from the symbolic object
     num->threshold = num->threshold_mode;
     num->fallback = s.fallback;
     num->u_threshold = opts.threshold_u;
+    num->row_test = opts.threshold_row_test;
+    num->retry_partial = opts.threshold_retry_partial;
     num->scaled = s.scaling != Scaling::none;
     if (num->threshold_mode || num->fallback || num->scaled) {
       num->r.assign(s.n, 1.0);
@@ -487,10 +536,28 @@ Status builtin_create(  // the sizes come from the symbolic object
       num->cs.assign(s.n, 1.0);
       num->tmp.assign(s.n, 0.0);
     }
+    if (opts.condition_ice) {
+      num->ice.assign(static_cast<std::size_t>(s.n), 0.0);
+    }
+    // the 2x2 block kernel stays serial (its pairs couple two rows)
+    if (s.block_start.empty()) {
+      num->par.reset(detail::make_parallel_rows({
+          .max_threads = opts.max_threads,
+          .min_work = opts.parallel_min_work,
+      }));
+    }
     if (!s.block_start.empty()) {
       num->blk.assign(s.n, 0);
       num->b01.assign(s.n, 0.0);
       num->b10.assign(s.n, 0.0);
+    }
+    if (s.block) {
+      num->block = std::make_unique<detail::BlockNumeric>();
+      if (const auto st = detail::block_create(*s.block, opts, *num->block);
+          st != Status::ok)
+      {
+        return st;
+      }
     }
     *out = num.release();
     return Status::ok;
@@ -525,6 +592,8 @@ struct BlockRow
   double a_row {0.0};
   double u_row {0.0};
   double poison {0.0};
+  /// the largest partial sum of d_i (`scalar_factor`'s roundoff floor)
+  double dmag {0.0};
   /// w[skip] when the row skipped the elimination by row `skip` (the
   /// B10 entry of a block's second row), else 0
   double skipped {0.0};
@@ -555,6 +624,7 @@ BlockRow builtin_block_row(const BuiltinSymbolic& s,
     r.a_row = std::max(r.a_row, std::abs(v));
     r.poison += v * 0.0;
   }
+  r.dmag = std::abs(w[i]);
   const auto eliminate = [&](Index k, double lik)
   {
     // a block row's B01 slot holds 0: skip it (k + 1 is eliminated
@@ -565,6 +635,7 @@ BlockRow builtin_block_row(const BuiltinSymbolic& s,
         w[u_col[q]] -= lik * u[q];
       }
     }
+    r.dmag = std::max(r.dmag, std::abs(w[i]));
   };
   for (Index p = s.l_ptr[i]; p < s.l_ptr[i + 1]; ++p) {
     const Index k = l_col[p];
@@ -638,7 +709,9 @@ Status builtin_factor_blocks(const BuiltinSymbolic& s,
     double di = r.di;
     const double s_i = std::max(r.a_row, r.u_row);
     const double scale = s_i + r.poison;
-    if (!std::isfinite(di) || !(std::abs(di) > f.tol * scale)) {
+    if (!std::isfinite(di) || !(std::abs(di) > f.tol * scale)
+        || !(std::abs(di) > detail::k_pivot_roundoff * r.dmag))
+    {
       if (s.block_start[i] != 0 && std::isfinite(di) && std::isfinite(scale)) {
         const auto r2 = builtin_block_row(s, f, values, i + 1, i);
         const double b01 = s.u01[i] != 0 ? u[s.u_ptr[i]] : 0.0;
@@ -648,7 +721,9 @@ Status builtin_factor_blocks(const BuiltinSymbolic& s,
             std::max({r2.a_row, r2.u_row, std::abs(b10)}) + r2.poison;
         const double det = (di * d1) - (b01 * b10);
         if (std::isfinite(det) && std::isfinite(s_1)
-            && std::abs(det) > f.tol * s_i * s_1)
+            && std::abs(det) > f.tol * s_i * s_1
+            && std::abs(det) > detail::k_pivot_roundoff
+                    * std::max(std::abs(di * d1), std::abs(b01 * b10)))
         {
           f.blk[i] = 1;
           f.b01[i] = b01;
@@ -798,99 +873,82 @@ Status scalar_factor(const detail::BuiltinRows& s,
                      Index n,
                      BuiltinNumeric& f,
                      const double* values,
-                     Index* index) noexcept
+                     Index* index,
+                     std::uint64_t structure) noexcept
 {
-  double* w = f.w.data();
-  [[maybe_unused]] const double* rs = f.rs.data();
-  [[maybe_unused]] const double* cs = f.cs.data();
-  const Index* l_col = s.l_col.data();
-  const Index* u_col = s.u_col.data();
-  double* l = f.l.data();
-  double* u = f.u.data();
-  double* d = f.d.data();
   const bool relative = f.mode == PivotMode::relative;
   const bool growth = f.growth_limit > 0.0;
   const bool scan = relative || growth;
+  // one row = detail::factor_row (sparse_lu_rows.hpp), shared with the
+  // parallel kernel so that both compute the same bits
+  const detail::RowArgs args {
+      .a_ptr = s.a_ptr.data(),
+      .a_col = s.a_col.data(),
+      .a_pos = s.a_pos.data(),
+      .l_ptr = s.l_ptr.data(),
+      .l_col = s.l_col.data(),
+      .u_ptr = s.u_ptr.data(),
+      .u_col = s.u_col.data(),
+      .values = values,
+      .rs = f.rs.data(),
+      .cs = f.cs.data(),
+      .l = f.l.data(),
+      .u = f.u.data(),
+      .d = f.d.data(),
+      .tol = f.tol,
+      .relative = relative,
+      .scan = scan,
+      .perturb = f.perturb,
+  };
   GrowthTrack g;  // growth and the stats, whenever the row maxima exist
   f.growth = -1.0;
   f.row_growth = -1.0;
   f.row_growth_row = -1;
   f.perturbations = 0;
-  for (Index i = 0; i < n; ++i) {
-    double a_row = 0.0;
-    double u_row = 0.0;
-    // NaN when row i of A, its L multipliers or its U entries hold a
-    // NaN / Inf (v * 0.0 is NaN for a non-finite v, else 0).  Not
-    // redundant: std::max drops a NaN operand, so a_row / u_row miss it,
-    // and a non-finite entry off the pivot need not reach d_i (the
-    // elimination only touches the columns of U(k,:), and the
-    // `lik != 0.0` skip never forms 0 * Inf).  Without it a NaN / Inf
-    // off the diagonal could pass the pivot test.
-    double poison = 0.0;
-    // the same, for the entries of row i of A alone: a NaN / Inf given
-    // by the caller is reported as `invalid_value`, not as a pivot
-    double poison_a = 0.0;
-    for (Index q = s.a_ptr[i]; q < s.a_ptr[i + 1]; ++q) {
-      // `Scaled` is a template constant: the unscaled kernel multiplies
-      // by a literal 1.0, which the compiler folds away (x · 1 = x)
-      const double v =
-          values[s.a_pos[q]] * (Scaled ? rs[i] * cs[s.a_col[q]] : 1.0);
-      w[s.a_col[q]] = v;
-      if (scan) {
-        a_row = std::max(a_row, std::abs(v));
-        poison_a += v * 0.0;
-      }
+  // Options::max_threads > 1: the rows on the elimination DAG
+  // (sparse_lu_parallel.cpp); it declines (-1) below the work cutoff
+  detail::RowsOutcome par_out;
+  Status par_st = Status::ok;
+  Index par_index = -1;
+  if (f.par != nullptr
+      && detail::parallel_rows_factor(*f.par,
+                                      s,
+                                      structure,
+                                      args,
+                                      Scaled,
+                                      f.perturb_limit,
+                                      n,
+                                      par_out,
+                                      par_st,
+                                      par_index)
+          >= 0)
+  {
+    f.perturbations = par_out.perturbations;
+    if (par_st != Status::ok) {
+      *index = par_index;
+      return par_st;
     }
-    poison += poison_a;
-    for (Index p = s.l_ptr[i]; p < s.l_ptr[i + 1]; ++p) {
-      const Index k = l_col[p];
-      const double lik = w[k] / d[k];
-      l[p] = lik;
-      w[k] = 0.0;
-      if (lik != 0.0) {
-        for (Index q = s.u_ptr[k]; q < s.u_ptr[k + 1]; ++q) {
-          w[u_col[q]] -= lik * u[q];
-        }
-      }
-      if (scan) {
-        poison += lik * 0.0;
-      }
-    }
-    double di = w[i];
-    d[i] = di;
-    w[i] = 0.0;
-    for (Index q = s.u_ptr[i]; q < s.u_ptr[i + 1]; ++q) {
-      const double v = w[u_col[q]];
-      u[q] = v;
-      w[u_col[q]] = 0.0;
-      if (scan) {
-        u_row = std::max(u_row, std::abs(v));
-        poison += v * 0.0;
-      }
-    }
-    // rows below i were not started: w is clean on every return
-    const double scale = relative ? std::max(a_row, u_row) + poison : 1.0;
-    if (!std::isfinite(di) || !(std::abs(di) > f.tol * scale)) {
-      // static-pivot perturbation (relative mode only, `analyze` checks):
-      // a finite tiny pivot of a finite, nonzero row becomes
-      // sign(d_i)·sqrt(eps)·s_i, within the cap
-      const double s_i = std::max(a_row, u_row);
-      if (f.perturb && std::isfinite(di) && std::isfinite(scale) && s_i > 0.0
-          && f.perturbations < f.perturb_limit)
-      {
-        di = std::copysign(k_sqrt_eps * s_i, di);
-        d[i] = di;
-        ++f.perturbations;
-      } else {
+    g.a_max = par_out.a_max;
+    g.u_max = par_out.u_max;
+    g.u_arg = par_out.u_arg;
+    g.row_max = par_out.row_max;
+    g.row_arg = par_out.row_arg;
+  } else {
+    double* w = f.w.data();
+    for (Index i = 0; i < n; ++i) {
+      // rows below i were not started: w is clean on every return
+      const auto r = detail::factor_row<Scaled>(
+          args, i, w, f.perturbations < f.perturb_limit, detail::NoWait {});
+      if (r.status != Status::ok) {
         *index = i;
-        if (std::isnan(poison_a)) {
-          return Status::invalid_value;
-        }
-        return di == 0.0 ? Status::singular : Status::tiny_pivot;
+        return r.status;
       }
-    }
-    if (scan) {
-      g.add(i, a_row, std::max(std::abs(di), u_row));
+      if (r.perturbed) {
+        ++f.perturbations;
+      }
+      if (scan) {
+        g.add(i, r.a_row, std::max(std::abs(f.d[i]), r.u_row));
+      }
     }
   }
   if (scan) {
@@ -928,14 +986,18 @@ void permute_scales(const BuiltinSymbolic& s, BuiltinNumeric& f) noexcept
   }
 }
 
+/// `structure`: which row structure `rows` is (0 the symbolic one, else
+/// the generation of the threshold pivots' `f.rows`), for the schedule
+/// of the parallel kernel
 Status run_scalar(const detail::BuiltinRows& rows,
                   Index n,
                   BuiltinNumeric& f,
                   const double* values,
-                  Index* index) noexcept
+                  Index* index,
+                  std::uint64_t structure) noexcept
 {
-  return f.scaled ? scalar_factor<true>(rows, n, f, values, index)
-                  : scalar_factor<false>(rows, n, f, values, index);
+  return f.scaled ? scalar_factor<true>(rows, n, f, values, index, structure)
+                  : scalar_factor<false>(rows, n, f, values, index, structure);
 }
 
 /// A pivot position of the threshold order -> the column of A
@@ -953,35 +1015,52 @@ Status threshold_factor_of(const BuiltinSymbolic& s,
 {
   f.threshold = true;
   f.tf_valid = false;
+  ++f.rows_gen;  // new pivots, new `rows`: the parallel schedule is stale
   f.perturbations = 0;
   f.nblocks = 0;
   if (f.scaled) {
     detail::equilibrate(s.pattern, values, f.r.data(), f.c.data());
   }
+  f.retried = false;
   Index k = -1;
-  const detail::ThresholdParams prm {
-      .u = f.u_threshold,
-      .tol = f.tol,
-      .relative = f.mode == PivotMode::relative,
+  const auto run = [&](double u)
+  {
+    k = -1;
+    const detail::ThresholdParams prm {
+        .u = u,
+        .tol = f.tol,
+        .relative = f.mode == PivotMode::relative,
+        .row_test = f.row_test,
+    };
+    auto st = detail::threshold_factor(s.pattern,
+                                       s.order,
+                                       values,
+                                       f.scaled ? f.r.data() : nullptr,
+                                       f.scaled ? f.c.data() : nullptr,
+                                       prm,
+                                       f.tf,
+                                       f.rows,
+                                       f.l,
+                                       f.u,
+                                       f.d,
+                                       k);
+    f.growth = f.tf.growth;
+    f.row_growth = f.tf.row_growth;
+    f.row_growth_row = f.tf.row_growth_row;
+    if (st == Status::ok && f.growth_limit > 0.0 && f.growth > f.growth_limit) {
+      k = f.tf.growth_row;
+      st = Status::growth;
+    }
+    return st;
   };
-  auto st = detail::threshold_factor(s.pattern,
-                                     s.order,
-                                     values,
-                                     f.scaled ? f.r.data() : nullptr,
-                                     f.scaled ? f.c.data() : nullptr,
-                                     prm,
-                                     f.tf,
-                                     f.rows,
-                                     f.l,
-                                     f.u,
-                                     f.d,
-                                     k);
-  f.growth = f.tf.growth;
-  f.row_growth = f.tf.row_growth;
-  f.row_growth_row = f.tf.row_growth_row;
-  if (st == Status::ok && f.growth_limit > 0.0 && f.growth > f.growth_limit) {
-    k = f.tf.growth_row;
-    st = Status::growth;
+  auto st = run(f.u_threshold);
+  // Options::threshold_retry_partial: multipliers up to 1/u compounded
+  // (growth, or a pivot judged against a grown U): once with u = 1
+  if ((st == Status::tiny_pivot || st == Status::growth) && f.retry_partial
+      && f.u_threshold < 1.0)
+  {
+    st = run(1.0);
+    f.retried = st == Status::ok;
   }
   if (st != Status::ok) {
     *index = threshold_column(s, k);
@@ -1012,8 +1091,37 @@ Status builtin_factor(const void* sp,
   auto& f = *static_cast<BuiltinNumeric*>(np);
   f.pivot_ratio = -1.0;
   f.fell_back = false;
+  f.block_fell_back = false;
+  f.block_fail = -1;
+  f.block_cond = -1.0;
   if (f.threshold_mode) {
     return threshold_factor_of(s, f, values, index);
+  }
+  if (s.block) {
+    auto& bn = *f.block;
+    const auto st = detail::block_factor(*s.block, bn, values, *index);
+    f.growth = bn.growth;
+    f.row_growth = bn.row_growth;
+    f.row_growth_row = bn.row_growth_row;
+    f.block_cond = bn.max_block_cond;
+    f.perturbations = 0;
+    f.nblocks = 0;
+    if (st == Status::ok) {
+      f.threshold = false;
+      f.tf_valid = false;
+      f.pivot_ratio = bn.pivot_ratio;
+      return st;
+    }
+    if (!repairable(st)) {
+      return st;
+    }
+    // a pivot block failed: pivot across blocks (scalar threshold LU on
+    // the block order)
+    f.block_fail = bn.fail_block;
+    const auto st2 = threshold_factor_of(s, f, values, index);
+    f.fell_back = st2 == Status::ok;
+    f.block_fell_back = f.fell_back;
+    return st2;
   }
   if (s.static_ok) {
     f.threshold = false;
@@ -1025,7 +1133,7 @@ Status builtin_factor(const void* sp,
         detail::equilibrate(s.pattern, values, f.r.data(), f.c.data());
         permute_scales(s, f);
       }
-      st = run_scalar(s, s.n, f, values, index);
+      st = run_scalar(s, s.n, f, values, index, 0);
     }
     if (st == Status::ok) {
       f.pivot_ratio = pivot_ratio_of(f.d);
@@ -1061,7 +1169,7 @@ Status builtin_refactor(const void* sp,
     permute_scales(s, f);
   }
   Index k = -1;
-  const auto st = run_scalar(f.rows, s.n, f, values, &k);
+  const auto st = run_scalar(f.rows, s.n, f, values, &k, f.rows_gen);
   if (st != Status::ok) {
     f.tf_valid = false;
     if (f.fallback && repairable(st)) {
@@ -1113,6 +1221,10 @@ Status builtin_solve(const void* sp, void* np, double* b) noexcept
   auto& f = *static_cast<BuiltinNumeric*>(np);
   if (f.nblocks > 0) {
     builtin_solve_blocks(s, f, b);
+    return Status::ok;
+  }
+  if (s.block && !f.threshold) {
+    detail::block_solve(*s.block, *f.block, b);
     return Status::ok;
   }
   if (!f.threshold && !f.scaled) {
@@ -1180,6 +1292,10 @@ Status builtin_solve_transpose(const void* sp, void* np, double* b) noexcept
     builtin_solve_transpose_blocks(s, f, b);
     return Status::ok;
   }
+  if (s.block && !f.threshold) {
+    detail::block_solve_transpose(*s.block, *f.block, b);
+    return Status::ok;
+  }
   if (!f.threshold && !f.scaled) {
     solve_rows_transpose(s, s.n, f, b);
     return Status::ok;
@@ -1217,7 +1333,7 @@ std::size_t builtin_numeric_bytes(const void* np) noexcept
             + f.b01.capacity() + f.b10.capacity() + f.r.capacity()
             + f.c.capacity() + f.rs.capacity() + f.cs.capacity()
             + f.tmp.capacity() + f.tf.lx.capacity() + f.tf.ux.capacity()
-            + f.tf.x.capacity()))
+            + f.tf.x.capacity() + f.ice.capacity()))
       + (sizeof(Index)
          * (f.tf.prow.capacity() + f.tf.pinv.capacity() + f.tf.lp.capacity()
             + f.tf.li.capacity() + f.tf.up.capacity() + f.tf.ui.capacity()
@@ -1227,12 +1343,16 @@ std::size_t builtin_numeric_bytes(const void* np) noexcept
             + f.rows.a_pos.capacity() + f.rows.l_ptr.capacity()
             + f.rows.l_col.capacity() + f.rows.u_ptr.capacity()
             + f.rows.u_col.capacity()))
-      + f.blk.capacity();
+      + f.blk.capacity() + detail::parallel_rows_bytes(f.par.get())
+      + (f.block ? detail::block_numeric_bytes(*f.block) : 0);
 }
 
 std::size_t builtin_fill(const void* np) noexcept
 {
   const auto& f = *static_cast<const BuiltinNumeric*>(np);
+  if (f.block && !f.threshold) {
+    return detail::block_fill(*f.block);
+  }
   // container sizes: summed as std::size_t (three Index sizes may
   // exceed INT32_MAX together)
   return f.l.std().size() + f.u.std().size() + f.d.std().size();
@@ -1395,6 +1515,40 @@ Status builtin_rows(const Pattern& p,
   }
 }
 
+bool builtin_factor_view(const Symbolic& sym,
+                         const void* numeric,
+                         FactorView& out) noexcept
+{
+  if (sym.ops() != &k_builtin_ops || numeric == nullptr
+      || sym.handle() == nullptr)
+  {
+    return false;
+  }
+  const auto& s = *static_cast<const BuiltinSymbolic*>(sym.handle());
+  const auto& f = *static_cast<const BuiltinNumeric*>(numeric);
+  // the rows of the factors held: threshold ones (P A Q) or the static
+  // structure of `analyze`, as builtin_solve reads them
+  const detail::BuiltinRows& rows =
+      f.threshold ? f.rows : static_cast<const detail::BuiltinRows&>(s);
+  const bool permuted = f.threshold || f.scaled;
+  out = FactorView {
+      .n = s.n,
+      .l_ptr = rows.l_ptr.data(),
+      .l_col = rows.l_col.data(),
+      .u_ptr = rows.u_ptr.data(),
+      .u_col = rows.u_col.data(),
+      .l = f.l.data(),
+      .u = f.u.data(),
+      .d = f.d.data(),
+      .prow = f.threshold ? f.tf.prow.data() : nullptr,
+      .q = f.threshold ? s.order.q.data() : nullptr,
+      .rs = permuted ? f.rs.data() : nullptr,
+      .cs = permuted ? f.cs.data() : nullptr,
+      .block_pivots = f.nblocks > 0,
+  };
+  return true;
+}
+
 const Symbolic::Ops* builtin_ops() noexcept
 {
   return &k_builtin_ops;
@@ -1535,8 +1689,8 @@ struct Registry
         got.info.version = ops->version();
       }
     } else if (got.info.note.empty()) {
-      got.info.note = std::format("{}: not provided by the host",
-                                  backend_name(b));
+      got.info.note =
+          std::format("{}: not provided by the host", backend_name(b));
     }
     e.ops = ops;
     e.info = std::move(got.info);
@@ -1564,7 +1718,6 @@ struct Registry
     probe_locked(b, e);
     return e;
   }
-
 };
 
 Registry& registry()
@@ -1620,7 +1773,9 @@ std::string_view status_text(Status s)
     case Status::growth:
       return "element growth above the limit (re-pivot or dense LU)";
     case Status::invalid_value:
-      return "NaN or Inf in the matrix values";
+      return "NaN or Inf in the input values";
+    case Status::not_positive_definite:
+      return "matrix not positive definite";
     case Status::invalid:
       return "invalid input";
     case Status::unavailable:
@@ -1662,6 +1817,10 @@ std::string invalid_options(const Options& opts)
     return std::format("threshold_u must be in (0, 1] (got {})",
                        opts.threshold_u);
   }
+  if (opts.threshold_row_test && opts.pivot_mode != PivotMode::relative) {
+    return "threshold_row_test needs pivot_mode relative (the absolute "
+           "test has no scale to compare with)";
+  }
   if (opts.pivoting == Pivoting::threshold) {
     if (opts.pivot_perturbation) {
       return "pivot_perturbation is a static-order remedy: it needs "
@@ -1671,6 +1830,14 @@ std::string invalid_options(const Options& opts)
       return "block_pivot_starts needs pivoting static_order (the pairs "
              "are positions of the caller's order)";
     }
+  }
+  if (opts.max_threads < 1 || opts.max_threads > 1024) {
+    return std::format("max_threads must be in [1, 1024] (got {})",
+                       opts.max_threads);
+  }
+  if (!std::isfinite(opts.parallel_min_work) || opts.parallel_min_work < 0.0) {
+    return std::format("parallel_min_work must be finite and >= 0 (got {})",
+                       opts.parallel_min_work);
   }
   if (opts.scaling != Scaling::none && !opts.block_pivot_starts.empty()) {
     return "scaling is not available with block_pivot_starts";
@@ -1696,6 +1863,79 @@ std::string invalid_options(const Options& opts)
           "{}): the perturbed pivot must pass the test",
           k_sqrt_eps,
           opts.pivot_tolerance);
+    }
+  }
+  return {};
+}
+
+/// Why the block path of `opts` (`block_size`, `block_partition`) is
+/// unusable for an n x n pattern, or empty.
+std::string block_defect(const Options& opts, Index n)
+{
+  const bool sized = opts.block_size != 0;
+  const bool parted = !opts.block_partition.empty();
+  if (!sized && !parted) {
+    return {};
+  }
+  if (sized && parted) {
+    return "block_size and block_partition are exclusive (a partition "
+           "declares the sizes itself)";
+  }
+  if (sized && (opts.block_size < 0 || opts.block_size == 1)) {
+    return std::format("block_size must be 0 (off) or >= 2 (got {})",
+                       opts.block_size);
+  }
+  if (!sized && opts.block_partition.size() < 2 && n > 0) {
+    return "block_partition must hold the n_blocks + 1 block starts";
+  }
+  if (opts.pivoting != Pivoting::static_order) {
+    return "the block path pivots inside its diagonal blocks and falls "
+           "back to threshold pivoting itself: it needs pivoting "
+           "static_order";
+  }
+  if (!opts.block_pivot_starts.empty()) {
+    return "block_pivot_starts and the block path are exclusive: "
+           "block_size 2 pivots on every 2x2 diagonal block (it subsumes "
+           "uniform pairs); declared pairs need the scalar path";
+  }
+  if (opts.pivot_perturbation) {
+    return "pivot_perturbation is a scalar static-order remedy: the block "
+           "path falls back to threshold pivoting instead";
+  }
+  if (opts.scaling != Scaling::none) {
+    return "scaling is not available with the block path";
+  }
+  if (opts.threshold_u <= 0.0 || opts.threshold_u > 1.0
+      || std::isnan(opts.threshold_u))
+  {
+    return std::format(
+        "threshold_u must be in (0, 1] (got {}): the block "
+        "path falls back to threshold pivoting",
+        opts.threshold_u);
+  }
+  if (!std::isfinite(opts.block_cond_limit) || opts.block_cond_limit < 1.0) {
+    return std::format("block_cond_limit must be finite and >= 1 (got {})",
+                       opts.block_cond_limit);
+  }
+  if (sized) {
+    if (opts.block_size > 64) {
+      return std::format("block_size must be <= 64 (got {})", opts.block_size);
+    }
+    if (n % opts.block_size != 0) {
+      return std::format(
+          "block_size {} does not divide n = {}", opts.block_size, n);
+    }
+    return {};
+  }
+  const auto& part = opts.block_partition;
+  if (part.front() != 0 || part.back() != n) {
+    return std::format("block_partition must start at 0 and end at n = {}", n);
+  }
+  for (std::size_t k = 1; k < part.size(); ++k) {
+    const Index sz = part[k] - part[k - 1];
+    if (sz < 1 || sz > 64) {
+      return std::format(
+          "block_partition: block {} has {} rows (1 to 64 allowed)", k - 1, sz);
     }
   }
   return {};
@@ -1868,6 +2108,107 @@ std::size_t Symbolic::memory_bytes() const noexcept
       + (m_handle_ != nullptr ? m_ops_->symbolic_bytes(m_handle_.get()) : 0);
 }
 
+StructuralRank structural_rank(const Pattern& p)
+{
+  // MC21 (Duff 1981): an augmenting path from every column, depth
+  // first, each column first trying a cheap unmatched row (the
+  // lookahead: its pointer only moves forward over the whole run), each
+  // column visited once per search
+  const auto n = static_cast<std::size_t>(std::max<Index>(p.n, 0));
+  const Index* cp = p.col_ptr.data();
+  const Index* ri = p.row_idx.data();
+  std::vector<Index> row_of_col(n, -1);
+  std::vector<Index> col_of_row(n, -1);
+  std::vector<Index> cheap(p.col_ptr.begin(),
+                           p.col_ptr.begin() + static_cast<std::ptrdiff_t>(n));
+  std::vector<Index> seen(n, -1);
+  std::vector<Index> js(n, 0);  // DFS stack: column
+  std::vector<Index> is(n, 0);  // the row taken at that level
+  std::vector<Index> ps(n, 0);  // resume point in the column
+  Index rank = 0;
+  for (Index k = 0; k < p.n; ++k) {
+    std::size_t head = 0;
+    js[0] = k;
+    bool found = false;
+    bool alive = true;
+    while (alive) {
+      const auto j = static_cast<std::size_t>(js[head]);
+      if (seen[j] != k) {
+        seen[j] = k;
+        Index t = cheap[j];
+        for (; t < cp[j + 1]; ++t) {
+          if (col_of_row[static_cast<std::size_t>(ri[t])] < 0) {
+            found = true;
+            is[head] = ri[t];
+            ++t;
+            break;
+          }
+        }
+        cheap[j] = t;
+        if (found) {
+          break;
+        }
+        ps[head] = cp[j];
+      }
+      bool pushed = false;
+      for (Index t = ps[head]; t < cp[j + 1]; ++t) {
+        const Index jj = col_of_row[static_cast<std::size_t>(ri[t])];
+        if (jj < 0 || seen[static_cast<std::size_t>(jj)] == k) {
+          continue;
+        }
+        ps[head] = t + 1;
+        is[head] = ri[t];
+        js[++head] = jj;
+        pushed = true;
+        break;
+      }
+      if (!pushed) {
+        if (head == 0) {
+          alive = false;
+        } else {
+          --head;
+        }
+      }
+    }
+    if (!found) {
+      continue;
+    }
+    for (std::size_t h = head + 1; h-- > 0;) {
+      const auto row = static_cast<std::size_t>(is[h]);
+      col_of_row[row] = js[h];
+      row_of_col[static_cast<std::size_t>(js[h])] = is[h];
+    }
+    ++rank;
+  }
+  StructuralRank out {.rank = rank};
+  for (Index k = 0; k < p.n; ++k) {
+    if (col_of_row[static_cast<std::size_t>(k)] < 0) {
+      out.unmatched_rows.push_back(k);
+    }
+    if (row_of_col[static_cast<std::size_t>(k)] < 0) {
+      out.unmatched_cols.push_back(k);
+    }
+  }
+  return out;
+}
+
+namespace
+{
+/// "3, 7, 9" (at most `max` of them, then ", ...").
+[[nodiscard]] std::string index_list(const std::vector<Index>& v,
+                                     std::size_t max = 8)
+{
+  std::string out;
+  for (std::size_t k = 0; k < v.size() && k < max; ++k) {
+    out += std::format("{}{}", k == 0 ? "" : ", ", v[k]);
+  }
+  if (v.size() > max) {
+    out += ", ...";
+  }
+  return out;
+}
+}  // namespace
+
 Expected<SymbolicPtr> analyze(Backend backend,
                               Pattern pattern,
                               const Options& opts)
@@ -1888,12 +2229,48 @@ Expected<SymbolicPtr> analyze(Backend backend,
   if (const auto why = block_pivot_defect(opts, pattern.n); !why.empty()) {
     return std::unexpected(make_error(backend, Status::invalid, -1, why));
   }
+  if (const auto why = block_defect(opts, pattern.n); !why.empty()) {
+    return std::unexpected(make_error(backend, Status::invalid, -1, why));
+  }
   // written through `void**` by the backend, then owned by Symbolic
   void* handle = nullptr;  // NOLINT(misc-const-correctness)
   Index index = -1;
   const auto st = ops->analyze(pattern, opts, &handle, &index);
+  const auto sr = structural_rank(pattern);
+  const auto rank_note = std::format(
+      "structural rank {} of {}; unmatched columns [{}], unmatched rows [{}]",
+      sr.rank,
+      pattern.n,
+      index_list(sr.unmatched_cols),
+      index_list(sr.unmatched_rows));
   if (st != Status::ok) {
-    return std::unexpected(make_error(backend, st, index, status_text(st)));
+    // the backend's own column (static order: the zero diagonal), with
+    // the structural diagnosis next to it
+    if (handle != nullptr) {
+      ops->free_symbolic(handle);
+    }
+    auto e = make_error(backend, st, index, status_text(st));
+    if (st == Status::singular) {
+      e.message += sr.rank < pattern.n
+          ? "; structurally singular, " + rank_note
+          : std::format(
+                "; structural rank {} (full): a zero diagonal the "
+                "static order cannot pivot past",
+                sr.rank);
+    }
+    return std::unexpected(std::move(e));
+  }
+  // structurally singular: no values can help, so say where (every
+  // backend; the pivoting ones would fail only at factor)
+  if (sr.rank < pattern.n) {
+    ops->free_symbolic(handle);
+    return std::unexpected(Error {
+        .status = Status::singular,
+        .col = MaybeIdx<LuColTag>::from_raw(sr.unmatched_cols.front()),
+        .message = std::format("sparse LU ({}): structurally singular, {}",
+                               backend_name(backend),
+                               rank_note),
+    });
   }
   return std::make_shared<const Symbolic>(
       backend, std::move(pattern), ops, handle, opts);
@@ -1936,6 +2313,17 @@ namespace
   mix(std::to_underlying(o.scaling));
   mix_real(o.threshold_u);
   mix(o.threshold_fallback ? 1U : 0U);
+  mix(o.threshold_row_test ? 1U : 0U);
+  mix(o.condition_ice ? 1U : 0U);
+  mix(std::bit_cast<std::uint32_t>(o.max_threads));
+  mix_real(o.parallel_min_work);
+  mix(std::bit_cast<std::uint32_t>(o.block_size));
+  mix(o.block_partition.size());
+  for (const Index k : o.block_partition) {
+    mix(std::bit_cast<std::uint32_t>(k));
+  }
+  mix_real(o.block_cond_limit);
+  mix(o.threshold_retry_partial ? 1U : 0U);
   mix(std::bit_cast<std::uint32_t>(p.n));
   mix(std::bit_cast<std::uint32_t>(p.col_ptr.size()));
   for (const Index v : p.col_ptr) {
@@ -2014,11 +2402,11 @@ namespace
 /// The builtin numeric object behind `handle` when `sym` is the builtin
 /// backend (same TU: its per-factor counters reach `NumericStats`
 /// without a backend-table entry), else nullptr.
-[[nodiscard]] const BuiltinNumeric* builtin_numeric(const Symbolic& sym,
-                                                    const void* handle) noexcept
+[[nodiscard]] BuiltinNumeric* builtin_numeric(const Symbolic& sym,
+                                              void* handle) noexcept
 {
   return sym.ops() == &k_builtin_ops && handle != nullptr
-      ? static_cast<const BuiltinNumeric*>(handle)
+      ? static_cast<BuiltinNumeric*>(handle)
       : nullptr;
 }
 
@@ -2055,6 +2443,7 @@ Expected<> Numeric::factor(std::span<const double> values)
   const bool prof = sym.options().profile;
   const auto t0 = prof ? Clock::now() : Clock::time_point {};
   Index index = -1;
+  apply_executor();
   const auto st =
       ops->factor(sym.handle(), m_handle_.get(), values.data(), &index);
   ++m_stats_.factors;
@@ -2085,6 +2474,7 @@ Expected<> Numeric::refactor(std::span<const double> values)
   const bool prof = sym.options().profile;
   const auto t0 = prof ? Clock::now() : Clock::time_point {};
   Index index = -1;
+  apply_executor();
   const auto st =
       sym.ops()->refactor(sym.handle(), m_handle_.get(), values.data(), &index);
   ++m_stats_.refactors;
@@ -2100,12 +2490,88 @@ Expected<> Numeric::refactor(std::span<const double> values)
   return {};
 }
 
+namespace
+{
+/// Options::condition_ice: Bischof's ICE of U and L of the last
+/// successful factor into the stats (-1 when off, failed, with 2x2
+/// block pivots in use, or when the block path (`block_size` /
+/// `block_partition`) factored without falling back: its factors live
+/// in `BlockNumeric`, not in the scalar rows).
+void note_ice(const Symbolic& sym, BuiltinNumeric& f, bool ok, NumericStats& st)
+{
+  st.last_ice_kappa_u = -1.0;
+  st.last_ice_kappa_l = -1.0;
+  st.last_kappa_hint = -1.0;
+  if (!ok || f.ice.empty() || f.nblocks > 0) {
+    return;
+  }
+  const auto& s = *static_cast<const BuiltinSymbolic*>(sym.handle());
+  if (s.block && !f.threshold) {
+    return;
+  }
+  const detail::BuiltinRows& rows =
+      f.threshold ? f.rows : static_cast<const detail::BuiltinRows&>(s);
+  const auto ice_u = incremental_condition(
+      TriangularRows {
+          .n = s.n,
+          .ptr = rows.u_ptr,
+          .cols = rows.u_col,
+          .values = f.u,
+          .diag = f.d,
+          .upper = true,
+      },
+      f.ice);
+  const auto ice_l = incremental_condition(
+      TriangularRows {
+          .n = s.n,
+          .ptr = rows.l_ptr,
+          .cols = rows.l_col,
+          .values = f.l,
+          .diag = {},
+          .upper = false,
+      },
+      f.ice);
+  st.last_ice_kappa_u = ice_u.kappa;
+  st.last_ice_kappa_l = ice_l.kappa;
+  if (ice_u.kappa >= 0.0 && ice_l.kappa >= 0.0) {
+    const double piv = f.pivot_ratio > 0.0
+        ? 1.0 / f.pivot_ratio
+        : std::numeric_limits<double>::infinity();
+    // max, not the product κ2(L) κ2(U) (an upper estimate that over-
+    // shoots 6x on the median of the gallery): within 10x of κ2(A) on
+    // 97 % of it (gtlu_bench --cond T2)
+    st.last_kappa_hint = std::max({ice_u.kappa, ice_l.kappa, piv});
+  }
+}
+}  // namespace
+
+void Numeric::set_executor(std::shared_ptr<Executor> executor) noexcept
+{
+  m_executor_ = std::move(executor);
+}
+
+void Numeric::apply_executor() noexcept
+{
+  if (!m_symbolic_ || m_symbolic_->ops() != &k_builtin_ops
+      || m_handle_ == nullptr)
+  {
+    return;
+  }
+  auto& f = *static_cast<BuiltinNumeric*>(m_handle_.get());
+  if (f.par != nullptr) {
+    // each factor starts serial; the kernel records what it used
+    detail::set_parallel_executor(*f.par, m_executor_.get());
+    detail::reset_parallel_last(*f.par);
+  }
+}
+
 void Numeric::note_builtin_factor() noexcept
 {
-  const auto* f = builtin_numeric(*m_symbolic_, m_handle_.get());
+  auto* f = builtin_numeric(*m_symbolic_, m_handle_.get());
   if (f == nullptr) {
     return;
   }
+  note_ice(*m_symbolic_, *f, m_factored_, m_stats_);
   m_stats_.last_perturbations = f->perturbations;
   m_stats_.perturbations += f->perturbations;
   m_stats_.last_block_pivots = f->nblocks;
@@ -2115,8 +2581,22 @@ void Numeric::note_builtin_factor() noexcept
   m_stats_.last_row_growth_row = f->row_growth_row;
   m_stats_.max_growth = std::max(m_stats_.max_growth, f->growth);
   m_stats_.last_pivot_ratio = f->pivot_ratio;
+  if (f->par != nullptr) {
+    const int t = detail::parallel_last_threads(*f->par);
+    m_stats_.last_threads = t;
+    m_stats_.parallel_factors += t > 1 ? 1 : 0;
+    const auto info = detail::parallel_schedule_info(*f->par);
+    m_stats_.last_parallel_work = info.work;
+    m_stats_.last_parallel_critical = info.critical;
+  }
   m_stats_.last_threshold_fallback = f->fell_back ? 1 : 0;
   m_stats_.threshold_fallbacks += f->fell_back ? 1 : 0;
+  m_stats_.last_block_fallback = f->block_fell_back ? 1 : 0;
+  m_stats_.block_fallbacks += f->block_fell_back ? 1 : 0;
+  m_stats_.last_block_fallback_block = f->block_fail;
+  m_stats_.last_block_cond = f->block_cond;
+  m_stats_.last_threshold_retry = f->retried ? 1 : 0;
+  m_stats_.threshold_retries += f->retried ? 1 : 0;
   if (f->threshold) {
     const auto& s = *static_cast<const BuiltinSymbolic*>(m_symbolic_->handle());
     m_stats_.last_off_preferred = f->tf.off_preferred;
@@ -2141,6 +2621,43 @@ Status Numeric::raw_solve(std::span<double> rhs, bool transpose)
   return st;
 }
 
+namespace
+{
+/// The first non-finite entry of `x`, -1 when all are finite.
+[[nodiscard]] Index first_non_finite(std::span<const double> x) noexcept
+{
+  const auto it =
+      std::ranges::find_if(x, [](double v) { return !std::isfinite(v); });
+  return it == x.end() ? -1 : static_cast<Index>(it - x.begin());
+}
+
+/// The solve contract on a non-finite rhs (before) / x (after): an
+/// error, never ok with a NaN / Inf solution.
+[[nodiscard]] Expected<> rhs_check(std::span<const double> rhs)
+{
+  if (const auto i = first_non_finite(rhs); i >= 0) {
+    return std::unexpected(Error {
+        .status = Status::invalid_value,
+        .message = std::format(
+            "sparse LU: NaN or Inf in the right-hand side (entry {})", i),
+    });
+  }
+  return {};
+}
+
+[[nodiscard]] Expected<> solution_check(std::span<const double> x)
+{
+  if (const auto i = first_non_finite(x); i >= 0) {
+    return std::unexpected(Error {
+        .status = Status::failed,
+        .message = std::format(
+            "sparse LU: the solution is not finite (entry {}; overflow)", i),
+    });
+  }
+  return {};
+}
+}  // namespace
+
 Expected<> Numeric::solve(std::span<double> rhs)
 {
   // never reaches ops->solve unfactored: KLU / SuperLU dereference their
@@ -2151,12 +2668,15 @@ Expected<> Numeric::solve(std::span<double> rhs)
         .message = "sparse LU: solve before a factor / wrong rhs size",
     });
   }
+  if (auto ok = rhs_check(rhs); !ok) {
+    return ok;
+  }
   const auto st = raw_solve(rhs, /*transpose=*/false);
   if (st != Status::ok) {
     return std::unexpected(
         make_error(m_symbolic_->backend(), st, -1, status_text(st)));
   }
-  return {};
+  return solution_check(rhs);
 }
 
 Expected<> Numeric::solve_transpose(std::span<double> rhs)
@@ -2176,11 +2696,14 @@ Expected<> Numeric::solve_transpose(std::span<double> rhs)
                                backend_name(sym.backend())),
     });
   }
+  if (auto ok = rhs_check(rhs); !ok) {
+    return ok;
+  }
   const auto st = raw_solve(rhs, /*transpose=*/true);
   if (st != Status::ok) {
     return std::unexpected(make_error(sym.backend(), st, -1, status_text(st)));
   }
-  return {};
+  return solution_check(rhs);
 }
 
 Expected<> Numeric::solve(std::span<const double> values, std::span<double> rhs)
@@ -2196,6 +2719,11 @@ Expected<> Numeric::solve_transpose(std::span<const double> values,
 
 namespace
 {
+/// The normwise residual ‖b − A x‖∞ / ‖b‖∞ a refined solve on perturbed
+/// factors must reach: sqrt(eps).  A consistent b converges to the
+/// rounding level; an inconsistent one keeps ‖r‖ ~ ‖b‖.
+constexpr double k_perturbed_residual_max = 1.4901161193847656e-08;
+
 /// r = b − op(A) x and den = |op(A)||x| + |b| (op(A) = A or A^T, A in
 /// the CSC order of `p`); returns berr = max_i |r_i| / den_i, 0/0 read
 /// as 0, anything else non-finite as +Inf.  No allocation.
@@ -2329,126 +2857,52 @@ Expected<> Numeric::refined_solve(std::span<const double> values,
   m_stats_.refine_steps += steps;
   m_stats_.last_refine_steps = steps;
   m_stats_.last_berr = best;
+  if (m_stats_.last_perturbations > 0) {
+    // perturbed pivots (A singular to working precision): x solves
+    // (A + E) x = b.  For b in the range of A the refinement drives
+    // r = b − A x to the rounding level; for b off it (inconsistent) x
+    // grows along the null space as 1/sqrt(eps) and r stays O(‖b‖) --
+    // the componentwise berr is then small (|A||x| is huge), so the
+    // normwise ‖r‖ / ‖b‖ decides.  Never an ok x for an inconsistent b.
+    (void)berr_of();  // r of the x kept
+    double rmax = 0.0;
+    double bmax = 0.0;
+    for (std::size_t i = 0; i < n; ++i) {
+      rmax = std::max(rmax, std::abs(m_ref_r_[i]));
+      bmax = std::max(bmax, std::abs(m_ref_b_[i]));
+    }
+    if (!(rmax <= k_perturbed_residual_max * bmax)) {
+      return std::unexpected(Error {
+          .status = Status::singular,
+          .message = std::format(
+              "sparse LU ({}): the matrix is singular to working precision "
+              "({} perturbed pivots) and the right-hand side is not in its "
+              "range: ||b - A x|| / ||b|| = {:.2e} after refinement (x holds "
+              "the last iterate)",
+              backend_name(sym.backend()),
+              m_stats_.last_perturbations,
+              bmax > 0.0 ? rmax / bmax : rmax),
+      });
+    }
+  }
   return {};
 }
 
 Expected<double> Numeric::condest(std::span<const double> values)
 {
-  if (!m_symbolic_
-      || std::cmp_not_equal(values.size(), m_symbolic_->pattern().nnz()))
-  {
-    return std::unexpected(Error {
-        .status = Status::invalid,
-        .message = "sparse LU: condest with a wrong value count",
-    });
+  // Hager–Higham (gtlu::condest, condition.cpp), the estimator of before
+  auto r = gtlu::condest(*this,
+                         values,
+                         CondOptions {
+                             .norm = CondNorm::one,
+                             .kind = CondKind::normwise,
+                             .estimator = NormEstimator::hager,
+                         });
+  if (!r) {
+    return std::unexpected(std::move(r.error()));
   }
-  const auto& sym = *m_symbolic_;
-  const auto& p = sym.pattern();
-  const auto n = static_cast<std::size_t>(p.n);
-  if (!factored()) {
-    return std::unexpected(Error {
-        .status = Status::invalid,
-        .message = "sparse LU: condest before a factor",
-    });
-  }
-  if (sym.ops()->solve_transpose == nullptr) {
-    return std::unexpected(Error {
-        .status = Status::unavailable,
-        .message = std::format("sparse LU {}: no transpose solve (condest)",
-                               backend_name(sym.backend())),
-    });
-  }
-  if (n == 0) {
-    m_stats_.last_condest = 0.0;
-    return 0.0;
-  }
-  // ‖A‖1: the largest column sum
-  double anorm = 0.0;
-  for (Index j = 0; j < p.n; ++j) {
-    double sum = 0.0;
-    for (Index q = p.col_ptr[j]; q < p.col_ptr[j + 1]; ++q) {
-      sum += std::abs(values[static_cast<std::size_t>(q)]);
-    }
-    anorm = std::max(anorm, sum);
-  }
-  const auto norm1 = [](const std::vector<double>& v)
-  {
-    double s = 0.0;
-    for (const double x : v) {
-      s += std::abs(x);
-    }
-    return s;
-  };
-  // Higham's refinement of Hager's method (LAPACK dlacn2), on A^-1:
-  // every ‖A^-1 x‖1 with ‖x‖1 = 1 is a lower bound of ‖A^-1‖1
-  std::vector<double> x(n, 1.0 / static_cast<double>(n));
-  std::vector<double> sgn(n, 0.0);
-  std::vector<double> z(n, 0.0);
-  const auto sign_of = [](double v) { return v >= 0.0 ? 1.0 : -1.0; };
-  const auto argmax = [&]
-  {
-    std::size_t j = 0;
-    for (std::size_t i = 1; i < n; ++i) {
-      if (std::abs(z[i]) > std::abs(z[j])) {
-        j = i;
-      }
-    }
-    return j;
-  };
-  double est = 0.0;
-  if (raw_solve(x, /*transpose=*/false) == Status::ok) {
-    est = norm1(x);
-    for (std::size_t i = 0; i < n; ++i) {
-      sgn[i] = z[i] = sign_of(x[i]);
-    }
-    std::size_t j = 0;
-    if (n > 1 && raw_solve(z, /*transpose=*/true) == Status::ok) {
-      j = argmax();
-      constexpr int k_max_iter = 5;
-      for (int iter = 2; iter <= k_max_iter; ++iter) {
-        std::ranges::fill(x, 0.0);
-        x[j] = 1.0;
-        if (raw_solve(x, /*transpose=*/false) != Status::ok) {
-          break;
-        }
-        const double e = norm1(x);
-        bool same = true;
-        for (std::size_t i = 0; i < n; ++i) {
-          same = same && sign_of(x[i]) == sgn[i];
-        }
-        if (same || !(e > est)) {
-          est = std::max(est, e);  // converged or cycling
-          break;
-        }
-        est = e;
-        for (std::size_t i = 0; i < n; ++i) {
-          sgn[i] = z[i] = sign_of(x[i]);
-        }
-        if (raw_solve(z, /*transpose=*/true) != Status::ok) {
-          break;
-        }
-        const std::size_t jlast = j;
-        j = argmax();
-        if (std::abs(z[jlast]) == std::abs(z[j])) {
-          break;  // the same column again: no better vertex
-        }
-      }
-    }
-  }
-  // the alternating test vector guards against the method's worst cases
-  for (std::size_t i = 0; i < n; ++i) {
-    const double sign = (i % 2 == 0) ? 1.0 : -1.0;
-    x[i] = sign
-        * (1.0
-           + (static_cast<double>(i)
-              / static_cast<double>(std::max<std::size_t>(n - 1, 1))));
-  }
-  if (raw_solve(x, /*transpose=*/false) == Status::ok) {
-    est = std::max(est, 2.0 * norm1(x) / (3.0 * static_cast<double>(n)));
-  }
-  const double kappa = anorm * est;
-  m_stats_.last_condest = kappa;
-  return kappa;
+  m_stats_.last_condest = r->kappa;
+  return r->kappa;
 }
 
 std::size_t Numeric::memory_bytes() const noexcept
@@ -2493,6 +2947,38 @@ void multiply(const Pattern& p,
   }
 }
 
+Expected<std::vector<Index>> amd_order(const Pattern& p)
+{
+  if (const auto why = pattern_defect(p); !why.empty()) {
+    return std::unexpected(Error {
+        .status = Status::invalid,
+        .message = "amd_order: malformed CSC pattern: " + why,
+    });
+  }
+  try {
+    std::vector<std::vector<Index>> adj(static_cast<std::size_t>(p.n));
+    for (Index j = 0; j < p.n; ++j) {
+      for (Index q = p.col_ptr[j]; q < p.col_ptr[j + 1]; ++q) {
+        if (const Index i = p.row_idx[q]; i != j) {
+          adj[static_cast<std::size_t>(i)].push_back(j);
+          adj[static_cast<std::size_t>(j)].push_back(i);
+        }
+      }
+    }
+    for (auto& a : adj) {
+      std::ranges::sort(a);
+      const auto [first, last] = std::ranges::unique(a);
+      a.erase(first, last);
+    }
+    return detail::amd_graph_order(std::move(adj));
+  } catch (const std::bad_alloc&) {
+    return std::unexpected(Error {
+        .status = Status::out_of_memory,
+        .message = "amd_order: out of memory",
+    });
+  }
+}
+
 std::optional<double> backward_error(const Pattern& p,
                                      std::span<const double> values,
                                      std::span<const double> x,
@@ -2514,6 +3000,11 @@ std::optional<double> backward_error(const Pattern& p,
 std::size_t Numeric::fill_nnz() const noexcept
 {
   return factored() ? m_symbolic_->ops()->fill_nnz(m_handle_.get()) : 0;
+}
+
+std::string detail::csc_pattern_defect(const Pattern& p)
+{
+  return pattern_defect(p);
 }
 
 }  // namespace gtlu

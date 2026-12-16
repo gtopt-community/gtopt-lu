@@ -1,0 +1,44 @@
+gtopt-lu literature corpus, T0 bundle (test/data/literature)
+=============================================================
+
+The code of gtopt-lu is MIT OR Apache-2.0.  The data files in this
+directory are NOT under that licence: they come from, or are derived
+from, the SuiteSparse Matrix Collection and are redistributed under its
+terms, the Creative Commons Attribution 4.0 International licence
+(CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
+
+Source
+  SuiteSparse Matrix Collection (formerly the University of Florida
+  Sparse Matrix Collection), https://sparse.tamu.edu
+  "The matrices themselves are under the CC-BY 4.0 License."
+  (https://sparse.tamu.edu/about)
+
+  T. A. Davis and Y. Hu, The University of Florida Sparse Matrix
+  Collection, ACM Transactions on Mathematical Software 38(1), 1:1-1:25,
+  2011, doi:10.1145/2049662.2049663
+
+matrices/<group>__<name>.mtx
+  Copied unchanged from the collection's Matrix Market archives
+  (https://sparse.tamu.edu/MM/<group>/<name>.tar.gz); each file keeps the
+  collection's own header (name, id, author, editor, kind).  index.json
+  lists the SuiteSparse id of every file.  Original contributors as
+  recorded in those headers; the Harwell-Boeing matrices also:
+  I. S. Duff, R. G. Grimes and J. G. Lewis, Sparse matrix test problems,
+  ACM TOMS 15(1), 1-14, 1989, doi:10.1145/62038.62043.
+
+workloads/<lp>/...
+  Changes made: derived data.  Basis matrices, column-replacement
+  sequences, normal-equation and KKT matrices produced by running the
+  HiGHS solver (https://highs.dev, MIT) on the LPnetlib group of the
+  collection (LPnetlib/<lp>: min c'x, Ax = b, lo <= x <= hi, from the
+  Netlib LP test set, D. M. Gay, Electronic mail distribution of linear
+  programming test problems, COAL Newsletter 13, 1985).  The matrix
+  entries are those of the LPnetlib matrices after HiGHS' presolve and
+  scaling (variant "scaled") or with the scaling undone (variant "raw").
+  LPnetlib/lp_kb2 is not bundled (its Netlib entry carries a
+  third-party permission note); it is fetch-only.
+
+Everything else of the corpus (tiers T1 and T2, MIPLIB 2017 and
+Mittelmann instances and the workloads derived from them) is not in
+this repository: tools/literature/fetch_corpus.py downloads it, with
+each source's terms recorded in tools/literature/manifest.json.

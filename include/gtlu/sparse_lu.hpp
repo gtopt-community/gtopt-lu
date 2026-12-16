@@ -58,6 +58,7 @@
 #include <type_traits>
 #include <vector>
 
+#include <gtlu/executor.hpp>
 #include <gtlu/index_type.hpp>
 #include <gtlu/index_vector.hpp>
 #include <gtlu/strict_index.hpp>
@@ -129,8 +130,15 @@ enum class Status : std::uint8_t
   /// a NaN / Inf in the matrix values (builtin, relative pivot mode or
   /// a growth limit, which read every value anyway): the input is bad,
   /// no pivot order helps.  `Error::col` = the row of A (static order;
-  /// threshold: the column) where it showed.  Appended.
+  /// threshold: the column) where it showed.  Also a NaN / Inf in the
+  /// right-hand side of a solve (every backend; `Error::col` none, the
+  /// entry in the message; the rhs is left as given).  Appended.
   invalid_value,
+  /// the symmetric Cholesky L L^T (`gtlu::chol`, sparse_chol.hpp) met a
+  /// pivot d_k <= tolerance · a_kk (or a non-finite one): A is not
+  /// positive definite.  `Error::col` = the column of A, caller's order.
+  /// Appended.
+  not_positive_definite,
 };
 
 struct Error
@@ -324,6 +332,14 @@ enum class Ordering : std::uint8_t
   /// A + A^T): less fill where the blocks are large.  Analysis cost grows
   /// with the fill of the blocks.
   btf_md,
+  /// `btf`, then an approximate minimum-degree order (Amestoy, Davis and
+  /// Duff 1996, on the quotient graph, with supervariables and aggressive
+  /// absorption) of the symmetrised pattern inside every block of more
+  /// than two columns.  Memory O(nnz) and an analysis far cheaper than
+  /// `btf_md`'s explicit elimination graph on large blocks, with fill of
+  /// the same order.  Rows / columns of degree > max(16, 10·sqrt(n)) of
+  /// a block are ordered last.
+  btf_amd,
 };
 
 /// Builtin equilibration (`Options::scaling`).
@@ -337,8 +353,8 @@ enum class Scaling : std::uint8_t
   max,
 };
 
-/// "static_order", "threshold" / "natural", "btf", "btf_md" / "none",
-/// "max".
+/// "static_order", "threshold" / "natural", "btf", "btf_md", "btf_amd" /
+/// "none", "max".
 [[nodiscard]] std::string_view pivoting_name(Pivoting p) noexcept;
 [[nodiscard]] std::string_view ordering_name(Ordering o) noexcept;
 [[nodiscard]] std::string_view scaling_name(Scaling s) noexcept;
@@ -350,13 +366,18 @@ enum class Scaling : std::uint8_t
 [[nodiscard]] std::optional<Scaling> parse_scaling(
     std::string_view name) noexcept;
 
-struct Options
+// Field order is ABI: a plugin built against an older layout reads the
+// prefix unchanged, so new fields are appended, never sorted by size.
+struct Options  // NOLINT(clang-analyzer-optin.performance.Padding)
 {
   /// Builtin: a pivot failing the `pivot_mode` test fails with
   /// `tiny_pivot` (exactly 0: `singular`); the caller then refactors with
   /// another backend or a dense LU.  Must be finite and >= 0 (`analyze`
   /// returns `invalid` otherwise); 0 fails only exact-zero and non-finite
-  /// pivots.  A NaN / Inf pivot always fails (`tiny_pivot`).
+  /// pivots.  A NaN / Inf pivot always fails (`tiny_pivot`).  Eigen:
+  /// the same relative test on the pivots of its partial-pivoting LU
+  /// (s_j = max |a| of the pivot's column), so a singular A never
+  /// factors "ok" on a pivot of rounding size.
   double pivot_tolerance {1e-12};
   /// Pivoting backends: partial-pivoting threshold (KLU `tol`, SuperLU
   /// `DiagPivotThresh`, 1 = classic partial pivoting).
@@ -405,7 +426,11 @@ struct Options
   /// requires `refine_max_iter` >= 1 or `caller_refines` (`analyze`
   /// returns `invalid` otherwise), `pivot_mode` relative and
   /// `pivot_tolerance` < sqrt(eps).  Count: `NumericStats::
-  /// last_perturbations`.  false (default): off, the factor of before.
+  /// last_perturbations`; a solve on such factors is approximate (that
+  /// of A + E) unless refined: the refined solves return `singular` when
+  /// the berr stays above sqrt(eps) (b not in the range of a singular
+  /// A), so only a consistent b is "solved".  false (default): off, the
+  /// factor of before.
   /// Ignored by the pivoting backends.
   bool pivot_perturbation {false};
   /// The most perturbed pivots per factor (>= 1 with the perturbation):
@@ -441,10 +466,14 @@ struct Options
   /// `block_pivot_starts` (`invalid`).
   Pivoting pivoting {Pivoting::static_order};
   /// Builtin, `threshold` pivoting and the fallback: the column
-  /// pre-order.  Default `btf_md`: on the 1.4.1 bake-off it had the least
-  /// fill everywhere; plain `btf` leaves one big block (an AC Jacobian)
-  /// in Tarjan's order, 4-5x the fill of a minimum-degree order.
-  Ordering ordering {Ordering::btf_md};
+  /// pre-order.  Default `btf_amd`: on 792 real matrices (LP bases, AC
+  /// and dynamic Jacobians, DC B matrices; KKT systems excluded, they
+  /// belong to L D L^T) it fails exactly where `btf_md` fails, and
+  /// analyzes + factors 1.2-2.3x faster for 0.1-5 % more fill.  `btf_md`
+  /// keeps the least fill: worth it when one analysis serves many
+  /// refactors.  Plain `btf` leaves one big block (an AC Jacobian) in
+  /// Tarjan's order, 4-5x the fill of a minimum-degree order.
+  Ordering ordering {Ordering::btf_amd};
   /// Builtin, `threshold` pivoting and the fallback: the partial-pivoting
   /// threshold u in (0, 1] (1 = classic partial pivoting).  0.1 bounds
   /// the multipliers by 10 (UMFPACK's default); the pivoting backends
@@ -461,6 +490,90 @@ struct Options
   bool threshold_fallback {false};
   /// Builtin: equilibration before the factor (both pivot strategies).
   Scaling scaling {Scaling::none};
+  /// Builtin, `threshold` pivoting and the fallback, `pivot_mode`
+  /// relative: judge the pivot d_k chosen in column k against the
+  /// largest entry of its own row of A (of R A C with `scaling`),
+  /// |d_k| <= pivot_tolerance · max_j |a_rj|, instead of the column test
+  /// |d_k| <= pivot_tolerance · max_i |x_i|.  The row test is invariant
+  /// under row (equation) scaling: rows graded over many decades (MW vs
+  /// p.u. equations, cost rows of an LP basis) whose small rows meet the
+  /// large ones' U entries in a column no longer fail with `tiny_pivot`
+  /// when the matrix is well conditioned after row scaling.  Costs one
+  /// O(nnz) pass of the row maxima per factor.  It does not see a row
+  /// grown by the elimination (`growth_limit` does).  false (default):
+  /// the column test of before.
+  bool threshold_row_test {false};
+  /// Builtin: after every successful factor / refactor, Bischof's
+  /// incremental condition estimation (`incremental_condition`,
+  /// <gtlu/condition.hpp>) of U (and L) into `NumericStats::
+  /// last_ice_kappa_u` / `last_ice_kappa_l` / `last_kappa_hint`: a κ2
+  /// hint for monitoring without an estimator call.  One pass over the
+  /// factors, O(nnz(L + U)), about the cost of one solve; no allocation
+  /// after `Numeric` creation.  Not with 2x2 block pivots in use, nor
+  /// on a block-path factor (`block_size` / `block_partition`) that did
+  /// not fall back (the stats stay -1).  false (default): off, the
+  /// factor of before.
+  bool condition_ice {false};
+  /// Builtin: the most threads one factor / refactor may use, the
+  /// calling thread included (README, "Parallel factor").  The static-
+  /// order factor and every refactor (the fixed row structure) run on
+  /// the elimination DAG of the rows; threshold pivoting (`factor` with
+  /// `Pivoting::threshold`, the fallback) and the 2x2 block pivots stay
+  /// serial.  The factors are the same bits for any thread count.  The
+  /// threads come from the `Numeric`'s executor (`Numeric::
+  /// set_executor`), else from `shared_thread_pool()`; never more than
+  /// its `concurrency()`.  1 (default): serial, the factor of before.
+  /// Must be in [1, 1024] (`invalid` otherwise).  A caller that already
+  /// runs one `Numeric` per core keeps 1 (nested parallelism only
+  /// oversubscribes).
+  std::int32_t max_threads {1};
+  /// Builtin, `max_threads` > 1: the least work (multiply-adds plus
+  /// entries moved, as `NumericStats::last_parallel_work` counts it) of
+  /// a factor that goes parallel; below it, and when the elimination
+  /// DAG is a near chain (work < 1.5 x its critical path), the serial
+  /// kernel runs.  Default by measurement (README, "Parallel factor"):
+  /// below ~2e5 the thread wake-up and the per-row flags cost more
+  /// than they save.  Finite, >= 0 (`invalid` otherwise); 0 = always
+  /// parallel, the DAG test skipped too (tests).
+  double parallel_min_work {2.0e5};
+  /// Builtin, block path: the matrix is made of dense b x b blocks of
+  /// rows / columns [k·b, (k+1)·b) (a bus's three phases, a bus's (θ, V),
+  /// a machine's states).  The analysis runs on the quotient (block)
+  /// graph, ordered by `ordering` with the diagonal blocks kept as pivots
+  /// (b² times smaller than the scalar graph); the factor is a block
+  /// up-looking LU with dense b x b kernels, partial pivoting inside each
+  /// pivot block and its explicit inverse (<gtlu/block_sparse.hpp>
+  /// and sparse_lu_block.cpp for the literature).  A pivot block failing
+  /// the `pivot_mode` test, κ1(D) > `block_cond_limit`, or growth above
+  /// `growth_limit` hands the matrix to the scalar threshold LU
+  /// (`threshold_u`, on the block order expanded: pivoting across
+  /// blocks), counted in `NumericStats::block_fallbacks`; a structurally
+  /// absent diagonal block takes the threshold path from `analyze` on.
+  /// Entries of a block missing from the pattern are explicit zeros.
+  /// Values stay in the scalar CSC order (`factor(values)` as ever).
+  /// Requirements (`invalid` otherwise): b in [2, 64] dividing n,
+  /// `pivoting` static_order, no `block_pivot_starts` (b = 2 subsumes
+  /// uniform pairs: every 2x2 diagonal block is a pivot), no
+  /// `pivot_perturbation`, `scaling` none.  0 (default): off.
+  Index block_size {0};
+  /// Builtin, block path with variable block sizes: the n_blocks + 1
+  /// block starts (0 = first, n = last, sizes 1 to 64).  Exclusive with
+  /// `block_size`; same rules.  Empty (default): off.
+  std::vector<Index> block_partition {};
+  /// Builtin, block path: the largest κ1 = ‖D‖1 ‖D^-1‖1 of a pivot block
+  /// (after the updates) taken as a block pivot; above it the factor
+  /// falls back to scalar threshold pivoting.  Finite, >= 1.
+  double block_cond_limit {1e10};
+  /// Builtin, threshold pivoting (`Pivoting::threshold` and the
+  /// fallback) with `threshold_u` < 1: a factor that fails with
+  /// `tiny_pivot` or `growth` is retried once with u = 1 (classic
+  /// partial pivoting).  Multipliers up to 1/u can compound: on cyclic
+  /// matrices (a circulant's real 2n form in a ring order) the elements
+  /// of U grow by 1e15 at u = 0.1 and by 1.2 at u = 1.  The retry's pivots
+  /// are kept for the refactors.  `NumericStats::last_threshold_retry` /
+  /// `threshold_retries`.  false: the failure is returned, as before.
+  /// Appended (ABI: the fields above keep their offsets).
+  bool threshold_retry_partial {true};
 
   [[nodiscard]] bool operator==(const Options&) const = default;
 };
@@ -498,6 +611,7 @@ public:
       delete;  // immutable after analyze and shared by address (SymbolicPtr)
   Symbolic& operator=(Symbolic&&) =
       delete;  // immutable after analyze and shared by address (SymbolicPtr)
+  ~Symbolic() = default;  // the handle frees itself (SymbolicDeleter)
 
   [[nodiscard]] Backend backend() const noexcept { return m_backend_; }
   [[nodiscard]] const Pattern& pattern() const noexcept { return m_pattern_; }
@@ -519,9 +633,31 @@ private:
 
 using SymbolicPtr = std::shared_ptr<const Symbolic>;
 
+/// The structural rank of a pattern: the size of a maximum transversal
+/// (a maximum matching of rows to columns over the entries, explicit
+/// zeros included), and the rows / columns no maximum matching covers
+/// (ascending; one maximum matching's, so a valid diagnosis: no value
+/// can make A nonsingular while those stay as they are).
+struct StructuralRank
+{
+  Index rank {0};
+  std::vector<Index> unmatched_rows {};
+  std::vector<Index> unmatched_cols {};
+};
+
+/// The structural rank of `p` (Duff's MC21: depth-first augmenting
+/// paths with the cheap-assignment lookahead; O(nnz) when the diagonal
+/// is full, O(n·nnz) at worst).  `p` must be well formed (see `analyze`).
+[[nodiscard]] StructuralRank structural_rank(const Pattern& p);
+
 /// Analyse `pattern` with `backend`.  `invalid` for a malformed pattern
 /// or `opts` (pivot_tolerance not finite or < 0; growth_limit not 0 and
-/// not >= 1).
+/// not >= 1).  `singular` for a structurally singular pattern (no values
+/// make it nonsingular: an empty row or column, or a structural rank
+/// below n), every backend: the message names the structural rank and
+/// the first unmatched rows and columns (`structural_rank` lists all),
+/// `Error::col` the first unmatched column.  See "Singular input" in
+/// README.md for what factor, refactor and solve return.
 [[nodiscard]] Expected<SymbolicPtr> analyze(Backend backend,
                                             Pattern pattern,
                                             const Options& opts = {});
@@ -611,7 +747,53 @@ struct NumericStats
   /// re-pivoted with threshold pivoting, and the count over all of them.
   std::int32_t last_threshold_fallback {0};
   std::int32_t threshold_fallbacks {0};
+  /// `Options::condition_ice` (builtin): of the last successful factor /
+  /// refactor, Bischof's ICE estimate of κ2(U) (U with its diagonal) and
+  /// κ2(L) (unit lower), each a lower bound of the factor's κ2 (the
+  /// scaled matrix's factors with `Scaling::max`), and the hint
+  /// max(ICE(U), ICE(L), 1 / last_pivot_ratio), an estimate of the order
+  /// of magnitude of κ2(A) that sits low: on 97 real matrices (T1 of
+  /// `gtlu_bench --cond`: AC Jacobians, PTDF B, DAE Newton, LP bases,
+  /// KKT) median 0.28x, worst 0.002x, 15 % more than 10x low; on the T2
+  /// gallery median 0.5x, 3 % more than 10x off (low by ~n on matrices
+  /// like the 1-D Laplacian whose κ comes from the product of two
+  /// moderately conditioned factors); -1 none.  Monitoring rule: run a
+  /// real estimate (`gtlu::condest`, block t = 2) when
+  /// 10 · last_kappa_hint exceeds the alarm threshold; the factor 10
+  /// covers 85 % of the real matrices, the estimate settles the rest.
+  /// 1 / `last_pivot_ratio` = max|u_kk| / min|u_kk| is itself a free
+  /// lower bound of κ2(U).
+  double last_ice_kappa_u {-1.0};
+  double last_ice_kappa_l {-1.0};
+  double last_kappa_hint {-1.0};
+  /// `Options::max_threads` > 1: the threads of the last factor /
+  /// refactor (1: the serial kernel ran: below the cutoff, threshold
+  /// pivoting, or one thread available), the factors that ran parallel,
+  /// and the last schedule's work (multiply-adds plus entries moved) and
+  /// critical path in the same units (work / critical = the available
+  /// parallelism), 0 before one.
+  std::int32_t last_threads {1};
+  std::int32_t parallel_factors {0};
+  double last_parallel_work {0.0};
+  double last_parallel_critical {0.0};
+  /// Block path (`Options::block_size` / `block_partition`): 1 when the
+  /// last factor fell back from the block LU to scalar threshold
+  /// pivoting (also counted in `threshold_fallbacks`), the count over
+  /// all factors, the pivot block (block order) that failed (-1 none),
+  /// and the largest κ1 of a pivot block of the last block factor (-1
+  /// none).
+  std::int32_t last_block_fallback {0};
+  std::int32_t block_fallbacks {0};
+  Index last_block_fallback_block {-1};
+  double last_block_cond {-1.0};
+  /// `Options::threshold_retry_partial`: 1 when the last factor was
+  /// redone with u = 1, and the count over all of them.
+  std::int32_t last_threshold_retry {0};
+  std::int32_t threshold_retries {0};
 };
+
+struct LowRankOptions;
+class LowRankUpdate;
 
 /// Per-thread numeric factors of one `Symbolic`.
 class Numeric
@@ -629,7 +811,11 @@ public:
   /// when there is none).  Returns `singular` / `tiny_pivot` when that
   /// sequence no longer fits: the caller calls `factor`.
   [[nodiscard]] Expected<> refactor(std::span<const double> values);
-  /// Solve A x = rhs in place.
+  /// Solve A x = rhs in place.  A NaN / Inf in `rhs` is refused
+  /// (`invalid_value`, rhs unchanged) and a solution that came out
+  /// non-finite (overflow) is reported (`failed`, rhs holds it): a solve
+  /// never returns ok with a non-finite x.  Both checks are O(n) scans,
+  /// for every solve entry point (transpose, refined) and backend.
   [[nodiscard]] Expected<> solve(std::span<double> rhs);
   /// Solve A^T x = rhs in place, on the factors of the last `factor` /
   /// `refactor`: the transposed triangular sweeps (U^T, then L^T) with
@@ -656,13 +842,27 @@ public:
                                            std::span<double> rhs);
   /// Estimate of the 1-norm condition number κ1(A) = ‖A‖1 ‖A^-1‖1 on
   /// the factors of the last factor / refactor of A = `values`: Hager's
-  /// method as refined by Higham (LAPACK dlacn2; Higham, ACM TOMS 14,
-  /// 1988), at most 5 solve + transpose-solve pairs and one extra solve,
-  /// usually 2-3 pairs.  A lower bound of κ1, almost always within a
-  /// factor 3; 1 / κ1 is the rcond.  Needs `solve_transpose` (Eigen:
-  /// `unavailable`).  Allocates 3 vectors of n; the result also goes to
-  /// `stats().last_condest`.  Not on any default path.
+  /// method with Higham's safeguards and extra test vector (Hager 1984;
+  /// Higham, ACM TOMS 14, 1988), `gtlu::condest` with
+  /// `NormEstimator::hager`: at most 5 solve + transpose-solve pairs and
+  /// one extra solve, usually 2-3 pairs.  A lower bound of κ1, almost
+  /// always within a factor 3; 1 / κ1 is the rcond; +Inf when a solve
+  /// fails.  Needs `solve_transpose` (Eigen: `unavailable`).  Allocates
+  /// a few vectors of n; the result also goes to
+  /// `stats().last_condest`.  Not on any default path.  The other
+  /// estimators (block 1-norm, κ∞, κ2, Skeel, mixed, componentwise,
+  /// forward error bounds): <gtlu/condition.hpp>.
   [[nodiscard]] Expected<double> condest(std::span<const double> values);
+
+  /// The executor of the parallel factor (`Options::max_threads` > 1;
+  /// nullptr: `shared_thread_pool()`).  Shared ownership: the executor
+  /// outlives every factor that uses it.  Not thread-safe against a
+  /// concurrent factor of this Numeric (same contract as `factor`).
+  void set_executor(std::shared_ptr<Executor> executor) noexcept;
+  [[nodiscard]] const std::shared_ptr<Executor>& executor() const noexcept
+  {
+    return m_executor_;
+  }
 
   [[nodiscard]] bool factored() const noexcept
   {
@@ -677,6 +877,26 @@ public:
   {
     return m_symbolic_;
   }
+  /// A' = A + U V^T solved on these factors without a refactor
+  /// (Sherman–Morrison–Woodbury; <gtlu/low_rank.hpp>, include it to call
+  /// these): U and V n x r column major, 1 <= r <= 8.  Builtin backend.
+  [[nodiscard]] Expected<LowRankUpdate> prepare_update(
+      std::span<const double> u, std::span<const double> v, Index r) const;
+  [[nodiscard]] Expected<LowRankUpdate> prepare_update(
+      std::span<const double> u,
+      std::span<const double> v,
+      Index r,
+      const LowRankOptions& opts) const;
+  /// The backend's numeric object (nullptr before the first factor), for
+  /// the kernels built on the factors (`detail::builtin_factor_view`).
+  [[nodiscard]] const void* handle() const noexcept { return m_handle_.get(); }
+  /// Factors and refactors so far (failed ones included): changes with
+  /// every call that may rewrite the factors, so an object built on them
+  /// (`MultiSolver`, `LowRankUpdate`) can tell that they are stale.
+  [[nodiscard]] std::int64_t factor_generation() const noexcept
+  {
+    return static_cast<std::int64_t>(m_stats_.factors) + m_stats_.refactors;
+  }
 
 private:
   /// One triangular solve (A or A^T) through the backend table: counted
@@ -684,6 +904,8 @@ private:
   [[nodiscard]] Status raw_solve(std::span<double> rhs, bool transpose);
   /// The builtin backend's per-factor counters into `m_stats_`.
   void note_builtin_factor() noexcept;
+  /// Hand `m_executor_` to the builtin parallel kernel (no-op otherwise).
+  void apply_executor() noexcept;
   [[nodiscard]] Expected<> refined_solve(std::span<const double> values,
                                          std::span<double> rhs,
                                          bool transpose);
@@ -696,6 +918,7 @@ private:
   /// refinement workspace (b, r, |A||x| + |b|, the previous x): sized
   /// on the first refined solve
   std::vector<double> m_ref_b_ {}, m_ref_r_ {}, m_ref_den_ {}, m_ref_x_ {};
+  std::shared_ptr<Executor> m_executor_ {};
 };
 
 /// y = A x, or y = A^T x with `transpose`, A = `values` in the CSC order
@@ -717,6 +940,17 @@ void multiply(const Pattern& p,
     std::span<const double> x,
     std::span<const double> b,
     bool transpose = false);
+
+/// A fill-reducing symmetric order for the static order (`Pivoting::
+/// static_order`): the approximate minimum-degree order of the graph of
+/// A + A^T (the diagonal ignored), the algorithm of `Ordering::btf_amd`
+/// on the whole matrix, no BTF and no matching.  `perm[k]` is the row /
+/// column of A placed at position k: factor P A P^T, P A P^T (i, j) =
+/// A(perm[i], perm[j]).  For a caller whose pivots stay on the diagonal
+/// (an AC Jacobian, a DAE Newton matrix with its own pairing), instead
+/// of an order of its own.  `invalid` on a malformed pattern,
+/// `out_of_memory`.  Deterministic.
+[[nodiscard]] Expected<std::vector<Index>> amd_order(const Pattern& p);
 
 struct BackendInfo
 {

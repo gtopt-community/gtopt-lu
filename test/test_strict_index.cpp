@@ -92,21 +92,14 @@ static_assert(sizeof(VA) == sizeof(std::vector<double>));
 
 // --- the sparse LU domains ---
 static_assert(!std::is_constructible_v<gtlu::LuRow, gtlu::LuCol>);
+static_assert(!std::equality_comparable_with<gtlu::CscSlot, gtlu::EntryOrd>);
 static_assert(
-    !std::equality_comparable_with<gtlu::CscSlot, gtlu::EntryOrd>);
-static_assert(
-    !subscriptable<IndexVector<gtlu::EntryOrd, gtlu::CscSlot>,
-                   gtlu::CscSlot>);
-static_assert(
-    !std::is_constructible_v<MaybeIdx<gtlu::LuColTag>, gtlu::LuRow>);
+    !subscriptable<IndexVector<gtlu::EntryOrd, gtlu::CscSlot>, gtlu::CscSlot>);
+static_assert(!std::is_constructible_v<MaybeIdx<gtlu::LuColTag>, gtlu::LuRow>);
 template<class Builder, class R, class C>
 concept builder_adds = requires(Builder& b, R r, C c) { b.add(r, c); };
-static_assert(builder_adds<gtlu::PatternBuilder<>,
-                           gtlu::LuRow,
-                           gtlu::LuCol>);
-static_assert(!builder_adds<gtlu::PatternBuilder<>,
-                            gtlu::LuCol,
-                            gtlu::LuRow>);
+static_assert(builder_adds<gtlu::PatternBuilder<>, gtlu::LuRow, gtlu::LuCol>);
+static_assert(!builder_adds<gtlu::PatternBuilder<>, gtlu::LuCol, gtlu::LuRow>);
 static_assert(!builder_adds<gtlu::PatternBuilder<>, Index, Index>);
 static_assert(builder_adds<gtlu::RawPatternBuilder, Index, Index>);
 

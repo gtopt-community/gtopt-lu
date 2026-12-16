@@ -30,12 +30,13 @@
 #include <iterator>
 #include <limits>
 #include <new>
-#include <set>
 #include <utility>
 #include <vector>
 
 #include <gtlu/sparse_lu.hpp>
 #include <gtlu/sparse_lu_backend.hpp>
+
+#include "sparse_lu_block.hpp"
 
 namespace gtlu::detail
 {
@@ -210,11 +211,135 @@ void btf_blocks(const Pattern& p,
   }
 }
 
+/// Indexed binary min-heap of the nodes of a block by (degree, node):
+/// the minimum-degree queue of `order_blocks_md`.  Same order as an
+/// ordered set of (degree, node) pairs (lowest degree, then lowest node),
+/// in three flat arrays: no allocation per update (the std::set it
+/// replaces spent ~20 % of the analysis in its node malloc and
+/// rebalancing).
+class MdDegreeHeap
+{
+public:
+  void reset(Index n)
+  {
+    m_deg_.assign(static_cast<std::size_t>(n), 0);
+    m_pos_.assign(static_cast<std::size_t>(n), -1);
+    m_heap_.clear();
+    m_heap_.reserve(static_cast<std::size_t>(n));
+  }
+  [[nodiscard]] bool empty() const noexcept { return m_heap_.empty(); }
+  [[nodiscard]] Index degree(Index t) const noexcept
+  {
+    return m_deg_[static_cast<std::size_t>(t)];
+  }
+  [[nodiscard]] const std::vector<Index>& nodes() const noexcept
+  {
+    return m_heap_;
+  }
+  void push(Index t, Index deg)
+  {
+    m_deg_[static_cast<std::size_t>(t)] = deg;
+    m_pos_[static_cast<std::size_t>(t)] = static_cast<Index>(m_heap_.size());
+    m_heap_.push_back(t);
+    up(m_heap_.size() - 1);
+  }
+  /// Sets the degree of a node in the heap.
+  void update(Index t, Index deg)
+  {
+    const Index old = m_deg_[static_cast<std::size_t>(t)];
+    m_deg_[static_cast<std::size_t>(t)] = deg;
+    const auto i =
+        static_cast<std::size_t>(m_pos_[static_cast<std::size_t>(t)]);
+    if (deg < old) {
+      up(i);
+    } else {
+      down(i);
+    }
+  }
+  [[nodiscard]] Index pop()
+  {
+    const Index t = m_heap_.front();
+    m_pos_[static_cast<std::size_t>(t)] = -1;
+    const Index last = m_heap_.back();
+    m_heap_.pop_back();
+    if (!m_heap_.empty()) {
+      m_heap_.front() = last;
+      m_pos_[static_cast<std::size_t>(last)] = 0;
+      down(0);
+    }
+    return t;
+  }
+  void clear() noexcept { m_heap_.clear(); }
+
+private:
+  [[nodiscard]] bool less(Index a, Index b) const noexcept
+  {
+    const Index da = m_deg_[static_cast<std::size_t>(a)];
+    const Index db = m_deg_[static_cast<std::size_t>(b)];
+    return da < db || (da == db && a < b);
+  }
+  void place(std::size_t i, Index t) noexcept
+  {
+    m_heap_[i] = t;
+    m_pos_[static_cast<std::size_t>(t)] = static_cast<Index>(i);
+  }
+  void up(std::size_t i) noexcept
+  {
+    const Index t = m_heap_[i];
+    while (i > 0) {
+      const std::size_t parent = (i - 1) / 2;
+      if (!less(t, m_heap_[parent])) {
+        break;
+      }
+      place(i, m_heap_[parent]);
+      i = parent;
+    }
+    place(i, t);
+  }
+  void down(std::size_t i) noexcept
+  {
+    const Index t = m_heap_[i];
+    const std::size_t n = m_heap_.size();
+    while (true) {
+      std::size_t c = (2 * i) + 1;
+      if (c >= n) {
+        break;
+      }
+      if (c + 1 < n && less(m_heap_[c + 1], m_heap_[c])) {
+        ++c;
+      }
+      if (!less(m_heap_[c], t)) {
+        break;
+      }
+      place(i, m_heap_[c]);
+      i = c;
+    }
+    place(i, t);
+  }
+
+  std::vector<Index> m_deg_ {};
+  std::vector<Index> m_pos_ {};
+  std::vector<Index> m_heap_ {};
+};
+
+/// List operations per (edge + node) · log2(nodes) of a block that the
+/// explicit minimum degree of `order_blocks_md` may spend before the
+/// rest of the block goes to `amd_graph_order`.  A block with little
+/// fill uses a small fraction of it (the exact MD order, unchanged).
+constexpr double k_md_work_factor = 8.0;
+
 /// Minimum degree (Tinney scheme 2, explicit elimination graph) of the
 /// symmetrised pattern of each BTF block of more than two columns, its
 /// matched entries on the diagonal: the fill-reducing order inside the
 /// blocks (KLU orders them by AMD of A + A^T).  The blocks keep their
 /// place; only the columns within a block move.
+///
+/// The explicit graph costs O(fill) per elimination: on a block that
+/// fills in (a matrix of random rotations, n = 5,000: 166 s; a KKT
+/// system) it is cubic.  A work budget of k_md_work_factor · (edges +
+/// nodes) · log2(nodes) list operations per block bounds it: past the
+/// budget the nodes left are ordered by `amd_graph_order` on the current
+/// elimination graph (the cliques formed so far kept).
 void order_blocks_md(const Pattern& p,
                      const IndexVector<Index>& col_row,
                      const IndexVector<Index>& block_ptr,
@@ -230,6 +355,7 @@ void order_blocks_md(const Pattern& p,
   IndexVector<Index> loc(n, -1);  // column -> local node in its block
   std::vector<std::vector<Index>> adj;
   std::vector<Index> perm;
+  MdDegreeHeap by_deg;
   for (Index b = 0; b + 1 < block_ptr.size(); ++b) {
     const Index lo = block_ptr[b];
     const Index sz = block_ptr[b + 1] - lo;
@@ -256,19 +382,53 @@ void order_blocks_md(const Pattern& p,
       const auto [first, last] = std::ranges::unique(a);
       a.erase(first, last);
     }
-    // degree buckets via an ordered set of (degree, node)
-    std::set<std::pair<Index, Index>> by_deg;
+    by_deg.reset(sz);
     for (Index t = 0; t < sz; ++t) {
-      by_deg.emplace(
-          static_cast<Index>(adj[static_cast<std::size_t>(t)].size()), t);
+      by_deg.push(t,
+                  static_cast<Index>(adj[static_cast<std::size_t>(t)].size()));
     }
     std::vector<char> gone(static_cast<std::size_t>(sz), 0);
     perm.clear();
     std::vector<Index> nb;
     std::vector<Index> merged;
+    double edges = 0.0;
+    for (const auto& a : adj) {
+      edges += static_cast<double>(a.size());
+    }
+    const double budget = k_md_work_factor * (edges + static_cast<double>(sz))
+        * std::log2(static_cast<double>(sz) + 2.0);
+    double work = 0.0;
     while (!by_deg.empty()) {
-      const Index v = by_deg.begin()->second;
-      by_deg.erase(by_deg.begin());
+      if (work > budget) {
+        // past the budget: AMD on the elimination graph of the nodes left
+        // in (degree, node) order, as the queue would have given them
+        std::vector<Index> left = by_deg.nodes();
+        std::ranges::sort(left,
+                          [&](Index a, Index b)
+                          {
+                            const Index da = by_deg.degree(a);
+                            const Index db = by_deg.degree(b);
+                            return da < db || (da == db && a < b);
+                          });
+        IndexVector<Index> sub(sz, -1);
+        for (std::size_t s = 0; s < left.size(); ++s) {
+          sub[left[s]] = static_cast<Index>(s);
+        }
+        std::vector<std::vector<Index>> sadj(left.size());
+        for (std::size_t s = 0; s < left.size(); ++s) {
+          for (const Index a : adj[static_cast<std::size_t>(left[s])]) {
+            if (gone[static_cast<std::size_t>(a)] == 0 && sub[a] >= 0) {
+              sadj[s].push_back(sub[a]);
+            }
+          }
+        }
+        for (const Index s : amd_graph_order(std::move(sadj))) {
+          perm.push_back(left[static_cast<std::size_t>(s)]);
+        }
+        by_deg.clear();
+        break;
+      }
+      const Index v = by_deg.pop();
       gone[static_cast<std::size_t>(v)] = 1;
       perm.push_back(v);
       nb.clear();
@@ -282,8 +442,8 @@ void order_blocks_md(const Pattern& p,
       // the neighbours become a clique (minus v)
       for (const Index a : nb) {
         auto& aa = adj[static_cast<std::size_t>(a)];
-        by_deg.erase({static_cast<Index>(aa.size()), a});
         merged.clear();
+        work += static_cast<double>(aa.size() + nb.size());
         std::ranges::set_union(aa, nb, std::back_inserter(merged));
         aa.clear();
         for (const Index x : merged) {
@@ -291,7 +451,7 @@ void order_blocks_md(const Pattern& p,
             aa.push_back(x);
           }
         }
-        by_deg.emplace(static_cast<Index>(aa.size()), a);
+        by_deg.update(a, static_cast<Index>(aa.size()));
       }
     }
     std::vector<Index> cols(static_cast<std::size_t>(sz));
@@ -309,7 +469,327 @@ void order_blocks_md(const Pattern& p,
   }
 }
 
+/// The symmetrised graph of the BTF block [lo, lo + sz) of `out.q`, its
+/// matched entries on the diagonal: adj[t] the sorted local neighbours
+/// of local node t (no self loop).  `loc` maps a column of A to its local
+/// node (-1 outside the block) and is left as it was found.
+void block_graph(const Pattern& p,
+                 const IndexVector<Index>& row_col,
+                 const ColumnOrder& out,
+                 Index lo,
+                 Index sz,
+                 IndexVector<Index>& loc,
+                 std::vector<std::vector<Index>>& adj)
+{
+  const Index* cp = p.col_ptr.data();
+  const Index* ri = p.row_idx.data();
+  for (Index t = 0; t < sz; ++t) {
+    loc[out.q[lo + t]] = t;
+  }
+  adj.assign(static_cast<std::size_t>(sz), {});
+  for (Index t = 0; t < sz; ++t) {
+    const Index j = out.q[lo + t];
+    for (Index e = cp[j]; e < cp[j + 1]; ++e) {
+      const Index lw = loc[row_col[ri[e]]];
+      if (lw >= 0 && lw != t) {
+        adj[static_cast<std::size_t>(t)].push_back(lw);
+        adj[static_cast<std::size_t>(lw)].push_back(t);
+      }
+    }
+  }
+  for (auto& a : adj) {
+    std::ranges::sort(a);
+    const auto [first, last] = std::ranges::unique(a);
+    a.erase(first, last);
+  }
+  for (Index t = 0; t < sz; ++t) {
+    loc[out.q[lo + t]] = -1;
+  }
+}
+
+/// `btf_amd`: the BTF blocks of more than two columns in approximate
+/// minimum-degree order (`amd_order`) of their symmetrised pattern.
+void order_blocks_amd(const Pattern& p,
+                      const IndexVector<Index>& col_row,
+                      const IndexVector<Index>& block_ptr,
+                      ColumnOrder& out)
+{
+  const Index n = p.n;
+  IndexVector<Index> row_col(n, -1);
+  for (Index j = 0; j < n; ++j) {
+    row_col[col_row[j]] = j;
+  }
+  IndexVector<Index> loc(n, -1);
+  std::vector<std::vector<Index>> adj;
+  std::vector<Index> cols;
+  for (Index b = 0; b + 1 < block_ptr.size(); ++b) {
+    const Index lo = block_ptr[b];
+    const Index sz = block_ptr[b + 1] - lo;
+    if (sz <= 2) {
+      continue;
+    }
+    block_graph(p, row_col, out, lo, sz, loc, adj);
+    const auto perm = amd_graph_order(std::move(adj));
+    cols.resize(static_cast<std::size_t>(sz));
+    for (Index t = 0; t < sz; ++t) {
+      cols[static_cast<std::size_t>(t)] =
+          out.q[lo + perm[static_cast<std::size_t>(t)]];
+    }
+    for (Index t = 0; t < sz; ++t) {
+      out.q[lo + t] = cols[static_cast<std::size_t>(t)];
+    }
+  }
+  for (Index k = 0; k < n; ++k) {
+    out.prefer[k] = col_row[out.q[k]];
+  }
+}
+
 }  // namespace
+
+/// Approximate minimum degree on the quotient graph (P. R. Amestoy, T. A.
+/// Davis and I. S. Duff, SIAM J. Matrix Anal. Appl. 17(4), 1996), written
+/// from the paper: an eliminated node becomes an element (the clique of
+/// its neighbours, stored once as a list), so the memory stays O(nnz)
+/// instead of the explicit elimination graph's fill.  The degree of a
+/// variable i next to the new element p is the paper's bound
+///   min(n_left − |i|, d_i + |L_p \ i|, |A_i \ i| + |L_p \ i|
+///       + Σ_{e ∈ E_i \ p} |L_e \ L_p|),
+/// |L_e \ L_p| by one pass over the variables of L_p; an element with
+/// |L_e \ L_p| = 0 is absorbed into p (aggressive absorption).
+/// Indistinguishable variables (same element and variable lists) merge
+/// into one supervariable of weight |i| and are ordered together.
+/// Variables of degree > max(16, 10·sqrt(n)) (dense rows / columns of
+/// an LP basis) are taken out first and ordered last.  `adj`: the
+/// symmetric graph (sorted, no self loop); returns the elimination
+/// order, a permutation of [0, n).
+std::vector<Index> amd_graph_order(std::vector<std::vector<Index>> adj)
+{
+  const auto n = static_cast<Index>(adj.size());
+  const auto at = [](Index i) { return static_cast<std::size_t>(i); };
+  std::vector<Index> order;
+  order.reserve(at(n));
+  if (n == 0) {
+    return order;
+  }
+  enum class Kind : std::uint8_t
+  {
+    variable,
+    merged,  ///< in another supervariable
+    element,
+    absorbed,  ///< an element inside another one
+    dense,
+  };
+  std::vector<Kind> kind(at(n), Kind::variable);
+  std::vector<Index> nv(at(n), 1);  // supervariable weight
+  std::vector<Index> deg(at(n), 0);  // approximate external degree
+  std::vector<std::vector<Index>> elist(at(n));  // variable -> elements
+  std::vector<std::vector<Index>>& vlist = adj;  // variable -> variables
+  std::vector<std::vector<Index>> lelem(at(n));  // element -> variables
+  std::vector<Index> lw(at(n), 0);  // element: Σ nv over its variables
+  std::vector<std::vector<Index>> members(at(n));  // merged into i
+  // dense nodes: out of the graph, ordered last
+  const double sq = std::sqrt(static_cast<double>(n));
+  const auto dense_limit = static_cast<std::size_t>(std::max(16.0, 10.0 * sq));
+  std::vector<Index> dense;
+  for (Index i = 0; i < n; ++i) {
+    if (vlist[at(i)].size() > dense_limit) {
+      kind[at(i)] = Kind::dense;
+      dense.push_back(i);
+    }
+  }
+  Index n_left = n - static_cast<Index>(dense.size());
+  // degree buckets: doubly linked lists, head[d]
+  std::vector<Index> head(at(n) + 1, -1);
+  std::vector<Index> next(at(n), -1);
+  std::vector<Index> prev(at(n), -1);
+  Index min_deg = 0;
+  const auto insert = [&](Index i)
+  {
+    const Index d = deg[at(i)];
+    prev[at(i)] = -1;
+    next[at(i)] = head[at(d)];
+    if (head[at(d)] >= 0) {
+      prev[at(head[at(d)])] = i;
+    }
+    head[at(d)] = i;
+    min_deg = std::min(min_deg, d);
+  };
+  const auto remove = [&](Index i)
+  {
+    if (prev[at(i)] >= 0) {
+      next[at(prev[at(i)])] = next[at(i)];
+    } else {
+      head[at(deg[at(i)])] = next[at(i)];
+    }
+    if (next[at(i)] >= 0) {
+      prev[at(next[at(i)])] = prev[at(i)];
+    }
+  };
+  for (Index i = 0; i < n; ++i) {
+    if (kind[at(i)] != Kind::variable) {
+      continue;
+    }
+    std::erase_if(vlist[at(i)],
+                  [&](Index j) { return kind[at(j)] == Kind::dense; });
+    deg[at(i)] = static_cast<Index>(vlist[at(i)].size());
+    insert(i);
+  }
+  // mark[j] == stamp: j is in the new element; wstamp[e] == stamp: w[e]
+  // holds |L_e \ L_p| of this step
+  std::vector<Index> mark(at(n), -1);
+  std::vector<Index> wstamp(at(n), -1);
+  std::vector<Index> w(at(n), 0);
+  std::vector<std::pair<std::uint64_t, Index>> hashed;
+  Index stamp = 0;
+  while (n_left > 0) {
+    while (head[at(min_deg)] < 0) {
+      ++min_deg;
+    }
+    const Index p = head[at(min_deg)];
+    remove(p);
+    kind[at(p)] = Kind::element;
+    n_left -= nv[at(p)];
+    order.push_back(p);
+    for (const Index m : members[at(p)]) {
+      order.push_back(m);
+    }
+    members[at(p)] = {};
+    ++stamp;
+    // L_p = (A_p ∪ ⋃_{e ∈ E_p} L_e) \ p, the elements of E_p absorbed
+    auto& lp = lelem[at(p)];
+    lp.clear();
+    Index lp_w = 0;
+    const auto take = [&](Index j)
+    {
+      if (j != p && kind[at(j)] == Kind::variable && mark[at(j)] != stamp) {
+        mark[at(j)] = stamp;
+        lp.push_back(j);
+        lp_w += nv[at(j)];
+      }
+    };
+    for (const Index j : vlist[at(p)]) {
+      take(j);
+    }
+    for (const Index e : elist[at(p)]) {
+      if (kind[at(e)] != Kind::element) {
+        continue;
+      }
+      for (const Index j : lelem[at(e)]) {
+        take(j);
+      }
+      kind[at(e)] = Kind::absorbed;
+      lelem[at(e)] = {};
+    }
+    vlist[at(p)] = {};
+    elist[at(p)] = {};
+    lw[at(p)] = lp_w;
+    // |L_e \ L_p| for the elements next to L_p
+    for (const Index i : lp) {
+      remove(i);
+      for (const Index e : elist[at(i)]) {
+        if (kind[at(e)] != Kind::element) {
+          continue;
+        }
+        if (wstamp[at(e)] != stamp) {
+          wstamp[at(e)] = stamp;
+          w[at(e)] = lw[at(e)];
+        }
+        w[at(e)] -= nv[at(i)];
+      }
+    }
+    // prune the lists, add p, bound the degrees, hash for supervariables
+    hashed.clear();
+    for (const Index i : lp) {
+      auto& ei = elist[at(i)];
+      Index ext = 0;
+      std::erase_if(ei,
+                    [&](Index e)
+                    {
+                      if (kind[at(e)] != Kind::element) {
+                        return true;
+                      }
+                      if (w[at(e)] == 0) {  // L_e ⊆ L_p: absorbed
+                        kind[at(e)] = Kind::absorbed;
+                        lelem[at(e)] = {};
+                        return true;
+                      }
+                      ext += w[at(e)];
+                      return false;
+                    });
+      ei.push_back(p);
+      auto& ai = vlist[at(i)];
+      Index adeg = 0;
+      std::erase_if(
+          ai,
+          [&](Index j)
+          {
+            if (kind[at(j)] != Kind::variable || mark[at(j)] == stamp) {
+              return true;  // gone, or reached through p
+            }
+            adeg += nv[at(j)];
+            return false;
+          });
+      const Index rest = lp_w - nv[at(i)];
+      deg[at(i)] =
+          std::min({n_left - nv[at(i)], deg[at(i)] + rest, adeg + rest + ext});
+      std::uint64_t h = 0;
+      for (const Index e : ei) {
+        h += static_cast<std::uint64_t>(e);
+      }
+      for (const Index j : ai) {
+        h += static_cast<std::uint64_t>(j);
+      }
+      hashed.emplace_back(h, i);
+    }
+    // indistinguishable variables: equal hash, then equal sorted lists
+    std::ranges::sort(hashed);
+    for (std::size_t a = 0; a < hashed.size(); ++a) {
+      const Index i = hashed[a].second;
+      if (kind[at(i)] != Kind::variable) {
+        continue;
+      }
+      for (std::size_t b = a + 1;
+           b < hashed.size() && hashed[b].first == hashed[a].first;
+           ++b)
+      {
+        const Index j = hashed[b].second;
+        if (kind[at(j)] != Kind::variable
+            || elist[at(i)].size() != elist[at(j)].size()
+            || vlist[at(i)].size() != vlist[at(j)].size())
+        {
+          continue;
+        }
+        std::ranges::sort(elist[at(i)]);
+        std::ranges::sort(elist[at(j)]);
+        std::ranges::sort(vlist[at(i)]);
+        std::ranges::sort(vlist[at(j)]);
+        if (elist[at(i)] != elist[at(j)] || vlist[at(i)] != vlist[at(j)]) {
+          continue;
+        }
+        // j joins i: ordered right after it
+        kind[at(j)] = Kind::merged;
+        nv[at(i)] += nv[at(j)];
+        deg[at(i)] = std::max<Index>(deg[at(i)] - nv[at(j)], 0);
+        members[at(i)].push_back(j);
+        for (const Index m : members[at(j)]) {
+          members[at(i)].push_back(m);
+        }
+        nv[at(j)] = 0;
+        members[at(j)] = {};
+        elist[at(j)] = {};
+        vlist[at(j)] = {};
+      }
+    }
+    std::erase_if(lp, [&](Index i) { return kind[at(i)] != Kind::variable; });
+    for (const Index i : lp) {
+      insert(i);
+    }
+  }
+  for (const Index i : dense) {
+    order.push_back(i);
+  }
+  return order;
+}
 
 Status column_order(const Pattern& p,
                     Ordering ordering,
@@ -326,6 +806,45 @@ Status column_order(const Pattern& p,
       index = bad;
       return Status::singular;  // structurally: no zero-free diagonal
     }
+    IndexVector<Index> block_ptr;
+    btf_blocks(p, col_row, out, block_ptr);
+    if (ordering == Ordering::btf_md) {
+      order_blocks_md(p, col_row, block_ptr, out);
+    } else if (ordering == Ordering::btf_amd) {
+      order_blocks_amd(p, col_row, block_ptr, out);
+    }
+    return Status::ok;
+  } catch (const std::bad_alloc&) {
+    return Status::out_of_memory;
+  } catch (...) {
+    return Status::failed;
+  }
+}
+
+Status column_order_diagonal(const Pattern& p,
+                             Ordering ordering,
+                             ColumnOrder& out,
+                             Index& index) noexcept
+{
+  try {
+    // the diagonal is the transversal (checked for natural too: the
+    // block path pivots on the diagonal blocks)
+    IndexVector<Index> col_row(p.n, -1);
+    for (Index j = 0; j < p.n; ++j) {
+      const auto* first = p.row_idx.data() + p.col_ptr[j];
+      const auto* last = p.row_idx.data() + p.col_ptr[j + 1];
+      if (!std::binary_search(first, last, j)) {
+        index = j;
+        return Status::singular;
+      }
+      col_row[j] = j;
+    }
+    if (ordering == Ordering::natural) {
+      natural_order(p.n, out);
+      return Status::ok;
+    }
+    // Tarjan's components of the graph of A itself: a symmetric block
+    // triangular form, the diagonal kept
     IndexVector<Index> block_ptr;
     btf_blocks(p, col_row, out, block_ptr);
     if (ordering == Ordering::btf_md) {
@@ -441,6 +960,19 @@ Status threshold_factor(const Pattern& p,
     d.resize(n);
     const Index* cp = p.col_ptr.data();
     const Index* ri = p.row_idx.data();
+    const bool row_test = prm.row_test && prm.relative;
+    if (row_test) {
+      // the row maxima of |C| = |R A Cs|, the scale of the row test
+      w.rmax.assign(n, 0.0);
+      for (Index j = 0; j < n; ++j) {
+        const double cj = c != nullptr ? c[j] : 1.0;
+        for (Index t = cp[j]; t < cp[j + 1]; ++t) {
+          const double v =
+              std::abs(values[t] * (r != nullptr ? r[ri[t]] : 1.0) * cj);
+          w.rmax[ri[t]] = std::max(w.rmax[ri[t]], v);
+        }
+      }
+    }
     Index* pinv = w.pinv.data();
     Index* mark = w.mark.data();
     Index* stack = w.stack.data();
@@ -565,10 +1097,34 @@ Status threshold_factor(const Pattern& p,
         ++w.off_preferred;
       }
       const double piv = x[piv_row];
-      const double scale =
-          prm.relative ? std::max({amax, umax, xmax}) + poison : 1.0;
-      if (!std::isfinite(piv) || !(std::abs(piv) > prm.tol * scale)) {
-        return fail(top, k, piv == 0.0 ? Status::singular : Status::tiny_pivot);
+      // row test: the pivot's own row of C (row-scale invariant);
+      // otherwise the column (relative) or 1 (absolute).  The roundoff
+      // floor reads the same magnitude as the row test when it is on
+      // (a row scaled by 1e-30 keeps its pivots), the column otherwise.
+      const double col_mag = std::max({amax, umax, xmax}) + poison;
+      const double mag = row_test ? w.rmax[piv_row] + poison : col_mag;
+      double scale = 1.0;
+      if (row_test || prm.relative) {
+        scale = mag;
+      }
+      if (!std::isfinite(piv) || !(std::abs(piv) > prm.tol * scale)
+          || !(std::abs(piv) > k_pivot_roundoff * mag))
+      {
+        // a pivot that passes against the column of A and its own
+        // candidates (tolerance and roundoff floor) fails only by the
+        // grown entries of U above it: element growth, not a small
+        // pivot.  Column test only: the row test does not read U.
+        const double a_mag = std::max(amax, xmax) + poison;
+        const bool grown = !row_test && prm.relative && std::isfinite(piv)
+            && piv != 0.0 && std::abs(piv) > prm.tol * a_mag
+            && std::abs(piv) > k_pivot_roundoff * a_mag;
+        Status st = Status::tiny_pivot;
+        if (piv == 0.0) {
+          st = Status::singular;
+        } else if (grown) {
+          st = Status::growth;
+        }
+        return fail(top, k, st);
       }
       reserve_more(w.li, w.lx, lnz, n - top);
       reserve_more(w.ui, w.ux, unz, n - top);

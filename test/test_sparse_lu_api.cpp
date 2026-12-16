@@ -10,15 +10,18 @@
  */
 
 #include <algorithm>
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <filesystem>
 #include <format>
 #include <functional>
 #include <limits>
+#include <numbers>
 #include <numeric>
 #include <optional>
 #include <random>
+#include <span>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -37,6 +40,21 @@ namespace gtlu::api_tests
 
 namespace
 {
+
+/// The refined solve of A (or A^T with `transpose`).
+Expected<> solve_mode(Numeric& num,
+                      std::span<const double> values,
+                      std::span<double> x,
+                      bool transpose)
+{
+  return transpose ? num.solve_transpose(values, x) : num.solve(values, x);
+}
+
+/// The unrefined solve of A (or A^T with `transpose`).
+Expected<> plain_solve(Numeric& num, std::span<double> x, bool transpose)
+{
+  return transpose ? num.solve_transpose(x) : num.solve(x);
+}
 
 struct Sys
 {
@@ -70,8 +88,10 @@ struct Sys
   return s;
 }
 
-/// x = A^-1 b by a fresh analyze + factor + solve.
+/// x = A^-1 b by a fresh analyze + factor + solve.  `b` by value: it is
+/// the solve's in / out buffer and the result.
 [[nodiscard]] std::vector<double> fresh_solve(const Sys& s,
+                                              // cppcheck-suppress passedByValue
                                               std::vector<double> b)
 {
   auto sym = analyze(Backend::builtin, s.pattern);
@@ -843,5 +863,148 @@ TEST_CASE(
     }
   }
 }
+
+TEST_CASE("sparse LU: a non-finite rhs or solution is reported")  // NOLINT
+{
+  // the solve contract: never ok with a NaN / Inf x.  A NaN / Inf in the
+  // rhs is refused (invalid_value, rhs unchanged); an overflow in x is
+  // reported (failed).  Every backend, plain / transpose / refined.
+  const auto sys = tridiagonal(5);
+  Options opts;
+  opts.refine_max_iter = 2;
+  for (const auto be : built_backends()) {
+    CAPTURE(std::string {backend_name(be)});
+    auto sym = analyze(be, sys.pattern, opts);
+    REQUIRE(sym.has_value());
+    Numeric num(*sym);
+    REQUIRE(num.factor(sys.values).has_value());
+    const bool transpose_ok = be != Backend::eigen;
+    for (const double bad : {std::numeric_limits<double>::quiet_NaN(),
+                             std::numeric_limits<double>::infinity(),
+                             -std::numeric_limits<double>::infinity()})
+    {
+      CAPTURE(bad);
+      std::vector<double> b {1.0, 2.0, bad, 4.0, 5.0};
+      for (int mode = 0; mode < 4; ++mode) {
+        CAPTURE(mode);
+        if (!transpose_ok && (mode % 2) == 1) {
+          continue;
+        }
+        auto x = b;
+        const bool tr = (mode % 2) == 1;
+        const auto r = mode >= 2 ? solve_mode(num, sys.values, x, tr)
+                                 : plain_solve(num, x, tr);
+        REQUIRE_FALSE(r.has_value());
+        CHECK(r.error().status == Status::invalid_value);
+        CHECK(r.error().message.contains("entry 2"));
+        CHECK(x[0] == 1.0);  // left as given
+        CHECK(std::isnan(x[2]) == std::isnan(bad));
+      }
+    }
+    // a finite rhs still solves
+    std::vector<double> x {1.0, 2.0, 3.0, 4.0, 5.0};
+    CHECK(num.solve(x).has_value());
+  }
+
+  SUBCASE("an overflowing solution is reported, not returned as ok")
+  {
+    const Pattern p {.n = 1, .col_ptr = {0, 1}, .row_idx = {0}};
+    const std::vector<double> a {1e-300};
+    auto sym = analyze(Backend::builtin, p, opts);
+    REQUIRE(sym.has_value());
+    Numeric num(*sym);
+    REQUIRE(num.factor(a).has_value());
+    for (int mode = 0; mode < 3; ++mode) {
+      CAPTURE(mode);
+      std::vector<double> x {1e300};
+      Expected<> r;
+      if (mode == 0) {
+        r = num.solve(x);
+      } else if (mode == 1) {
+        r = num.solve_transpose(x);
+      } else {
+        r = num.solve(a, x);
+      }
+      REQUIRE_FALSE(r.has_value());
+      CHECK(r.error().status == Status::failed);
+      CHECK(r.error().message.contains("not finite"));
+    }
+  }
+}
+
+}  // namespace gtlu::api_tests
+
+namespace gtlu::api_tests
+{
+
+TEST_CASE(
+    "sparse LU: structurally singular patterns fail at analyze")  // NOLINT
+{
+  // columns 1 and 2 both only in row 0: structural rank 2 of 3, on
+  // every backend (the pivoting ones used to pass analyze)
+  const Pattern p {.n = 3, .col_ptr = {0, 2, 3, 4}, .row_idx = {0, 2, 0, 0}};
+  for (const auto be : built_backends()) {
+    CAPTURE(std::string {backend_name(be)});
+    for (const auto piv : {Pivoting::static_order, Pivoting::threshold}) {
+      Options o;
+      o.pivoting = piv;
+      const auto r = analyze(be, p, o);
+      REQUIRE_FALSE(r.has_value());
+      CHECK(r.error().status == Status::singular);
+      if (be != Backend::builtin || piv == Pivoting::threshold) {
+        CHECK(r.error().message.contains("structural rank 2 of 3"));
+        CHECK(r.error().col.has_value());
+      }
+    }
+  }
+  const auto sr = structural_rank(p);
+  CHECK(sr.rank == 2);
+  CHECK(sr.unmatched_rows == std::vector<Index> {1});
+  CHECK(sr.unmatched_cols.size() == 1);
+}
+
+TEST_CASE("sparse LU: perturbed factors refuse an inconsistent rhs")  // NOLINT
+{
+  // [[1, 1], [1, 1]] (+ a regular 1x1 block): exactly singular; the
+  // perturbation factors it, a consistent b solves, an inconsistent b
+  // is refused (it used to return ok with a huge x)
+  const Pattern p {.n = 3, .col_ptr = {0, 2, 4, 5}, .row_idx = {0, 1, 0, 1, 2}};
+  const std::vector<double> v {1.0, 1.0, 1.0, 1.0, 2.0};
+  Options o;
+  o.refine_max_iter = 3;
+  o.pivot_perturbation = true;
+  auto sym = analyze(Backend::builtin, p, o);
+  REQUIRE(sym.has_value());
+  Numeric num(*sym);
+  REQUIRE(num.factor(v).has_value());
+  CHECK(num.stats().last_perturbations == 1);
+  std::vector<double> consistent {2.0, 2.0, 4.0};  // A (1, 1, 2)
+  REQUIRE(num.solve(v, consistent).has_value());
+  CHECK(consistent[0] + consistent[1] == doctest::Approx(2.0));
+  CHECK(consistent[2] == doctest::Approx(2.0));
+  std::vector<double> inconsistent {1.0, 0.0, 4.0};
+  const auto r = num.solve(v, inconsistent);
+  REQUIRE_FALSE(r.has_value());
+  CHECK(r.error().status == Status::singular);
+  CHECK(r.error().message.contains("not in its range"));
+}
+
+#ifdef GTLU_HAS_EIGEN
+TEST_CASE("sparse LU: Eigen reports a pivot of rounding size")  // NOLINT
+{
+  // a 2x2 block singular to rounding: SparseLU only failed on exact 0
+  const double t = std::numbers::pi / 4.0;
+  const double c = std::cos(t);
+  const double s = std::sin(t);
+  const Pattern p {.n = 2, .col_ptr = {0, 2, 4}, .row_idx = {0, 1, 0, 1}};
+  const std::vector<double> v {c * c, -c * s, s, c - (2.0 * c)};
+  auto sym = analyze(Backend::eigen, p);
+  REQUIRE(sym.has_value());
+  Numeric num(*sym);
+  const auto r = num.factor(v);
+  REQUIRE_FALSE(r.has_value());
+  CHECK(r.error().status == Status::tiny_pivot);
+}
+#endif
 
 }  // namespace gtlu::api_tests

@@ -1,0 +1,688 @@
+{
+ "decisions": [
+  {
+   "matrix": "Rajat/rajat11",
+   "kept": true,
+   "tier": "T0",
+   "why": "tiny circuit, BTF blocks"
+  },
+  {
+   "matrix": "Rajat/rajat14",
+   "kept": true,
+   "tier": "T0",
+   "why": "dense row from a supply net"
+  },
+  {
+   "matrix": "Rajat/rajat19",
+   "kept": true,
+   "tier": "T0",
+   "why": "unsymmetric values, small"
+  },
+  {
+   "matrix": "Sandia/oscil_dcop_01",
+   "kept": true,
+   "tier": "T0",
+   "why": "DC operating point, Newton"
+  },
+  {
+   "matrix": "Hamrle/Hamrle1",
+   "kept": true,
+   "tier": "T0",
+   "why": "structurally very unsymmetric"
+  },
+  {
+   "matrix": "Hamm/add20",
+   "kept": true,
+   "tier": "T1",
+   "why": "adder, classic KLU / SuperLU case"
+  },
+  {
+   "matrix": "Bomhof/circuit_2",
+   "kept": true,
+   "tier": "T1",
+   "why": "Philips circuit, unsymmetric"
+  },
+  {
+   "matrix": "Rajat/rajat03",
+   "kept": true,
+   "tier": "T1",
+   "why": "medium, many BTF blocks"
+  },
+  {
+   "matrix": "Hamm/memplus",
+   "kept": true,
+   "tier": "T1",
+   "why": "memory circuit, SuperLU set"
+  },
+  {
+   "matrix": "Grund/meg4",
+   "kept": true,
+   "tier": "T1",
+   "why": "symmetric-valued circuit"
+  },
+  {
+   "matrix": "Hamrle/Hamrle2",
+   "kept": true,
+   "tier": "T1",
+   "why": "zero diagonal circuit"
+  },
+  {
+   "matrix": "ATandT/onetone2",
+   "kept": true,
+   "tier": "T1",
+   "why": "harmonic balance, needs pivoting"
+  },
+  {
+   "matrix": "Rajat/rajat15",
+   "kept": true,
+   "tier": "T2",
+   "why": "large, dense blocks"
+  },
+  {
+   "matrix": "Hamm/scircuit",
+   "kept": true,
+   "tier": "T2",
+   "why": "large, KLU paper"
+  },
+  {
+   "matrix": "Sandia/ASIC_100ks",
+   "kept": true,
+   "tier": "T2",
+   "why": "ASIC, dense rows"
+  },
+  {
+   "matrix": "ATandT/twotone",
+   "kept": true,
+   "tier": "T2",
+   "why": "harmonic balance, SuperLU set"
+  },
+  {
+   "matrix": "AMD/G2_circuit",
+   "kept": true,
+   "tier": "T2",
+   "why": "large SPD-valued circuit"
+  },
+  {
+   "matrix": "Freescale/transient",
+   "kept": true,
+   "tier": "T2",
+   "why": "transient analysis, KLU"
+  },
+  {
+   "matrix": "HB/west0067",
+   "kept": true,
+   "tier": "T0",
+   "why": "MA48 / MC64 classic"
+  },
+  {
+   "matrix": "HB/west0479",
+   "kept": true,
+   "tier": "T0",
+   "why": "zero diagonal, MC64 set"
+  },
+  {
+   "matrix": "HB/impcol_e",
+   "kept": true,
+   "tier": "T0",
+   "why": "small, zero diagonal"
+  },
+  {
+   "matrix": "HB/west0497",
+   "kept": true,
+   "tier": "T0",
+   "why": "MA48 BTF / MC64 set"
+  },
+  {
+   "matrix": "HB/mcfe",
+   "kept": true,
+   "tier": "T1",
+   "why": "astrophysics, MA48 / SuperLU"
+  },
+  {
+   "matrix": "Zitney/radfr1",
+   "kept": true,
+   "tier": "T0",
+   "why": "distillation column"
+  },
+  {
+   "matrix": "Mallya/lhr01",
+   "kept": true,
+   "tier": "T1",
+   "why": "light hydrocarbon recovery"
+  },
+  {
+   "matrix": "Grund/b_dyn",
+   "kept": true,
+   "tier": "T0",
+   "why": "dynamic simulation"
+  },
+  {
+   "matrix": "HB/west2021",
+   "kept": true,
+   "tier": "T1",
+   "why": "MC64 set, bigger"
+  },
+  {
+   "matrix": "Zitney/rdist1",
+   "kept": true,
+   "tier": "T1",
+   "why": "reactive distillation"
+  },
+  {
+   "matrix": "Zitney/hydr1",
+   "kept": true,
+   "tier": "T1",
+   "why": "hydrocracking"
+  },
+  {
+   "matrix": "Mallya/lhr10",
+   "kept": true,
+   "tier": "T1",
+   "why": "lhr at size"
+  },
+  {
+   "matrix": "Grund/bayer10",
+   "kept": true,
+   "tier": "T1",
+   "why": "Bayer, very unsymmetric"
+  },
+  {
+   "matrix": "Grund/bayer04",
+   "kept": true,
+   "tier": "T2",
+   "why": "Bayer, MC64 set"
+  },
+  {
+   "matrix": "Grund/bayer01",
+   "kept": true,
+   "tier": "T2",
+   "why": "Bayer, largest"
+  },
+  {
+   "matrix": "Mallya/lhr71c",
+   "kept": true,
+   "tier": "T2",
+   "why": "MC64 set, 1.5M nnz"
+  },
+  {
+   "matrix": "HB/mahindas",
+   "kept": true,
+   "tier": "T0",
+   "why": "badly scaled, zero diagonal"
+  },
+  {
+   "matrix": "HB/orani678",
+   "kept": true,
+   "tier": "T1",
+   "why": "dense rows, MC64 / MA48"
+  },
+  {
+   "matrix": "Grund/poli",
+   "kept": true,
+   "tier": "T1",
+   "why": "nearly triangular, zero diagonal"
+  },
+  {
+   "matrix": "Hollinger/g7jac020",
+   "kept": true,
+   "tier": "T1",
+   "why": "economic Jacobian"
+  },
+  {
+   "matrix": "Hollinger/g7jac200sc",
+   "kept": true,
+   "tier": "T2",
+   "why": "scaled, large"
+  },
+  {
+   "matrix": "HB/lns_131",
+   "kept": true,
+   "tier": "T0",
+   "why": "badly scaled Navier-Stokes"
+  },
+  {
+   "matrix": "HB/lnsp_511",
+   "kept": true,
+   "tier": "T0",
+   "why": "lns permuted (pattern effect)"
+  },
+  {
+   "matrix": "HB/steam2",
+   "kept": true,
+   "tier": "T0",
+   "why": "oil reservoir, block structure"
+  },
+  {
+   "matrix": "HB/pores_2",
+   "kept": true,
+   "tier": "T0",
+   "why": "porous media, ill-conditioned"
+  },
+  {
+   "matrix": "HB/nnc666",
+   "kept": true,
+   "tier": "T0",
+   "why": "nuclear, nearly symmetric"
+  },
+  {
+   "matrix": "HB/fs_541_1",
+   "kept": true,
+   "tier": "T0",
+   "why": "badly scaled, kappa 1e17"
+  },
+  {
+   "matrix": "HB/sherman5",
+   "kept": true,
+   "tier": "T1",
+   "why": "oil reservoir, SuperLU set"
+  },
+  {
+   "matrix": "HB/saylr4",
+   "kept": true,
+   "tier": "T1",
+   "why": "3D reservoir, fill"
+  },
+  {
+   "matrix": "HB/orsreg_1",
+   "kept": true,
+   "tier": "T1",
+   "why": "oil reservoir, SuperLU / MA48"
+  },
+  {
+   "matrix": "FIDAP/ex11",
+   "kept": true,
+   "tier": "T2",
+   "why": "3D FEM, SuperLU / SuperLU_DIST"
+  },
+  {
+   "matrix": "Simon/raefsky3",
+   "kept": true,
+   "tier": "T2",
+   "why": "fluid-structure, SuperLU set"
+  },
+  {
+   "matrix": "HB/lns_3937",
+   "kept": true,
+   "tier": "T1",
+   "why": "lns at size, MC64 set"
+  },
+  {
+   "matrix": "Goodwin/goodwin",
+   "kept": true,
+   "tier": "T1",
+   "why": "FEM Navier-Stokes, SuperLU"
+  },
+  {
+   "matrix": "Bai/af23560",
+   "kept": true,
+   "tier": "T2",
+   "why": "airfoil, SuperLU set"
+  },
+  {
+   "matrix": "Shen/e40r0100",
+   "kept": true,
+   "tier": "T2",
+   "why": "driven cavity, MC64 set"
+  },
+  {
+   "matrix": "Goodwin/rim",
+   "kept": true,
+   "tier": "T2",
+   "why": "FEM, needs pivoting"
+  },
+  {
+   "matrix": "Simon/venkat01",
+   "kept": true,
+   "tier": "T2",
+   "why": "SuperLU set, large fill"
+  },
+  {
+   "matrix": "HB/gre_1107",
+   "kept": true,
+   "tier": "T0",
+   "why": "kappa ~1e7, growth"
+  },
+  {
+   "matrix": "HB/jpwh_991",
+   "kept": true,
+   "tier": "T0",
+   "why": "semiconductor device"
+  },
+  {
+   "matrix": "HB/gemat11",
+   "kept": true,
+   "tier": "T1",
+   "why": "power-network LP basis, zero diag"
+  },
+  {
+   "matrix": "Zhao/Zhao1",
+   "kept": true,
+   "tier": "T2",
+   "why": "electromagnetics, zero diag"
+  },
+  {
+   "matrix": "Vavasis/av41092",
+   "kept": true,
+   "tier": "T2",
+   "why": "SuperLU_DIST hard case"
+  },
+  {
+   "matrix": "Wang/wang3",
+   "kept": true,
+   "tier": "T2",
+   "why": "semiconductor, SuperLU set"
+  },
+  {
+   "matrix": "HB/bp_0",
+   "kept": true,
+   "tier": "T0",
+   "why": "first basis of the bp sequence"
+  },
+  {
+   "matrix": "HB/bp_1600",
+   "kept": true,
+   "tier": "T0",
+   "why": "last basis of the bp sequence"
+  },
+  {
+   "matrix": "HB/shl_400",
+   "kept": true,
+   "tier": "T0",
+   "why": "basis, nearly permutation"
+  },
+  {
+   "matrix": "HB/str_600",
+   "kept": true,
+   "tier": "T0",
+   "why": "basis, structural"
+  },
+  {
+   "matrix": "GHS_indef/ncvxqp1",
+   "kept": true,
+   "tier": "T1",
+   "why": "nonconvex QP KKT"
+  },
+  {
+   "matrix": "GHS_indef/tuma1",
+   "kept": true,
+   "tier": "T1",
+   "why": "mixed FEM saddle point"
+  },
+  {
+   "matrix": "GHS_indef/dtoc",
+   "kept": true,
+   "tier": "T1",
+   "why": "optimal control KKT"
+  },
+  {
+   "matrix": "GHS_indef/qpband",
+   "kept": true,
+   "tier": "T1",
+   "why": "banded QP KKT"
+  },
+  {
+   "matrix": "GHS_indef/linverse",
+   "kept": true,
+   "tier": "T1",
+   "why": "statistical, indefinite"
+  },
+  {
+   "matrix": "GHS_indef/aug3dcqp",
+   "kept": true,
+   "tier": "T1",
+   "why": "augmented 3D QP"
+  },
+  {
+   "matrix": "GHS_indef/stokes64",
+   "kept": true,
+   "tier": "T1",
+   "why": "Stokes saddle point"
+  },
+  {
+   "matrix": "GHS_indef/exdata_1",
+   "kept": true,
+   "tier": "T2",
+   "why": "dense block (2.3M nnz)"
+  },
+  {
+   "matrix": "GHS_indef/boyd1",
+   "kept": true,
+   "tier": "T2",
+   "why": "dense column KKT"
+  },
+  {
+   "matrix": "GHS_indef/cont-201",
+   "kept": true,
+   "tier": "T2",
+   "why": "PDE-constrained KKT"
+  },
+  {
+   "matrix": "GHS_indef/blockqp1",
+   "kept": true,
+   "tier": "T2",
+   "why": "dense rows, block QP"
+  },
+  {
+   "matrix": "GHS_indef/brainpc2",
+   "kept": true,
+   "tier": "T2",
+   "why": "hard indefinite"
+  },
+  {
+   "matrix": "TSOPF/TSOPF_RS_b162_c1",
+   "kept": true,
+   "tier": "T1",
+   "why": "OPF, dense blocks"
+  },
+  {
+   "matrix": "TSOPF/TSOPF_RS_b39_c7",
+   "kept": true,
+   "tier": "T1",
+   "why": "TSOPF, unsymmetric"
+  },
+  {
+   "matrix": "TSOPF/TSOPF_FS_b39_c7",
+   "kept": true,
+   "tier": "T2",
+   "why": "TSOPF, symmetric pattern"
+  },
+  {
+   "matrix": "Boeing/msc01050",
+   "kept": true,
+   "tier": "T0",
+   "why": "SPD, kappa ~1e15"
+  },
+  {
+   "matrix": "Boeing/bcsstk34",
+   "kept": true,
+   "tier": "T1",
+   "why": "SPD, dense-ish"
+  },
+  {
+   "matrix": "Boeing/crystk01",
+   "kept": true,
+   "tier": "T2",
+   "why": "SPD, 316k nnz"
+  }
+ ],
+ "coverage": {
+  "cfd_pivoting": {
+   "kinds": [
+    "literature"
+   ],
+   "tiers": [
+    "T0",
+    "T1",
+    "T2"
+   ],
+   "tags": [
+    "badly_scaled",
+    "btf_many_blocks",
+    "dense_column",
+    "hypersparse_rhs",
+    "ill_conditioned",
+    "needs_matching"
+   ],
+   "count": 17
+  },
+  "chemical_process": {
+   "kinds": [
+    "literature"
+   ],
+   "tiers": [
+    "T0",
+    "T1",
+    "T2"
+   ],
+   "tags": [
+    "badly_scaled",
+    "btf_many_blocks",
+    "dense_column",
+    "ill_conditioned",
+    "needs_matching"
+   ],
+   "count": 15
+  },
+  "circuit": {
+   "kinds": [
+    "literature"
+   ],
+   "tiers": [
+    "T0",
+    "T1",
+    "T2"
+   ],
+   "tags": [
+    "badly_scaled",
+    "btf_many_blocks",
+    "dense_column",
+    "hypersparse_rhs",
+    "ill_conditioned",
+    "needs_matching",
+    "saddle_point"
+   ],
+   "count": 18
+  },
+  "economic": {
+   "kinds": [
+    "literature"
+   ],
+   "tiers": [
+    "T0",
+    "T1",
+    "T2"
+   ],
+   "tags": [
+    "badly_scaled",
+    "btf_many_blocks",
+    "dense_column",
+    "ill_conditioned",
+    "needs_matching"
+   ],
+   "count": 5
+  },
+  "hard_pivoting": {
+   "kinds": [
+    "literature"
+   ],
+   "tiers": [
+    "T0",
+    "T1",
+    "T2"
+   ],
+   "tags": [
+    "badly_scaled",
+    "dense_column",
+    "ill_conditioned",
+    "needs_matching"
+   ],
+   "count": 7
+  },
+  "kkt_saddle": {
+   "kinds": [
+    "literature"
+   ],
+   "tiers": [
+    "T1",
+    "T2"
+   ],
+   "tags": [
+    "badly_scaled",
+    "dense_column",
+    "ill_conditioned",
+    "needs_matching",
+    "saddle_point",
+    "structurally_singular"
+   ],
+   "count": 12
+  },
+  "lp_basis_harwell": {
+   "kinds": [
+    "literature"
+   ],
+   "tiers": [
+    "T0"
+   ],
+   "tags": [
+    "btf_many_blocks",
+    "dense_column",
+    "hypersparse_rhs",
+    "needs_matching"
+   ],
+   "count": 4
+  },
+  "lp_netlib": {
+   "kinds": [
+    "kkt",
+    "lp_basis",
+    "lp_basis_seq",
+    "normal_eq"
+   ],
+   "tiers": [
+    "T0"
+   ],
+   "tags": [
+    "crossover_basis",
+    "crossover_cleanup",
+    "ill_conditioned",
+    "ipm_preconditioner_basis",
+    "kkt_quasi_definite",
+    "regularised",
+    "simplex_sequence",
+    "spd"
+   ],
+   "count": 123
+  },
+  "power_opf": {
+   "kinds": [
+    "literature"
+   ],
+   "tiers": [
+    "T1",
+    "T2"
+   ],
+   "tags": [
+    "badly_scaled",
+    "dense_column",
+    "needs_matching",
+    "saddle_point"
+   ],
+   "count": 3
+  },
+  "spd_structural": {
+   "kinds": [
+    "literature"
+   ],
+   "tiers": [
+    "T0",
+    "T1",
+    "T2"
+   ],
+   "tags": [
+    "badly_scaled",
+    "ill_conditioned"
+   ],
+   "count": 3
+  }
+ }
+}

@@ -70,6 +70,14 @@ namespace index_detail
   return static_cast<std::size_t>(n);
 }
 
+/// `From*` converts to `To*` by a qualification conversion only (T ->
+/// const T), the element rule of `std::span`'s converting constructor
+/// (no derived -> base pointer conversion).
+template<class From, class To>
+concept qualification_convertible =
+    std::same_as<std::remove_cv_t<From>, std::remove_cv_t<To>>
+    && std::is_convertible_v<From*, To*>;
+
 /// `std::length_error` when a size does not fit in an `Index`.
 constexpr void check_fits(std::size_t n)
 {
@@ -144,23 +152,23 @@ class IndexVector
     : private std::vector<typename index_detail::domain_of<A, B>::value>
 {
   using traits = index_detail::domain_of<A, B>;
-  using T = typename traits::value;
+  using T = traits::value;
   using base_type = std::vector<T>;
 
 public:
-  using domain_type = typename traits::domain;
+  using domain_type = traits::domain;
   /// `Index` for the raw domain, the domain's `Idx` otherwise.
-  using index_type = typename traits::index_type;
+  using index_type = traits::index_type;
   /// `Index` for the raw domain, the domain's `Count` otherwise.
-  using count_type = typename traits::count_type;
+  using count_type = traits::count_type;
   using value_type = T;
   using size_type = count_type;
-  using reference = typename base_type::reference;
-  using const_reference = typename base_type::const_reference;
-  using pointer = typename base_type::pointer;
-  using const_pointer = typename base_type::const_pointer;
-  using iterator = typename base_type::iterator;
-  using const_iterator = typename base_type::const_iterator;
+  using reference = base_type::reference;
+  using const_reference = base_type::const_reference;
+  using pointer = base_type::pointer;
+  using const_pointer = base_type::const_pointer;
+  using iterator = base_type::iterator;
+  using const_iterator = base_type::const_iterator;
 
   constexpr IndexVector() noexcept = default;
   constexpr explicit IndexVector(count_type n)
@@ -187,6 +195,14 @@ public:
       : base_type(std::move(v))
   {
     index_detail::check_fits(base_type::size());
+  }
+  /// Gives the storage up (moved out, no copy); this vector is left
+  /// empty.
+  [[nodiscard]] constexpr base_type release() noexcept
+  {
+    base_type out = std::move(static_cast<base_type&>(*this));
+    base_type::clear();
+    return out;
   }
 
   /// The one `index -> std::size_t` cast (debug-checked in range).
@@ -264,7 +280,7 @@ public:
   using base_type::rend;
   using base_type::shrink_to_fit;
 
-  // NOLINTBEGIN(google-explicit-constructor,hicpp-explicit-conversions)
+  // NOLINTBEGIN(*-explicit-constructor)
   constexpr operator std::span<T>() noexcept
   {
     return {data(), base_type::size()};
@@ -273,7 +289,7 @@ public:
   {
     return {data(), base_type::size()};
   }
-  // NOLINTEND(google-explicit-constructor,hicpp-explicit-conversions)
+  // NOLINTEND(*-explicit-constructor)
 
   /// A view of the same domain.
   [[nodiscard]] constexpr auto span() noexcept;
@@ -345,15 +361,15 @@ template<class A, class B = void>
 class ISpan
 {
   using traits = index_detail::domain_of<A, B>;
-  using T = typename traits::value;
+  using T = traits::value;
 
 public:
-  using domain_type = typename traits::domain;
-  using index_type = typename traits::index_type;
-  using count_type = typename traits::count_type;
+  using domain_type = traits::domain;
+  using index_type = traits::index_type;
+  using count_type = traits::count_type;
   using value_type = std::remove_cv_t<T>;
   using size_type = count_type;
-  using iterator = typename std::span<T>::iterator;
+  using iterator = std::span<T>::iterator;
 
   constexpr ISpan() noexcept = default;
   constexpr ISpan(T* ptr, count_type n)
@@ -366,16 +382,16 @@ public:
   {
     index_detail::check_fits(s.size());
   }
-  // NOLINTBEGIN(google-explicit-constructor,hicpp-explicit-conversions)
+  // NOLINTBEGIN(*-explicit-constructor)
   /// From an IndexVector (or ISpan) of the same domain whose elements
   /// convert like `std::span` allows (T -> const T).
   template<class V>
     requires(!std::same_as<std::remove_cvref_t<V>, ISpan>)
       && requires { typename std::remove_cvref_t<V>::domain_type; }
   && std::same_as<typename std::remove_cvref_t<V>::domain_type, domain_type>
-      && std::is_convertible_v<std::remove_pointer_t<
-                                   decltype(std::declval<V&>().data())> (*)[],
-                               T (*)[]>
+      && index_detail::qualification_convertible<
+                std::remove_pointer_t<decltype(std::declval<V&>().data())>,
+                T>
   constexpr ISpan(V& v) noexcept
       : m_span_(v.std())
   {
@@ -389,7 +405,7 @@ public:
                         domain_type>)
   ISpan(V& v) = delete;  // a vector of another index domain
   constexpr operator std::span<T>() const noexcept { return m_span_; }
-  // NOLINTEND(google-explicit-constructor,hicpp-explicit-conversions)
+  // NOLINTEND(*-explicit-constructor)
 
   [[nodiscard]] constexpr T& operator[](index_type i) const noexcept
   {

@@ -1,0 +1,1 @@
+{"version": 1, "matrix": "A_0.mtx", "matrix_raw": "A_0_raw.mtx", "m": 7, "n": 10, "start": "invert", "solve": 0, "basis": [10, 11, 12, 13, 14, 15, 16], "updates": [[2, 4], [7, 6], [9, 2], [16, 1], [1, 3], [11, 0]], "note": "basis[i] = column of [A I] at position i (j >= n: slack e_(j-n)); update [j, p]: column j enters at position p"}

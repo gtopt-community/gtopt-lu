@@ -140,6 +140,9 @@
 #   cert-dcl50/dcl58/env33/err34/err52/err58/err60/flp30/mem57/msc50/
 #   msc51/oop57/oop58 became aliases of bugprone-/misc-/modernize- checks
 #   in clang-tidy 22; NOLINTs now use the canonical name.
+#   clang-tidy 23: google-explicit-constructor and
+#   cppcoreguidelines-explicit-constructor are aliases of
+#   misc-explicit-constructor (the canonical name, used by the NOLINTs).
 #
 # clang-analyzer subfamilies for foreign platforms / APIs: osx.*,
 #   optin.osx.*, webkit.*, fuchsia.*, optin.mpi.*,
@@ -267,6 +270,8 @@ Checks: "*,\
   -google-build-namespaces,\
   -google-readability-braces-around-statements,\
   -google-readability-function-size,\
+  -cppcoreguidelines-explicit-constructor,\
+  -google-explicit-constructor,\
   -hicpp-avoid-c-arrays,\
   -hicpp-avoid-goto,\
   -hicpp-braces-around-statements,\

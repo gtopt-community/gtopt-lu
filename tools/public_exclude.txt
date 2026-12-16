@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+#
+# What the public repository (github.com/gtopt-community/gtopt-lu) does
+# NOT get from this one: tools/export_public.sh exports every tracked file
+# except these.  One git glob pathspec per line ('**' crosses
+# directories); blank lines and '#' comments are ignored.
+
+# development CI of this repository (the public one carries its own)
+.github/**
+
+# the real-case bundle: matrices of gtopt / gtopt-dynamics cases (AC
+# Jacobians, B / PTDF, DAE Newton matrices, extracted LP bases); the
+# tests that read it skip cleanly when it is absent
+test/data/real/**
+
+# scripts that build that bundle or its fetch-only sequences from
+# private cases and development branches
+tools/make_real_bundle.py
+tools/gen_cen_dyn_seq.py
+
+# byte-compiled Python
+**/__pycache__/**
+**/*.pyc

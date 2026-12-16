@@ -1,0 +1,6 @@
+# tools/cppcheck.supp -- suppressions for tools/run_cppcheck.sh
+# (cppcheck --suppressions-list).  Format: id[:file[:line]], one per line;
+# every entry carries a one-line reason in the comment above it.
+# Prefer fixing the code, then an inline `// cppcheck-suppress id` at the
+# site; use this file for findings that are parser limitations or appear
+# at several sites.

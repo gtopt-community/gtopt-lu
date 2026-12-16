@@ -1,0 +1,2205 @@
+[
+ {
+  "name": "lp_adlittle/hipo_as/hipo_as_0_reg_early",
+  "path": "workloads/lp_adlittle/hipo_as/hipo_as_0_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 0,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 1.0,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_adlittle/hipo_as/hipo_as_6_reg_middle",
+  "path": "workloads/lp_adlittle/hipo_as/hipo_as_6_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 6,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 14788165777.585287,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_adlittle/hipo_as/hipo_as_12_reg_late",
+  "path": "workloads/lp_adlittle/hipo_as/hipo_as_12_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "ill_conditioned",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 12,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 7.584514867323932e+19,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_adlittle/ipx/ipx_normal_early",
+  "path": "workloads/lp_adlittle/ipx/ipx_normal_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "normal_eq",
+  "variant": "scaled",
+  "tags": [
+   "spd"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 0,
+  "diag_range": 1.0,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_adlittle/ipx/ipx_normal_middle",
+  "path": "workloads/lp_adlittle/ipx/ipx_normal_1.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "normal_eq",
+  "variant": "scaled",
+  "tags": [
+   "spd"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 1,
+  "diag_range": 10385.350466500377,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_adlittle/ipx/ipx_normal_late",
+  "path": "workloads/lp_adlittle/ipx/ipx_normal_2.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "normal_eq",
+  "variant": "scaled",
+  "tags": [
+   "spd"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 2,
+  "diag_range": 20412.692684736117,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_adlittle/ipx/ipx_basis_early",
+  "path": "workloads/lp_adlittle/ipx/ipx_basis_2.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "scaled",
+  "tags": [
+   "ipm_preconditioner_basis"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 2,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_adlittle/ipx/ipx_basis_middle",
+  "path": "workloads/lp_adlittle/ipx/ipx_basis_8.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "scaled",
+  "tags": [
+   "ipm_preconditioner_basis"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 8,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_adlittle/ipx/ipx_basis_late",
+  "path": "workloads/lp_adlittle/ipx/ipx_basis_13.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "scaled",
+  "tags": [
+   "ipm_preconditioner_basis"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 13,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_adlittle/pdlp_crossover/basis_seq",
+  "path": "workloads/lp_adlittle/pdlp_crossover/B_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "scaled",
+  "tags": [
+   "crossover_cleanup"
+  ],
+  "solver": "highs",
+  "workload": "pdlp_crossover",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_adlittle/pdlp_crossover/replay_0.json"
+  ],
+  "num_inverts_total": 1,
+  "num_updates_kept": 0,
+  "sequence": []
+ },
+ {
+  "name": "lp_adlittle/pdlp_crossover/crossover_basis_raw",
+  "path": "workloads/lp_adlittle/pdlp_crossover/crossover_B_raw.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "raw",
+  "tags": [
+   "crossover_basis"
+  ],
+  "solver": "highs",
+  "workload": "pdlp_crossover",
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_adlittle/simplex/basis_seq",
+  "path": "workloads/lp_adlittle/simplex/B_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "scaled",
+  "tags": [
+   "simplex_sequence"
+  ],
+  "solver": "highs",
+  "workload": "simplex",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_adlittle/simplex/replay_0.json",
+   "workloads/lp_adlittle/simplex/replay_1.json",
+   "workloads/lp_adlittle/simplex/replay_2.json"
+  ],
+  "num_inverts_total": 3,
+  "num_updates_kept": 87,
+  "sequence": [
+   "workloads/lp_adlittle/simplex/B_1.mtx",
+   "workloads/lp_adlittle/simplex/B_2.mtx"
+  ]
+ },
+ {
+  "name": "lp_adlittle/simplex/basis_seq_raw",
+  "path": "workloads/lp_adlittle/simplex/B_0_raw.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "raw",
+  "tags": [
+   "simplex_sequence"
+  ],
+  "solver": "highs",
+  "workload": "simplex",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_adlittle/simplex/replay_0.json",
+   "workloads/lp_adlittle/simplex/replay_1.json",
+   "workloads/lp_adlittle/simplex/replay_2.json"
+  ],
+  "num_inverts_total": 3,
+  "num_updates_kept": 87,
+  "sequence": [
+   "workloads/lp_adlittle/simplex/B_1_raw.mtx",
+   "workloads/lp_adlittle/simplex/B_2_raw.mtx"
+  ]
+ },
+ {
+  "name": "lp_afiro/hipo_as/hipo_as_0_reg_early",
+  "path": "workloads/lp_afiro/hipo_as/hipo_as_0_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 0,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 1.0,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_afiro/hipo_as/hipo_as_4_reg_middle",
+  "path": "workloads/lp_afiro/hipo_as/hipo_as_4_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 4,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 185846.24199115508,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_afiro/hipo_as/hipo_as_9_reg_late",
+  "path": "workloads/lp_afiro/hipo_as/hipo_as_9_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "ill_conditioned",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 9,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 3.9108828892898765e+18,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_afiro/ipx/ipx_normal_early",
+  "path": "workloads/lp_afiro/ipx/ipx_normal_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "normal_eq",
+  "variant": "scaled",
+  "tags": [
+   "spd"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 0,
+  "diag_range": 1.0,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_afiro/ipx/ipx_normal_middle",
+  "path": "workloads/lp_afiro/ipx/ipx_normal_3.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "normal_eq",
+  "variant": "scaled",
+  "tags": [
+   "spd"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 3,
+  "diag_range": 3239215.250380883,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_afiro/ipx/ipx_normal_late",
+  "path": "workloads/lp_afiro/ipx/ipx_normal_6.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "normal_eq",
+  "variant": "scaled",
+  "tags": [
+   "spd",
+   "ill_conditioned"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 6,
+  "diag_range": 1.500349627791284e+21,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_afiro/pdlp_crossover/basis_seq",
+  "path": "workloads/lp_afiro/pdlp_crossover/B_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "scaled",
+  "tags": [
+   "crossover_cleanup"
+  ],
+  "solver": "highs",
+  "workload": "pdlp_crossover",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_afiro/pdlp_crossover/replay_0.json"
+  ],
+  "num_inverts_total": 1,
+  "num_updates_kept": 0,
+  "sequence": []
+ },
+ {
+  "name": "lp_afiro/pdlp_crossover/crossover_basis_raw",
+  "path": "workloads/lp_afiro/pdlp_crossover/crossover_B_raw.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "raw",
+  "tags": [
+   "crossover_basis"
+  ],
+  "solver": "highs",
+  "workload": "pdlp_crossover",
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_afiro/simplex/basis_seq",
+  "path": "workloads/lp_afiro/simplex/B_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "scaled",
+  "tags": [
+   "simplex_sequence"
+  ],
+  "solver": "highs",
+  "workload": "simplex",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_afiro/simplex/replay_0.json",
+   "workloads/lp_afiro/simplex/replay_1.json"
+  ],
+  "num_inverts_total": 2,
+  "num_updates_kept": 6,
+  "sequence": [
+   "workloads/lp_afiro/simplex/B_1.mtx"
+  ]
+ },
+ {
+  "name": "lp_afiro/simplex/basis_seq_raw",
+  "path": "workloads/lp_afiro/simplex/B_0_raw.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "raw",
+  "tags": [
+   "simplex_sequence"
+  ],
+  "solver": "highs",
+  "workload": "simplex",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_afiro/simplex/replay_0.json",
+   "workloads/lp_afiro/simplex/replay_1.json"
+  ],
+  "num_inverts_total": 2,
+  "num_updates_kept": 6,
+  "sequence": [
+   "workloads/lp_afiro/simplex/B_1_raw.mtx"
+  ]
+ },
+ {
+  "name": "lp_blend/hipo_as/hipo_as_0_reg_early",
+  "path": "workloads/lp_blend/hipo_as/hipo_as_0_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 0,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 1.0,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_blend/hipo_as/hipo_as_5_reg_middle",
+  "path": "workloads/lp_blend/hipo_as/hipo_as_5_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 5,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 36857975.774771646,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_blend/hipo_as/hipo_as_10_reg_late",
+  "path": "workloads/lp_blend/hipo_as/hipo_as_10_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "ill_conditioned",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 10,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 1.7059172764761414e+17,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_blend/ipx/ipx_normal_early",
+  "path": "workloads/lp_blend/ipx/ipx_normal_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "normal_eq",
+  "variant": "scaled",
+  "tags": [
+   "spd"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 0,
+  "diag_range": 1.0,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_blend/ipx/ipx_normal_middle",
+  "path": "workloads/lp_blend/ipx/ipx_normal_1.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "normal_eq",
+  "variant": "scaled",
+  "tags": [
+   "spd"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 1,
+  "diag_range": 10106.365777224093,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_blend/ipx/ipx_normal_late",
+  "path": "workloads/lp_blend/ipx/ipx_normal_2.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "normal_eq",
+  "variant": "scaled",
+  "tags": [
+   "spd"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 2,
+  "diag_range": 33142.33093370089,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_blend/ipx/ipx_basis_early",
+  "path": "workloads/lp_blend/ipx/ipx_basis_2.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "scaled",
+  "tags": [
+   "ipm_preconditioner_basis"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 2,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_blend/ipx/ipx_basis_middle",
+  "path": "workloads/lp_blend/ipx/ipx_basis_6.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "scaled",
+  "tags": [
+   "ipm_preconditioner_basis"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 6,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_blend/ipx/ipx_basis_late",
+  "path": "workloads/lp_blend/ipx/ipx_basis_10.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "scaled",
+  "tags": [
+   "ipm_preconditioner_basis"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 10,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_blend/pdlp_crossover/basis_seq",
+  "path": "workloads/lp_blend/pdlp_crossover/B_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "scaled",
+  "tags": [
+   "crossover_cleanup"
+  ],
+  "solver": "highs",
+  "workload": "pdlp_crossover",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_blend/pdlp_crossover/replay_0.json"
+  ],
+  "num_inverts_total": 1,
+  "num_updates_kept": 0,
+  "sequence": []
+ },
+ {
+  "name": "lp_blend/pdlp_crossover/crossover_basis_raw",
+  "path": "workloads/lp_blend/pdlp_crossover/crossover_B_raw.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "raw",
+  "tags": [
+   "crossover_basis"
+  ],
+  "solver": "highs",
+  "workload": "pdlp_crossover",
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_blend/simplex/basis_seq",
+  "path": "workloads/lp_blend/simplex/B_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "scaled",
+  "tags": [
+   "simplex_sequence"
+  ],
+  "solver": "highs",
+  "workload": "simplex",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_blend/simplex/replay_0.json",
+   "workloads/lp_blend/simplex/replay_1.json",
+   "workloads/lp_blend/simplex/replay_2.json"
+  ],
+  "num_inverts_total": 3,
+  "num_updates_kept": 92,
+  "sequence": [
+   "workloads/lp_blend/simplex/B_1.mtx",
+   "workloads/lp_blend/simplex/B_2.mtx"
+  ]
+ },
+ {
+  "name": "lp_blend/simplex/basis_seq_raw",
+  "path": "workloads/lp_blend/simplex/B_0_raw.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "raw",
+  "tags": [
+   "simplex_sequence"
+  ],
+  "solver": "highs",
+  "workload": "simplex",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_blend/simplex/replay_0.json",
+   "workloads/lp_blend/simplex/replay_1.json",
+   "workloads/lp_blend/simplex/replay_2.json"
+  ],
+  "num_inverts_total": 3,
+  "num_updates_kept": 92,
+  "sequence": [
+   "workloads/lp_blend/simplex/B_1_raw.mtx",
+   "workloads/lp_blend/simplex/B_2_raw.mtx"
+  ]
+ },
+ {
+  "name": "lp_e226/hipo_as/hipo_as_0_reg_early",
+  "path": "workloads/lp_e226/hipo_as/hipo_as_0_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 0,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 1.0,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_e226/hipo_as/hipo_as_10_reg_middle",
+  "path": "workloads/lp_e226/hipo_as/hipo_as_10_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 10,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 30344711150.114574,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_e226/hipo_as/hipo_as_20_reg_late",
+  "path": "workloads/lp_e226/hipo_as/hipo_as_20_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "ill_conditioned",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 20,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 1.1330140603540865e+25,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_e226/ipx/ipx_normal_early",
+  "path": "workloads/lp_e226/ipx/ipx_normal_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "normal_eq",
+  "variant": "scaled",
+  "tags": [
+   "spd"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 0,
+  "diag_range": 1.0,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_e226/ipx/ipx_normal_middle",
+  "path": "workloads/lp_e226/ipx/ipx_normal_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "normal_eq",
+  "variant": "scaled",
+  "tags": [
+   "spd"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 0,
+  "diag_range": 4.231644103545401,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_e226/ipx/ipx_basis_early",
+  "path": "workloads/lp_e226/ipx/ipx_basis_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "scaled",
+  "tags": [
+   "ipm_preconditioner_basis"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 0,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_e226/ipx/ipx_basis_middle",
+  "path": "workloads/lp_e226/ipx/ipx_basis_10.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "scaled",
+  "tags": [
+   "ipm_preconditioner_basis"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 10,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_e226/ipx/ipx_basis_late",
+  "path": "workloads/lp_e226/ipx/ipx_basis_20.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "scaled",
+  "tags": [
+   "ipm_preconditioner_basis"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 20,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_e226/pdlp_crossover/basis_seq",
+  "path": "workloads/lp_e226/pdlp_crossover/B_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "scaled",
+  "tags": [
+   "crossover_cleanup"
+  ],
+  "solver": "highs",
+  "workload": "pdlp_crossover",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_e226/pdlp_crossover/replay_0.json"
+  ],
+  "num_inverts_total": 1,
+  "num_updates_kept": 0,
+  "sequence": []
+ },
+ {
+  "name": "lp_e226/pdlp_crossover/crossover_basis_raw",
+  "path": "workloads/lp_e226/pdlp_crossover/crossover_B_raw.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "raw",
+  "tags": [
+   "crossover_basis"
+  ],
+  "solver": "highs",
+  "workload": "pdlp_crossover",
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_e226/simplex/basis_seq",
+  "path": "workloads/lp_e226/simplex/B_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "scaled",
+  "tags": [
+   "simplex_sequence"
+  ],
+  "solver": "highs",
+  "workload": "simplex",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_e226/simplex/replay_0.json",
+   "workloads/lp_e226/simplex/replay_1.json",
+   "workloads/lp_e226/simplex/replay_2.json",
+   "workloads/lp_e226/simplex/replay_3.json",
+   "workloads/lp_e226/simplex/replay_4.json",
+   "workloads/lp_e226/simplex/replay_5.json",
+   "workloads/lp_e226/simplex/replay_6.json",
+   "workloads/lp_e226/simplex/replay_7.json"
+  ],
+  "num_inverts_total": 8,
+  "num_updates_kept": 326,
+  "sequence": [
+   "workloads/lp_e226/simplex/B_1.mtx",
+   "workloads/lp_e226/simplex/B_2.mtx",
+   "workloads/lp_e226/simplex/B_3.mtx",
+   "workloads/lp_e226/simplex/B_4.mtx",
+   "workloads/lp_e226/simplex/B_5.mtx",
+   "workloads/lp_e226/simplex/B_6.mtx",
+   "workloads/lp_e226/simplex/B_7.mtx"
+  ]
+ },
+ {
+  "name": "lp_e226/simplex/basis_seq_raw",
+  "path": "workloads/lp_e226/simplex/B_0_raw.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "raw",
+  "tags": [
+   "simplex_sequence"
+  ],
+  "solver": "highs",
+  "workload": "simplex",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_e226/simplex/replay_0.json",
+   "workloads/lp_e226/simplex/replay_1.json",
+   "workloads/lp_e226/simplex/replay_2.json",
+   "workloads/lp_e226/simplex/replay_3.json",
+   "workloads/lp_e226/simplex/replay_4.json",
+   "workloads/lp_e226/simplex/replay_5.json",
+   "workloads/lp_e226/simplex/replay_6.json",
+   "workloads/lp_e226/simplex/replay_7.json"
+  ],
+  "num_inverts_total": 8,
+  "num_updates_kept": 326,
+  "sequence": [
+   "workloads/lp_e226/simplex/B_1_raw.mtx",
+   "workloads/lp_e226/simplex/B_2_raw.mtx",
+   "workloads/lp_e226/simplex/B_3_raw.mtx",
+   "workloads/lp_e226/simplex/B_4_raw.mtx",
+   "workloads/lp_e226/simplex/B_5_raw.mtx",
+   "workloads/lp_e226/simplex/B_6_raw.mtx",
+   "workloads/lp_e226/simplex/B_7_raw.mtx"
+  ]
+ },
+ {
+  "name": "lp_israel/hipo_as/hipo_as_0_reg_early",
+  "path": "workloads/lp_israel/hipo_as/hipo_as_0_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 0,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 1.0,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_israel/hipo_as/hipo_as_10_reg_middle",
+  "path": "workloads/lp_israel/hipo_as/hipo_as_10_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 10,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 153229878558.00183,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_israel/hipo_as/hipo_as_21_reg_late",
+  "path": "workloads/lp_israel/hipo_as/hipo_as_21_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "ill_conditioned",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 21,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 5.982480628166311e+23,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_israel/ipx/ipx_normal_early",
+  "path": "workloads/lp_israel/ipx/ipx_normal_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "normal_eq",
+  "variant": "scaled",
+  "tags": [
+   "spd"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 0,
+  "diag_range": 1.0,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_israel/ipx/ipx_normal_middle",
+  "path": "workloads/lp_israel/ipx/ipx_normal_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "normal_eq",
+  "variant": "scaled",
+  "tags": [
+   "spd"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 0,
+  "diag_range": 2.8793310061804442,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_israel/ipx/ipx_basis_early",
+  "path": "workloads/lp_israel/ipx/ipx_basis_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "scaled",
+  "tags": [
+   "ipm_preconditioner_basis"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 0,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_israel/ipx/ipx_basis_middle",
+  "path": "workloads/lp_israel/ipx/ipx_basis_12.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "scaled",
+  "tags": [
+   "ipm_preconditioner_basis"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 12,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_israel/ipx/ipx_basis_late",
+  "path": "workloads/lp_israel/ipx/ipx_basis_23.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "scaled",
+  "tags": [
+   "ipm_preconditioner_basis"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 23,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_israel/pdlp_crossover/basis_seq",
+  "path": "workloads/lp_israel/pdlp_crossover/B_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "scaled",
+  "tags": [
+   "crossover_cleanup"
+  ],
+  "solver": "highs",
+  "workload": "pdlp_crossover",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_israel/pdlp_crossover/replay_0.json"
+  ],
+  "num_inverts_total": 1,
+  "num_updates_kept": 0,
+  "sequence": []
+ },
+ {
+  "name": "lp_israel/pdlp_crossover/crossover_basis_raw",
+  "path": "workloads/lp_israel/pdlp_crossover/crossover_B_raw.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "raw",
+  "tags": [
+   "crossover_basis"
+  ],
+  "solver": "highs",
+  "workload": "pdlp_crossover",
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_israel/simplex/basis_seq",
+  "path": "workloads/lp_israel/simplex/B_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "scaled",
+  "tags": [
+   "simplex_sequence"
+  ],
+  "solver": "highs",
+  "workload": "simplex",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_israel/simplex/replay_0.json",
+   "workloads/lp_israel/simplex/replay_1.json",
+   "workloads/lp_israel/simplex/replay_2.json",
+   "workloads/lp_israel/simplex/replay_3.json"
+  ],
+  "num_inverts_total": 4,
+  "num_updates_kept": 133,
+  "sequence": [
+   "workloads/lp_israel/simplex/B_1.mtx",
+   "workloads/lp_israel/simplex/B_2.mtx",
+   "workloads/lp_israel/simplex/B_3.mtx"
+  ]
+ },
+ {
+  "name": "lp_israel/simplex/basis_seq_raw",
+  "path": "workloads/lp_israel/simplex/B_0_raw.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "raw",
+  "tags": [
+   "simplex_sequence"
+  ],
+  "solver": "highs",
+  "workload": "simplex",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_israel/simplex/replay_0.json",
+   "workloads/lp_israel/simplex/replay_1.json",
+   "workloads/lp_israel/simplex/replay_2.json",
+   "workloads/lp_israel/simplex/replay_3.json"
+  ],
+  "num_inverts_total": 4,
+  "num_updates_kept": 133,
+  "sequence": [
+   "workloads/lp_israel/simplex/B_1_raw.mtx",
+   "workloads/lp_israel/simplex/B_2_raw.mtx",
+   "workloads/lp_israel/simplex/B_3_raw.mtx"
+  ]
+ },
+ {
+  "name": "lp_sc105/hipo_as/hipo_as_0_reg_early",
+  "path": "workloads/lp_sc105/hipo_as/hipo_as_0_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 0,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 1.0,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_sc105/hipo_as/hipo_as_6_reg_middle",
+  "path": "workloads/lp_sc105/hipo_as/hipo_as_6_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 6,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 14717583.694385864,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_sc105/hipo_as/hipo_as_11_reg_late",
+  "path": "workloads/lp_sc105/hipo_as/hipo_as_11_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "ill_conditioned",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 11,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 9.291257134332402e+18,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_sc105/ipx/ipx_normal_early",
+  "path": "workloads/lp_sc105/ipx/ipx_normal_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "normal_eq",
+  "variant": "scaled",
+  "tags": [
+   "spd"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 0,
+  "diag_range": 1.0,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_sc105/ipx/ipx_normal_middle",
+  "path": "workloads/lp_sc105/ipx/ipx_normal_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "normal_eq",
+  "variant": "scaled",
+  "tags": [
+   "spd"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 0,
+  "diag_range": 3.2845355115306867,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_sc105/ipx/ipx_normal_late",
+  "path": "workloads/lp_sc105/ipx/ipx_normal_1.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "normal_eq",
+  "variant": "scaled",
+  "tags": [
+   "spd"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 1,
+  "diag_range": 10828.66032171129,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_sc105/ipx/ipx_basis_early",
+  "path": "workloads/lp_sc105/ipx/ipx_basis_1.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "scaled",
+  "tags": [
+   "ipm_preconditioner_basis"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 1,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_sc105/ipx/ipx_basis_middle",
+  "path": "workloads/lp_sc105/ipx/ipx_basis_6.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "scaled",
+  "tags": [
+   "ipm_preconditioner_basis"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 6,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_sc105/ipx/ipx_basis_late",
+  "path": "workloads/lp_sc105/ipx/ipx_basis_11.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "scaled",
+  "tags": [
+   "ipm_preconditioner_basis"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 11,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_sc105/pdlp_crossover/basis_seq",
+  "path": "workloads/lp_sc105/pdlp_crossover/B_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "scaled",
+  "tags": [
+   "crossover_cleanup"
+  ],
+  "solver": "highs",
+  "workload": "pdlp_crossover",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_sc105/pdlp_crossover/replay_0.json"
+  ],
+  "num_inverts_total": 1,
+  "num_updates_kept": 0,
+  "sequence": []
+ },
+ {
+  "name": "lp_sc105/pdlp_crossover/crossover_basis_raw",
+  "path": "workloads/lp_sc105/pdlp_crossover/crossover_B_raw.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "raw",
+  "tags": [
+   "crossover_basis"
+  ],
+  "solver": "highs",
+  "workload": "pdlp_crossover",
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_sc105/simplex/basis_seq",
+  "path": "workloads/lp_sc105/simplex/B_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "scaled",
+  "tags": [
+   "simplex_sequence"
+  ],
+  "solver": "highs",
+  "workload": "simplex",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_sc105/simplex/replay_0.json",
+   "workloads/lp_sc105/simplex/replay_1.json"
+  ],
+  "num_inverts_total": 2,
+  "num_updates_kept": 37,
+  "sequence": [
+   "workloads/lp_sc105/simplex/B_1.mtx"
+  ]
+ },
+ {
+  "name": "lp_sc105/simplex/basis_seq_raw",
+  "path": "workloads/lp_sc105/simplex/B_0_raw.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "raw",
+  "tags": [
+   "simplex_sequence"
+  ],
+  "solver": "highs",
+  "workload": "simplex",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_sc105/simplex/replay_0.json",
+   "workloads/lp_sc105/simplex/replay_1.json"
+  ],
+  "num_inverts_total": 2,
+  "num_updates_kept": 37,
+  "sequence": [
+   "workloads/lp_sc105/simplex/B_1_raw.mtx"
+  ]
+ },
+ {
+  "name": "lp_sc50a/hipo_as/hipo_as_0_reg_early",
+  "path": "workloads/lp_sc50a/hipo_as/hipo_as_0_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 0,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 1.0,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_sc50a/hipo_as/hipo_as_6_reg_middle",
+  "path": "workloads/lp_sc50a/hipo_as/hipo_as_6_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 6,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 1724549.362814375,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_sc50a/hipo_as/hipo_as_11_reg_late",
+  "path": "workloads/lp_sc50a/hipo_as/hipo_as_11_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "ill_conditioned",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 11,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 8.736943492452063e+17,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_sc50a/ipx/ipx_normal_early",
+  "path": "workloads/lp_sc50a/ipx/ipx_normal_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "normal_eq",
+  "variant": "scaled",
+  "tags": [
+   "spd"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 0,
+  "diag_range": 1.0,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_sc50a/ipx/ipx_normal_middle",
+  "path": "workloads/lp_sc50a/ipx/ipx_normal_1.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "normal_eq",
+  "variant": "scaled",
+  "tags": [
+   "spd"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 1,
+  "diag_range": 211.2906646479131,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_sc50a/ipx/ipx_normal_late",
+  "path": "workloads/lp_sc50a/ipx/ipx_normal_2.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "normal_eq",
+  "variant": "scaled",
+  "tags": [
+   "spd"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 2,
+  "diag_range": 2459.8428909437307,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_sc50a/ipx/ipx_basis_early",
+  "path": "workloads/lp_sc50a/ipx/ipx_basis_2.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "scaled",
+  "tags": [
+   "ipm_preconditioner_basis"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 2,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_sc50a/ipx/ipx_basis_middle",
+  "path": "workloads/lp_sc50a/ipx/ipx_basis_5.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "scaled",
+  "tags": [
+   "ipm_preconditioner_basis"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 5,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_sc50a/ipx/ipx_basis_late",
+  "path": "workloads/lp_sc50a/ipx/ipx_basis_8.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "scaled",
+  "tags": [
+   "ipm_preconditioner_basis"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 8,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_sc50a/pdlp_crossover/basis_seq",
+  "path": "workloads/lp_sc50a/pdlp_crossover/B_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "scaled",
+  "tags": [
+   "crossover_cleanup"
+  ],
+  "solver": "highs",
+  "workload": "pdlp_crossover",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_sc50a/pdlp_crossover/replay_0.json"
+  ],
+  "num_inverts_total": 1,
+  "num_updates_kept": 0,
+  "sequence": []
+ },
+ {
+  "name": "lp_sc50a/pdlp_crossover/crossover_basis_raw",
+  "path": "workloads/lp_sc50a/pdlp_crossover/crossover_B_raw.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "raw",
+  "tags": [
+   "crossover_basis"
+  ],
+  "solver": "highs",
+  "workload": "pdlp_crossover",
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_sc50a/simplex/basis_seq",
+  "path": "workloads/lp_sc50a/simplex/B_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "scaled",
+  "tags": [
+   "simplex_sequence"
+  ],
+  "solver": "highs",
+  "workload": "simplex",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_sc50a/simplex/replay_0.json",
+   "workloads/lp_sc50a/simplex/replay_1.json"
+  ],
+  "num_inverts_total": 2,
+  "num_updates_kept": 17,
+  "sequence": [
+   "workloads/lp_sc50a/simplex/B_1.mtx"
+  ]
+ },
+ {
+  "name": "lp_sc50a/simplex/basis_seq_raw",
+  "path": "workloads/lp_sc50a/simplex/B_0_raw.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "raw",
+  "tags": [
+   "simplex_sequence"
+  ],
+  "solver": "highs",
+  "workload": "simplex",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_sc50a/simplex/replay_0.json",
+   "workloads/lp_sc50a/simplex/replay_1.json"
+  ],
+  "num_inverts_total": 2,
+  "num_updates_kept": 17,
+  "sequence": [
+   "workloads/lp_sc50a/simplex/B_1_raw.mtx"
+  ]
+ },
+ {
+  "name": "lp_scfxm1/hipo_as/hipo_as_0_reg_early",
+  "path": "workloads/lp_scfxm1/hipo_as/hipo_as_0_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 0,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 1.0,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_scfxm1/hipo_as/hipo_as_8_reg_middle",
+  "path": "workloads/lp_scfxm1/hipo_as/hipo_as_8_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 8,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 18453615138.008842,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_scfxm1/hipo_as/hipo_as_17_reg_late",
+  "path": "workloads/lp_scfxm1/hipo_as/hipo_as_17_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "ill_conditioned",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 17,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 1.1220812618560374e+21,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_scfxm1/ipx/ipx_normal_early",
+  "path": "workloads/lp_scfxm1/ipx/ipx_normal_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "normal_eq",
+  "variant": "scaled",
+  "tags": [
+   "spd"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 0,
+  "diag_range": 1.0,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_scfxm1/ipx/ipx_normal_middle",
+  "path": "workloads/lp_scfxm1/ipx/ipx_normal_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "normal_eq",
+  "variant": "scaled",
+  "tags": [
+   "spd"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 0,
+  "diag_range": 4.833218422633135,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_scfxm1/ipx/ipx_basis_early",
+  "path": "workloads/lp_scfxm1/ipx/ipx_basis_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "scaled",
+  "tags": [
+   "ipm_preconditioner_basis"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 0,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_scfxm1/ipx/ipx_basis_middle",
+  "path": "workloads/lp_scfxm1/ipx/ipx_basis_10.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "scaled",
+  "tags": [
+   "ipm_preconditioner_basis"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 10,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_scfxm1/ipx/ipx_basis_late",
+  "path": "workloads/lp_scfxm1/ipx/ipx_basis_20.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "scaled",
+  "tags": [
+   "ipm_preconditioner_basis"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 20,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_scfxm1/pdlp_crossover/basis_seq",
+  "path": "workloads/lp_scfxm1/pdlp_crossover/B_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "scaled",
+  "tags": [
+   "crossover_cleanup"
+  ],
+  "solver": "highs",
+  "workload": "pdlp_crossover",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_scfxm1/pdlp_crossover/replay_0.json"
+  ],
+  "num_inverts_total": 1,
+  "num_updates_kept": 0,
+  "sequence": []
+ },
+ {
+  "name": "lp_scfxm1/pdlp_crossover/crossover_basis_raw",
+  "path": "workloads/lp_scfxm1/pdlp_crossover/crossover_B_raw.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "raw",
+  "tags": [
+   "crossover_basis"
+  ],
+  "solver": "highs",
+  "workload": "pdlp_crossover",
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_scfxm1/simplex/basis_seq",
+  "path": "workloads/lp_scfxm1/simplex/B_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "scaled",
+  "tags": [
+   "simplex_sequence"
+  ],
+  "solver": "highs",
+  "workload": "simplex",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_scfxm1/simplex/replay_0.json",
+   "workloads/lp_scfxm1/simplex/replay_1.json",
+   "workloads/lp_scfxm1/simplex/replay_2.json",
+   "workloads/lp_scfxm1/simplex/replay_3.json",
+   "workloads/lp_scfxm1/simplex/replay_4.json",
+   "workloads/lp_scfxm1/simplex/replay_5.json",
+   "workloads/lp_scfxm1/simplex/replay_6.json",
+   "workloads/lp_scfxm1/simplex/replay_7.json",
+   "workloads/lp_scfxm1/simplex/replay_8.json"
+  ],
+  "num_inverts_total": 9,
+  "num_updates_kept": 370,
+  "sequence": [
+   "workloads/lp_scfxm1/simplex/B_1.mtx",
+   "workloads/lp_scfxm1/simplex/B_2.mtx",
+   "workloads/lp_scfxm1/simplex/B_3.mtx",
+   "workloads/lp_scfxm1/simplex/B_4.mtx",
+   "workloads/lp_scfxm1/simplex/B_5.mtx",
+   "workloads/lp_scfxm1/simplex/B_6.mtx",
+   "workloads/lp_scfxm1/simplex/B_7.mtx",
+   "workloads/lp_scfxm1/simplex/B_8.mtx"
+  ]
+ },
+ {
+  "name": "lp_scfxm1/simplex/basis_seq_raw",
+  "path": "workloads/lp_scfxm1/simplex/B_0_raw.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "raw",
+  "tags": [
+   "simplex_sequence"
+  ],
+  "solver": "highs",
+  "workload": "simplex",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_scfxm1/simplex/replay_0.json",
+   "workloads/lp_scfxm1/simplex/replay_1.json",
+   "workloads/lp_scfxm1/simplex/replay_2.json",
+   "workloads/lp_scfxm1/simplex/replay_3.json",
+   "workloads/lp_scfxm1/simplex/replay_4.json",
+   "workloads/lp_scfxm1/simplex/replay_5.json",
+   "workloads/lp_scfxm1/simplex/replay_6.json",
+   "workloads/lp_scfxm1/simplex/replay_7.json",
+   "workloads/lp_scfxm1/simplex/replay_8.json"
+  ],
+  "num_inverts_total": 9,
+  "num_updates_kept": 370,
+  "sequence": [
+   "workloads/lp_scfxm1/simplex/B_1_raw.mtx",
+   "workloads/lp_scfxm1/simplex/B_2_raw.mtx",
+   "workloads/lp_scfxm1/simplex/B_3_raw.mtx",
+   "workloads/lp_scfxm1/simplex/B_4_raw.mtx",
+   "workloads/lp_scfxm1/simplex/B_5_raw.mtx",
+   "workloads/lp_scfxm1/simplex/B_6_raw.mtx",
+   "workloads/lp_scfxm1/simplex/B_7_raw.mtx",
+   "workloads/lp_scfxm1/simplex/B_8_raw.mtx"
+  ]
+ },
+ {
+  "name": "lp_share1b/hipo_as/hipo_as_0_reg_early",
+  "path": "workloads/lp_share1b/hipo_as/hipo_as_0_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 0,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 1.0,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_share1b/hipo_as/hipo_as_10_reg_middle",
+  "path": "workloads/lp_share1b/hipo_as/hipo_as_10_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 10,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 302920230215.0686,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_share1b/hipo_as/hipo_as_21_reg_late",
+  "path": "workloads/lp_share1b/hipo_as/hipo_as_21_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "ill_conditioned",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 21,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 2.4855845416502894e+22,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_share1b/ipx/ipx_normal_early",
+  "path": "workloads/lp_share1b/ipx/ipx_normal_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "normal_eq",
+  "variant": "scaled",
+  "tags": [
+   "spd"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 0,
+  "diag_range": 1.0,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_share1b/ipx/ipx_normal_middle",
+  "path": "workloads/lp_share1b/ipx/ipx_normal_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "normal_eq",
+  "variant": "scaled",
+  "tags": [
+   "spd"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 0,
+  "diag_range": 3.4474321097130285,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_share1b/ipx/ipx_basis_early",
+  "path": "workloads/lp_share1b/ipx/ipx_basis_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "scaled",
+  "tags": [
+   "ipm_preconditioner_basis"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 0,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_share1b/ipx/ipx_basis_middle",
+  "path": "workloads/lp_share1b/ipx/ipx_basis_10.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "scaled",
+  "tags": [
+   "ipm_preconditioner_basis"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 10,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_share1b/ipx/ipx_basis_late",
+  "path": "workloads/lp_share1b/ipx/ipx_basis_20.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "scaled",
+  "tags": [
+   "ipm_preconditioner_basis"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 20,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_share1b/pdlp_crossover/basis_seq",
+  "path": "workloads/lp_share1b/pdlp_crossover/B_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "scaled",
+  "tags": [
+   "crossover_cleanup"
+  ],
+  "solver": "highs",
+  "workload": "pdlp_crossover",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_share1b/pdlp_crossover/replay_0.json"
+  ],
+  "num_inverts_total": 1,
+  "num_updates_kept": 0,
+  "sequence": []
+ },
+ {
+  "name": "lp_share1b/pdlp_crossover/crossover_basis_raw",
+  "path": "workloads/lp_share1b/pdlp_crossover/crossover_B_raw.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "raw",
+  "tags": [
+   "crossover_basis"
+  ],
+  "solver": "highs",
+  "workload": "pdlp_crossover",
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_share1b/simplex/basis_seq",
+  "path": "workloads/lp_share1b/simplex/B_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "scaled",
+  "tags": [
+   "simplex_sequence"
+  ],
+  "solver": "highs",
+  "workload": "simplex",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_share1b/simplex/replay_0.json",
+   "workloads/lp_share1b/simplex/replay_1.json",
+   "workloads/lp_share1b/simplex/replay_2.json",
+   "workloads/lp_share1b/simplex/replay_3.json",
+   "workloads/lp_share1b/simplex/replay_4.json"
+  ],
+  "num_inverts_total": 5,
+  "num_updates_kept": 178,
+  "sequence": [
+   "workloads/lp_share1b/simplex/B_1.mtx",
+   "workloads/lp_share1b/simplex/B_2.mtx",
+   "workloads/lp_share1b/simplex/B_3.mtx",
+   "workloads/lp_share1b/simplex/B_4.mtx"
+  ]
+ },
+ {
+  "name": "lp_share1b/simplex/basis_seq_raw",
+  "path": "workloads/lp_share1b/simplex/B_0_raw.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "raw",
+  "tags": [
+   "simplex_sequence"
+  ],
+  "solver": "highs",
+  "workload": "simplex",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_share1b/simplex/replay_0.json",
+   "workloads/lp_share1b/simplex/replay_1.json",
+   "workloads/lp_share1b/simplex/replay_2.json",
+   "workloads/lp_share1b/simplex/replay_3.json",
+   "workloads/lp_share1b/simplex/replay_4.json"
+  ],
+  "num_inverts_total": 5,
+  "num_updates_kept": 178,
+  "sequence": [
+   "workloads/lp_share1b/simplex/B_1_raw.mtx",
+   "workloads/lp_share1b/simplex/B_2_raw.mtx",
+   "workloads/lp_share1b/simplex/B_3_raw.mtx",
+   "workloads/lp_share1b/simplex/B_4_raw.mtx"
+  ]
+ },
+ {
+  "name": "lp_stocfor1/hipo_as/hipo_as_0_reg_early",
+  "path": "workloads/lp_stocfor1/hipo_as/hipo_as_0_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 0,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 1.0,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_stocfor1/hipo_as/hipo_as_6_reg_middle",
+  "path": "workloads/lp_stocfor1/hipo_as/hipo_as_6_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 6,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 33867206195.69191,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_stocfor1/hipo_as/hipo_as_11_reg_late",
+  "path": "workloads/lp_stocfor1/hipo_as/hipo_as_11_reg.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "kkt",
+  "variant": "scaled",
+  "tags": [
+   "kkt_quasi_definite",
+   "ill_conditioned",
+   "regularised"
+  ],
+  "solver": "highs_hipo",
+  "factorise_index": 11,
+  "reg_primal": 1e-12,
+  "reg_dual": 1e-10,
+  "theta_inv_range": 8.571065446033169e+17,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_stocfor1/ipx/ipx_normal_early",
+  "path": "workloads/lp_stocfor1/ipx/ipx_normal_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "normal_eq",
+  "variant": "scaled",
+  "tags": [
+   "spd"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 0,
+  "diag_range": 1.0,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_stocfor1/ipx/ipx_normal_middle",
+  "path": "workloads/lp_stocfor1/ipx/ipx_normal_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "normal_eq",
+  "variant": "scaled",
+  "tags": [
+   "spd"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 0,
+  "diag_range": 5.901932462976684,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_stocfor1/ipx/ipx_normal_late",
+  "path": "workloads/lp_stocfor1/ipx/ipx_normal_1.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "normal_eq",
+  "variant": "scaled",
+  "tags": [
+   "spd"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 1,
+  "diag_range": 19256.99902366652,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_stocfor1/ipx/ipx_basis_early",
+  "path": "workloads/lp_stocfor1/ipx/ipx_basis_1.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "scaled",
+  "tags": [
+   "ipm_preconditioner_basis"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 1,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_stocfor1/ipx/ipx_basis_middle",
+  "path": "workloads/lp_stocfor1/ipx/ipx_basis_5.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "scaled",
+  "tags": [
+   "ipm_preconditioner_basis"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 5,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_stocfor1/ipx/ipx_basis_late",
+  "path": "workloads/lp_stocfor1/ipx/ipx_basis_9.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "scaled",
+  "tags": [
+   "ipm_preconditioner_basis"
+  ],
+  "solver": "highs_ipx",
+  "ipm_iteration": 9,
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_stocfor1/pdlp_crossover/basis_seq",
+  "path": "workloads/lp_stocfor1/pdlp_crossover/B_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "scaled",
+  "tags": [
+   "crossover_cleanup"
+  ],
+  "solver": "highs",
+  "workload": "pdlp_crossover",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_stocfor1/pdlp_crossover/replay_0.json"
+  ],
+  "num_inverts_total": 1,
+  "num_updates_kept": 0,
+  "sequence": []
+ },
+ {
+  "name": "lp_stocfor1/pdlp_crossover/crossover_basis_raw",
+  "path": "workloads/lp_stocfor1/pdlp_crossover/crossover_B_raw.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis",
+  "variant": "raw",
+  "tags": [
+   "crossover_basis"
+  ],
+  "solver": "highs",
+  "workload": "pdlp_crossover",
+  "source": "suitesparse"
+ },
+ {
+  "name": "lp_stocfor1/simplex/basis_seq",
+  "path": "workloads/lp_stocfor1/simplex/B_0.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "scaled",
+  "tags": [
+   "simplex_sequence"
+  ],
+  "solver": "highs",
+  "workload": "simplex",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_stocfor1/simplex/replay_0.json",
+   "workloads/lp_stocfor1/simplex/replay_1.json",
+   "workloads/lp_stocfor1/simplex/replay_2.json"
+  ],
+  "num_inverts_total": 3,
+  "num_updates_kept": 54,
+  "sequence": [
+   "workloads/lp_stocfor1/simplex/B_1.mtx",
+   "workloads/lp_stocfor1/simplex/B_2.mtx"
+  ]
+ },
+ {
+  "name": "lp_stocfor1/simplex/basis_seq_raw",
+  "path": "workloads/lp_stocfor1/simplex/B_0_raw.mtx",
+  "tier": "T0",
+  "family": "lp_netlib",
+  "kind": "lp_basis_seq",
+  "variant": "raw",
+  "tags": [
+   "simplex_sequence"
+  ],
+  "solver": "highs",
+  "workload": "simplex",
+  "source": "suitesparse",
+  "updates": [
+   "workloads/lp_stocfor1/simplex/replay_0.json",
+   "workloads/lp_stocfor1/simplex/replay_1.json",
+   "workloads/lp_stocfor1/simplex/replay_2.json"
+  ],
+  "num_inverts_total": 3,
+  "num_updates_kept": 54,
+  "sequence": [
+   "workloads/lp_stocfor1/simplex/B_1_raw.mtx",
+   "workloads/lp_stocfor1/simplex/B_2_raw.mtx"
+  ]
+ }
+]

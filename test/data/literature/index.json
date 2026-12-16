@@ -1,0 +1,3463 @@
+{
+ "version": 1,
+ "description": "gtopt-lu literature corpus, T0 (bundled): SuiteSparse Matrix Collection matrices and HiGHS workloads on SuiteSparse LPnetlib LPs, CC-BY 4.0 (NOTICE).  Paths relative to this file.",
+ "matrices": [
+  {
+   "name": "ss/Rajat/rajat11",
+   "tier": "T0",
+   "family": "circuit",
+   "kind": "literature",
+   "variant": "raw",
+   "tags": [
+    "needs_matching"
+   ],
+   "source": "suitesparse",
+   "licence": "CC-BY-4.0",
+   "public": true,
+   "ss_id": 1195,
+   "why": "tiny circuit, BTF blocks",
+   "fingerprint": {
+    "n": 135,
+    "nnz": 812,
+    "pattern_symmetry": 0.9643527204502814,
+    "numeric_symmetric": false,
+    "zero_diagonal": 3,
+    "structural_rank": 135,
+    "btf_blocks": 7,
+    "btf_largest": 129,
+    "diag_dominant_rows": 0.5259259259259259,
+    "dense_columns": 0,
+    "dense_rows": 0,
+    "value_range": 15000531.000000002,
+    "kappa1_est": 944233.7239124732,
+    "growth_gepp": 0.9999999965526042,
+    "fill_ratio": 1.5353383458646617
+   },
+   "path": "matrices/Rajat__rajat11.mtx",
+   "fetch": false
+  },
+  {
+   "name": "ss/Rajat/rajat14",
+   "tier": "T0",
+   "family": "circuit",
+   "kind": "literature",
+   "variant": "raw",
+   "tags": [
+    "needs_matching",
+    "dense_column",
+    "badly_scaled"
+   ],
+   "source": "suitesparse",
+   "licence": "CC-BY-4.0",
+   "public": true,
+   "ss_id": 1198,
+   "why": "dense row from a supply net",
+   "fingerprint": {
+    "n": 180,
+    "nnz": 1503,
+    "pattern_symmetry": 0.995398773006135,
+    "numeric_symmetric": false,
+    "zero_diagonal": 9,
+    "structural_rank": 180,
+    "btf_blocks": 19,
+    "btf_largest": 162,
+    "diag_dominant_rows": 0.3,
+    "dense_columns": 2,
+    "dense_rows": 2,
+    "value_range": 54102231615.0,
+    "kappa1_est": 419652447.81223875,
+    "growth_gepp": 0.6874885474721836,
+    "fill_ratio": 4.435254237288135
+   },
+   "path": "matrices/Rajat__rajat14.mtx",
+   "fetch": false
+  },
+  {
+   "name": "ss/Rajat/rajat19",
+   "tier": "T0",
+   "family": "circuit",
+   "kind": "literature",
+   "variant": "raw",
+   "tags": [
+    "needs_matching",
+    "ill_conditioned",
+    "dense_column",
+    "badly_scaled",
+    "btf_many_blocks"
+   ],
+   "source": "suitesparse",
+   "licence": "CC-BY-4.0",
+   "public": true,
+   "ss_id": 1346,
+   "why": "unsymmetric values, small",
+   "fingerprint": {
+    "n": 1157,
+    "nnz": 5399,
+    "pattern_symmetry": 0.9249039469088369,
+    "numeric_symmetric": false,
+    "zero_diagonal": 321,
+    "structural_rank": 1157,
+    "btf_blocks": 734,
+    "btf_largest": 53,
+    "diag_dominant_rows": 0.3526361279170268,
+    "dense_columns": 5,
+    "dense_rows": 5,
+    "value_range": 4.621733211509948e+22,
+    "kappa1_est": 91726059255.51515,
+    "growth_gepp": 0.9639802667619277,
+    "fill_ratio": 10.735874560692078
+   },
+   "path": "matrices/Rajat__rajat19.mtx",
+   "fetch": false
+  },
+  {
+   "name": "ss/Sandia/oscil_dcop_01",
+   "tier": "T0",
+   "family": "circuit",
+   "kind": "literature",
+   "variant": "raw",
+   "tags": [
+    "needs_matching",
+    "ill_conditioned",
+    "badly_scaled"
+   ],
+   "source": "suitesparse",
+   "licence": "CC-BY-4.0",
+   "public": true,
+   "ss_id": 1112,
+   "why": "DC operating point, Newton",
+   "fingerprint": {
+    "n": 430,
+    "nnz": 1544,
+    "pattern_symmetry": 0.9762308998302207,
+    "numeric_symmetric": false,
+    "zero_diagonal": 64,
+    "structural_rank": 430,
+    "btf_blocks": 31,
+    "btf_largest": 192,
+    "diag_dominant_rows": 0.4744186046511628,
+    "dense_columns": 0,
+    "dense_rows": 0,
+    "value_range": 4.0080291269148e+37,
+    "kappa1_est": 15610146249812.842,
+    "growth_gepp": 0.9980047188195343,
+    "fill_ratio": 1.9689119170984455
+   },
+   "path": "matrices/Sandia__oscil_dcop_01.mtx",
+   "fetch": false
+  },
+  {
+   "name": "ss/Hamrle/Hamrle1",
+   "tier": "T0",
+   "family": "circuit",
+   "kind": "literature",
+   "variant": "raw",
+   "tags": [
+    "needs_matching"
+   ],
+   "source": "suitesparse",
+   "licence": "CC-BY-4.0",
+   "public": true,
+   "ss_id": 1199,
+   "why": "structurally very unsymmetric",
+   "fingerprint": {
+    "n": 32,
+    "nnz": 98,
+    "pattern_symmetry": 0.06451612903225806,
+    "numeric_symmetric": false,
+    "zero_diagonal": 27,
+    "structural_rank": 32,
+    "btf_blocks": 1,
+    "btf_largest": 32,
+    "diag_dominant_rows": 0.0625,
+    "dense_columns": 0,
+    "dense_rows": 0,
+    "value_range": 5158569.861408496,
+    "kappa1_est": 1168034.004864282,
+    "growth_gepp": 1.0,
+    "fill_ratio": 1.4795918367346939
+   },
+   "path": "matrices/Hamrle__Hamrle1.mtx",
+   "fetch": false
+  },
+  {
+   "name": "ss/HB/west0067",
+   "tier": "T0",
+   "family": "chemical_process",
+   "kind": "literature",
+   "variant": "raw",
+   "tags": [
+    "needs_matching"
+   ],
+   "source": "suitesparse",
+   "licence": "CC-BY-4.0",
+   "public": true,
+   "ss_id": 262,
+   "why": "MA48 / MC64 classic",
+   "fingerprint": {
+    "n": 67,
+    "nnz": 294,
+    "pattern_symmetry": 0.03424657534246575,
+    "numeric_symmetric": false,
+    "zero_diagonal": 65,
+    "structural_rank": 67,
+    "btf_blocks": 2,
+    "btf_largest": 66,
+    "diag_dominant_rows": 0.0,
+    "dense_columns": 0,
+    "dense_rows": 0,
+    "value_range": 158.14039146526622,
+    "kappa1_est": 299.81215825162036,
+    "growth_gepp": 1.173911928708195,
+    "fill_ratio": 2.3741496598639458
+   },
+   "path": "matrices/HB__west0067.mtx",
+   "fetch": false
+  },
+  {
+   "name": "ss/HB/west0479",
+   "tier": "T0",
+   "family": "chemical_process",
+   "kind": "literature",
+   "variant": "raw",
+   "tags": [
+    "needs_matching",
+    "ill_conditioned",
+    "badly_scaled"
+   ],
+   "source": "suitesparse",
+   "licence": "CC-BY-4.0",
+   "public": true,
+   "ss_id": 267,
+   "why": "zero diagonal, MC64 set",
+   "fingerprint": {
+    "n": 479,
+    "nnz": 1910,
+    "pattern_symmetry": 0.013829787234042552,
+    "numeric_symmetric": false,
+    "zero_diagonal": 471,
+    "structural_rank": 479,
+    "btf_blocks": 166,
+    "btf_largest": 308,
+    "diag_dominant_rows": 0.010438413361169102,
+    "dense_columns": 0,
+    "dense_rows": 0,
+    "value_range": 900430938012.013,
+    "kappa1_est": 1422224007117.1064,
+    "growth_gepp": 1.0,
+    "fill_ratio": 3.1271186440677967
+   },
+   "path": "matrices/HB__west0479.mtx",
+   "fetch": false
+  },
+  {
+   "name": "ss/HB/impcol_e",
+   "tier": "T0",
+   "family": "chemical_process",
+   "kind": "literature",
+   "variant": "raw",
+   "tags": [
+    "needs_matching",
+    "badly_scaled",
+    "btf_many_blocks"
+   ],
+   "source": "suitesparse",
+   "licence": "CC-BY-4.0",
+   "public": true,
+   "ss_id": 175,
+   "why": "small, zero diagonal",
+   "fingerprint": {
+    "n": 225,
+    "nnz": 1308,
+    "pattern_symmetry": 0.10425020048115477,
+    "numeric_symmetric": false,
+    "zero_diagonal": 169,
+    "structural_rank": 225,
+    "btf_blocks": 151,
+    "btf_largest": 47,
+    "diag_dominant_rows": 0.04888888888888889,
+    "dense_columns": 0,
+    "dense_rows": 0,
+    "value_range": 302372413.95992965,
+    "kappa1_est": 9272361.108137509,
+    "growth_gepp": 1.0,
+    "fill_ratio": 1.3499616270145818
+   },
+   "path": "matrices/HB__impcol_e.mtx",
+   "fetch": false
+  },
+  {
+   "name": "ss/HB/west0497",
+   "tier": "T0",
+   "family": "chemical_process",
+   "kind": "literature",
+   "variant": "raw",
+   "tags": [
+    "needs_matching",
+    "ill_conditioned",
+    "dense_column",
+    "badly_scaled",
+    "btf_many_blocks"
+   ],
+   "source": "suitesparse",
+   "licence": "CC-BY-4.0",
+   "public": true,
+   "ss_id": 268,
+   "why": "MA48 BTF / MC64 set",
+   "fingerprint": {
+    "n": 497,
+    "nnz": 1727,
+    "pattern_symmetry": 0.0058309037900874635,
+    "numeric_symmetric": false,
+    "zero_diagonal": 491,
+    "structural_rank": 497,
+    "btf_blocks": 294,
+    "btf_largest": 92,
+    "diag_dominant_rows": 0.0,
+    "dense_columns": 3,
+    "dense_rows": 0,
+    "value_range": 50322684265856.8,
+    "kappa1_est": 1380306198335.634,
+    "growth_gepp": 1.0,
+    "fill_ratio": 1.6583381754793725
+   },
+   "path": "matrices/HB__west0497.mtx",
+   "fetch": false
+  },
+  {
+   "name": "ss/Zitney/radfr1",
+   "tier": "T0",
+   "family": "chemical_process",
+   "kind": "literature",
+   "variant": "raw",
+   "tags": [
+    "needs_matching",
+    "ill_conditioned",
+    "badly_scaled"
+   ],
+   "source": "suitesparse",
+   "licence": "CC-BY-4.0",
+   "public": true,
+   "ss_id": 838,
+   "why": "distillation column",
+   "fingerprint": {
+    "n": 1048,
+    "nnz": 13299,
+    "pattern_symmetry": 0.05374309287714783,
+    "numeric_symmetric": false,
+    "zero_diagonal": 960,
+    "structural_rank": 1048,
+    "btf_blocks": 98,
+    "btf_largest": 951,
+    "diag_dominant_rows": 0.016221374045801526,
+    "dense_columns": 0,
+    "dense_rows": 0,
+    "value_range": 4340873769.522451,
+    "kappa1_est": 55572286252.268715,
+    "growth_gepp": 1.0,
+    "fill_ratio": 3.3241597112564856
+   },
+   "path": "matrices/Zitney__radfr1.mtx",
+   "fetch": false
+  },
+  {
+   "name": "ss/Grund/b_dyn",
+   "tier": "T0",
+   "family": "chemical_process",
+   "kind": "literature",
+   "variant": "raw",
+   "tags": [
+    "needs_matching",
+    "ill_conditioned",
+    "badly_scaled"
+   ],
+   "source": "suitesparse",
+   "licence": "CC-BY-4.0",
+   "public": true,
+   "ss_id": 451,
+   "why": "dynamic simulation",
+   "fingerprint": {
+    "n": 1089,
+    "nnz": 4264,
+    "pattern_symmetry": 0.013520038628681796,
+    "numeric_symmetric": false,
+    "zero_diagonal": 1087,
+    "structural_rank": 1089,
+    "btf_blocks": 164,
+    "btf_largest": 916,
+    "diag_dominant_rows": 0.0009182736455463728,
+    "dense_columns": 0,
+    "dense_rows": 0,
+    "value_range": 422163422464666.2,
+    "kappa1_est": 605317051098768.2,
+    "growth_gepp": 1.0,
+    "fill_ratio": 2.274372586872587
+   },
+   "path": "matrices/Grund__b_dyn.mtx",
+   "fetch": false
+  },
+  {
+   "name": "ss/HB/mahindas",
+   "tier": "T0",
+   "family": "economic",
+   "kind": "literature",
+   "variant": "raw",
+   "tags": [
+    "needs_matching",
+    "ill_conditioned",
+    "dense_column",
+    "badly_scaled",
+    "btf_many_blocks"
+   ],
+   "source": "suitesparse",
+   "licence": "CC-BY-4.0",
+   "public": true,
+   "ss_id": 208,
+   "why": "badly scaled, zero diagonal",
+   "fingerprint": {
+    "n": 1258,
+    "nnz": 7682,
+    "pattern_symmetry": 0.016631467793030624,
+    "numeric_symmetric": false,
+    "zero_diagonal": 1152,
+    "structural_rank": 1258,
+    "btf_blocks": 670,
+    "btf_largest": 589,
+    "diag_dominant_rows": 0.001589825119236884,
+    "dense_columns": 13,
+    "dense_rows": 3,
+    "value_range": 25897490670714.812,
+    "kappa1_est": 10342543038486.81,
+    "growth_gepp": 1.0,
+    "fill_ratio": 3.5613121582921115
+   },
+   "path": "matrices/HB__mahindas.mtx",
+   "fetch": false
+  },
+  {
+   "name": "ss/HB/lns_131",
+   "tier": "T0",
+   "family": "cfd_pivoting",
+   "kind": "literature",
+   "variant": "raw",
+   "tags": [
+    "needs_matching",
+    "ill_conditioned",
+    "badly_scaled"
+   ],
+   "source": "suitesparse",
+   "licence": "CC-BY-4.0",
+   "public": true,
+   "ss_id": 188,
+   "why": "badly scaled Navier-Stokes",
+   "fingerprint": {
+    "n": 131,
+    "nnz": 536,
+    "pattern_symmetry": 0.7028301886792453,
+    "numeric_symmetric": false,
+    "zero_diagonal": 19,
+    "structural_rank": 131,
+    "btf_blocks": 65,
+    "btf_largest": 60,
+    "diag_dominant_rows": 0.5267175572519084,
+    "dense_columns": 0,
+    "dense_rows": 0,
+    "value_range": 1.8325345562747348e+18,
+    "kappa1_est": 1490292777138067.2,
+    "growth_gepp": 1.0,
+    "fill_ratio": 2.2332089552238807
+   },
+   "path": "matrices/HB__lns_131.mtx",
+   "fetch": false
+  },
+  {
+   "name": "ss/HB/lnsp_511",
+   "tier": "T0",
+   "family": "cfd_pivoting",
+   "kind": "literature",
+   "variant": "raw",
+   "tags": [
+    "needs_matching",
+    "ill_conditioned",
+    "badly_scaled"
+   ],
+   "source": "suitesparse",
+   "licence": "CC-BY-4.0",
+   "public": true,
+   "ss_id": 193,
+   "why": "lns permuted (pattern effect)",
+   "fingerprint": {
+    "n": 511,
+    "nnz": 2796,
+    "pattern_symmetry": 0.7994945240101096,
+    "numeric_symmetric": false,
+    "zero_diagonal": 89,
+    "structural_rank": 511,
+    "btf_blocks": 135,
+    "btf_largest": 360,
+    "diag_dominant_rows": 0.29158512720156554,
+    "dense_columns": 0,
+    "dense_rows": 0,
+    "value_range": 2.4720456984825037e+18,
+    "kappa1_est": 6373499395432094.0,
+    "growth_gepp": 1.0,
+    "fill_ratio": 6.25107296137339
+   },
+   "path": "matrices/HB__lnsp_511.mtx",
+   "fetch": false
+  },
+  {
+   "name": "ss/HB/steam2",
+   "tier": "T0",
+   "family": "cfd_pivoting",
+   "kind": "literature",
+   "variant": "raw",
+   "tags": [
+    "badly_scaled"
+   ],
+   "source": "suitesparse",
+   "licence": "CC-BY-4.0",
+   "public": true,
+   "ss_id": 252,
+   "why": "oil reservoir, block structure",
+   "fingerprint": {
+    "n": 600,
+    "nnz": 13760,
+    "pattern_symmetry": 0.549407114624506,
+    "numeric_symmetric": false,
+    "zero_diagonal": 0,
+    "structural_rank": 600,
+    "btf_blocks": 151,
+    "btf_largest": 450,
+    "diag_dominant_rows": 0.75,
+    "dense_columns": 0,
+    "dense_rows": 0,
+    "value_range": 77419218925162.58,
+    "kappa1_est": 3548143.264863282,
+    "growth_gepp": 0.9999999999980365,
+    "fill_ratio": 7.114840989399293
+   },
+   "path": "matrices/HB__steam2.mtx",
+   "fetch": false
+  },
+  {
+   "name": "ss/HB/pores_2",
+   "tier": "T0",
+   "family": "cfd_pivoting",
+   "kind": "literature",
+   "variant": "raw",
+   "tags": [
+    "badly_scaled"
+   ],
+   "source": "suitesparse",
+   "licence": "CC-BY-4.0",
+   "public": true,
+   "ss_id": 233,
+   "why": "porous media, ill-conditioned",
+   "fingerprint": {
+    "n": 1224,
+    "nnz": 9613,
+    "pattern_symmetry": 0.6119918941470974,
+    "numeric_symmetric": false,
+    "zero_diagonal": 0,
+    "structural_rank": 1224,
+    "btf_blocks": 1,
+    "btf_largest": 1224,
+    "diag_dominant_rows": 0.004901960784313725,
+    "dense_columns": 0,
+    "dense_rows": 0,
+    "value_range": 13562499867.062508,
+    "kappa1_est": 331451378.15984315,
+    "growth_gepp": 1.0,
+    "fill_ratio": 5.760740663684594
+   },
+   "path": "matrices/HB__pores_2.mtx",
+   "fetch": false
+  },
+  {
+   "name": "ss/HB/nnc666",
+   "tier": "T0",
+   "family": "cfd_pivoting",
+   "kind": "literature",
+   "variant": "raw",
+   "tags": [
+    "needs_matching",
+    "ill_conditioned",
+    "badly_scaled"
+   ],
+   "source": "suitesparse",
+   "licence": "CC-BY-4.0",
+   "public": true,
+   "ss_id": 216,
+   "why": "nuclear, nearly symmetric",
+   "fingerprint": {
+    "n": 666,
+    "nnz": 4044,
+    "pattern_symmetry": 0.8205411374930978,
+    "numeric_symmetric": false,
+    "zero_diagonal": 256,
+    "structural_rank": 666,
+    "btf_blocks": 41,
+    "btf_largest": 626,
+    "diag_dominant_rows": 0.0,
+    "dense_columns": 0,
+    "dense_rows": 0,
+    "value_range": 115000000.0,
+    "kappa1_est": 177528753487.8046,
+    "growth_gepp": 4.77721007051991,
+    "fill_ratio": 6.122023809523809
+   },
+   "path": "matrices/HB__nnc666.mtx",
+   "fetch": false
+  },
+  {
+   "name": "ss/HB/fs_541_1",
+   "tier": "T0",
+   "family": "cfd_pivoting",
+   "kind": "literature",
+   "variant": "raw",
+   "tags": [
+    "dense_column",
+    "badly_scaled"
+   ],
+   "source": "suitesparse",
+   "licence": "CC-BY-4.0",
+   "public": true,
+   "ss_id": 145,
+   "why": "badly scaled, kappa 1e17",
+   "fingerprint": {
+    "n": 541,
+    "nnz": 4285,
+    "pattern_symmetry": 0.6832397754611067,
+    "numeric_symmetric": false,
+    "zero_diagonal": 0,
+    "structural_rank": 541,
+    "btf_blocks": 2,
+    "btf_largest": 540,
+    "diag_dominant_rows": 0.944547134935305,
+    "dense_columns": 1,
+    "dense_rows": 0,
+    "value_range": 1.924624364303577e+20,
+    "kappa1_est": 76455.65518745582,
+    "growth_gepp": 1.0000000643683993,
+    "fill_ratio": 3.505838393274171
+   },
+   "path": "matrices/HB__fs_541_1.mtx",
+   "fetch": false
+  },
+  {
+   "name": "ss/HB/gre_1107",
+   "tier": "T0",
+   "family": "hard_pivoting",
+   "kind": "literature",
+   "variant": "raw",
+   "tags": [],
+   "source": "suitesparse",
+   "licence": "CC-BY-4.0",
+   "public": true,
+   "ss_id": 160,
+   "why": "kappa ~1e7, growth",
+   "fingerprint": {
+    "n": 1107,
+    "nnz": 5664,
+    "pattern_symmetry": 0.0,
+    "numeric_symmetric": false,
+    "zero_diagonal": 0,
+    "structural_rank": 1107,
+    "btf_blocks": 1,
+    "btf_largest": 1107,
+    "diag_dominant_rows": 0.02168021680216802,
+    "dense_columns": 0,
+    "dense_rows": 0,
+    "value_range": 5084451.901565995,
+    "kappa1_est": 97450249.14145991,
+    "growth_gepp": 1.827753017751073,
+    "fill_ratio": 17.078742937853107
+   },
+   "path": "matrices/HB__gre_1107.mtx",
+   "fetch": false
+  },
+  {
+   "name": "ss/HB/jpwh_991",
+   "tier": "T0",
+   "family": "hard_pivoting",
+   "kind": "literature",
+   "variant": "raw",
+   "tags": [],
+   "source": "suitesparse",
+   "licence": "CC-BY-4.0",
+   "public": true,
+   "ss_id": 187,
+   "why": "semiconductor device",
+   "fingerprint": {
+    "n": 991,
+    "nnz": 6027,
+    "pattern_symmetry": 0.9364575059571089,
+    "numeric_symmetric": false,
+    "zero_diagonal": 0,
+    "structural_rank": 991,
+    "btf_blocks": 146,
+    "btf_largest": 846,
+    "diag_dominant_rows": 1.0,
+    "dense_columns": 0,
+    "dense_rows": 0,
+    "value_range": 15.0,
+    "kappa1_est": 727.2494317939372,
+    "growth_gepp": 0.8519060286868225,
+    "fill_ratio": 17.634810021569603
+   },
+   "path": "matrices/HB__jpwh_991.mtx",
+   "fetch": false
+  },
+  {
+   "name": "ss/HB/bp_0",
+   "tier": "T0",
+   "family": "lp_basis_harwell",
+   "kind": "literature",
+   "variant": "raw",
+   "tags": [
+    "needs_matching",
+    "dense_column",
+    "btf_many_blocks",
+    "hypersparse_rhs"
+   ],
+   "source": "suitesparse",
+   "licence": "CC-BY-4.0",
+   "public": true,
+   "ss_id": 82,
+   "why": "first basis of the bp sequence",
+   "fingerprint": {
+    "n": 822,
+    "nnz": 3276,
+    "pattern_symmetry": 0.00916030534351145,
+    "numeric_symmetric": false,
+    "zero_diagonal": 821,
+    "structural_rank": 822,
+    "btf_blocks": 822,
+    "btf_largest": 1,
+    "diag_dominant_rows": 0.0,
+    "dense_columns": 0,
+    "dense_rows": 2,
+    "value_range": 477899.99999999994,
+    "kappa1_est": 20264871.32158652,
+    "growth_gepp": 1.0,
+    "fill_ratio": 1.6047008547008548
+   },
+   "path": "matrices/HB__bp_0.mtx",
+   "fetch": false
+  },
+  {
+   "name": "ss/HB/bp_1600",
+   "tier": "T0",
+   "family": "lp_basis_harwell",
+   "kind": "literature",
+   "variant": "raw",
+   "tags": [
+    "needs_matching",
+    "dense_column",
+    "btf_many_blocks"
+   ],
+   "source": "suitesparse",
+   "licence": "CC-BY-4.0",
+   "public": true,
+   "ss_id": 86,
+   "why": "last basis of the bp sequence",
+   "fingerprint": {
+    "n": 822,
+    "nnz": 4841,
+    "pattern_symmetry": 0.010754912099276112,
+    "numeric_symmetric": false,
+    "zero_diagonal": 816,
+    "structural_rank": 822,
+    "btf_blocks": 450,
+    "btf_largest": 217,
+    "diag_dominant_rows": 0.0,
+    "dense_columns": 0,
+    "dense_rows": 2,
+    "value_range": 1194750.0,
+    "kappa1_est": 8651122.547711343,
+    "growth_gepp": 1.0,
+    "fill_ratio": 5.921297252633753
+   },
+   "path": "matrices/HB__bp_1600.mtx",
+   "fetch": false
+  },
+  {
+   "name": "ss/HB/shl_400",
+   "tier": "T0",
+   "family": "lp_basis_harwell",
+   "kind": "literature",
+   "variant": "raw",
+   "tags": [
+    "needs_matching",
+    "dense_column",
+    "btf_many_blocks"
+   ],
+   "source": "suitesparse",
+   "licence": "CC-BY-4.0",
+   "public": true,
+   "ss_id": 249,
+   "why": "basis, nearly permutation",
+   "fingerprint": {
+    "n": 663,
+    "nnz": 1712,
+    "pattern_symmetry": 0.0,
+    "numeric_symmetric": false,
+    "zero_diagonal": 660,
+    "structural_rank": 663,
+    "btf_blocks": 663,
+    "btf_largest": 1,
+    "diag_dominant_rows": 0.0030165912518853697,
+    "dense_columns": 0,
+    "dense_rows": 1,
+    "value_range": 4055.0,
+    "kappa1_est": 19271442.000000022,
+    "growth_gepp": 1.0,
+    "fill_ratio": 6.845794392523365
+   },
+   "path": "matrices/HB__shl_400.mtx",
+   "fetch": false
+  },
+  {
+   "name": "ss/HB/str_600",
+   "tier": "T0",
+   "family": "lp_basis_harwell",
+   "kind": "literature",
+   "variant": "raw",
+   "tags": [
+    "needs_matching"
+   ],
+   "source": "suitesparse",
+   "licence": "CC-BY-4.0",
+   "public": true,
+   "ss_id": 257,
+   "why": "basis, structural",
+   "fingerprint": {
+    "n": 363,
+    "nnz": 3279,
+    "pattern_symmetry": 0.018931297709923665,
+    "numeric_symmetric": false,
+    "zero_diagonal": 359,
+    "structural_rank": 363,
+    "btf_blocks": 142,
+    "btf_largest": 214,
+    "diag_dominant_rows": 0.0027548209366391185,
+    "dense_columns": 0,
+    "dense_rows": 0,
+    "value_range": 985262.9999999999,
+    "kappa1_est": 1797555.099246622,
+    "growth_gepp": 1.0,
+    "fill_ratio": 1.7837755413235743
+   },
+   "path": "matrices/HB__str_600.mtx",
+   "fetch": false
+  },
+  {
+   "name": "ss/Boeing/msc01050",
+   "tier": "T0",
+   "family": "spd_structural",
+   "kind": "literature",
+   "variant": "raw",
+   "tags": [
+    "ill_conditioned",
+    "badly_scaled"
+   ],
+   "source": "suitesparse",
+   "licence": "CC-BY-4.0",
+   "public": true,
+   "ss_id": 358,
+   "why": "SPD, kappa ~1e15",
+   "fingerprint": {
+    "n": 1050,
+    "nnz": 29156,
+    "pattern_symmetry": 1.0,
+    "numeric_symmetric": true,
+    "zero_diagonal": 0,
+    "structural_rank": 1050,
+    "btf_blocks": 1,
+    "btf_largest": 1050,
+    "diag_dominant_rows": 0.05714285714285714,
+    "dense_columns": 0,
+    "dense_rows": 0,
+    "value_range": 1.5120483011995057e+40,
+    "kappa1_est": 9002351066895554.0,
+    "growth_gepp": 0.9740524141463599,
+    "fill_ratio": 2.6575692800977175
+   },
+   "path": "matrices/Boeing__msc01050.mtx",
+   "fetch": false
+  },
+  {
+   "name": "lp_adlittle/hipo_as/hipo_as_0_reg_early",
+   "path": "workloads/lp_adlittle/hipo_as/hipo_as_0_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 0,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 1.0,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_adlittle/hipo_as/hipo_as_6_reg_middle",
+   "path": "workloads/lp_adlittle/hipo_as/hipo_as_6_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 6,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 14788165777.585287,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_adlittle/hipo_as/hipo_as_12_reg_late",
+   "path": "workloads/lp_adlittle/hipo_as/hipo_as_12_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "ill_conditioned",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 12,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 7.584514867323932e+19,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_adlittle/ipx/ipx_normal_early",
+   "path": "workloads/lp_adlittle/ipx/ipx_normal_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "normal_eq",
+   "variant": "scaled",
+   "tags": [
+    "spd"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 0,
+   "diag_range": 1.0,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_adlittle/ipx/ipx_normal_middle",
+   "path": "workloads/lp_adlittle/ipx/ipx_normal_1.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "normal_eq",
+   "variant": "scaled",
+   "tags": [
+    "spd"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 1,
+   "diag_range": 10385.350466500377,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_adlittle/ipx/ipx_normal_late",
+   "path": "workloads/lp_adlittle/ipx/ipx_normal_2.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "normal_eq",
+   "variant": "scaled",
+   "tags": [
+    "spd"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 2,
+   "diag_range": 20412.692684736117,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_adlittle/ipx/ipx_basis_early",
+   "path": "workloads/lp_adlittle/ipx/ipx_basis_2.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "scaled",
+   "tags": [
+    "ipm_preconditioner_basis"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 2,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_adlittle/ipx/ipx_basis_middle",
+   "path": "workloads/lp_adlittle/ipx/ipx_basis_8.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "scaled",
+   "tags": [
+    "ipm_preconditioner_basis"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 8,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_adlittle/ipx/ipx_basis_late",
+   "path": "workloads/lp_adlittle/ipx/ipx_basis_13.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "scaled",
+   "tags": [
+    "ipm_preconditioner_basis"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 13,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_adlittle/pdlp_crossover/basis_seq",
+   "path": "workloads/lp_adlittle/pdlp_crossover/B_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "scaled",
+   "tags": [
+    "crossover_cleanup"
+   ],
+   "solver": "highs",
+   "workload": "pdlp_crossover",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_adlittle/pdlp_crossover/replay_0.json"
+   ],
+   "num_inverts_total": 1,
+   "num_updates_kept": 0,
+   "sequence": [],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_adlittle/pdlp_crossover/crossover_basis_raw",
+   "path": "workloads/lp_adlittle/pdlp_crossover/crossover_B_raw.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "raw",
+   "tags": [
+    "crossover_basis"
+   ],
+   "solver": "highs",
+   "workload": "pdlp_crossover",
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_adlittle/simplex/basis_seq",
+   "path": "workloads/lp_adlittle/simplex/B_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "scaled",
+   "tags": [
+    "simplex_sequence"
+   ],
+   "solver": "highs",
+   "workload": "simplex",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_adlittle/simplex/replay_0.json",
+    "workloads/lp_adlittle/simplex/replay_1.json",
+    "workloads/lp_adlittle/simplex/replay_2.json"
+   ],
+   "num_inverts_total": 3,
+   "num_updates_kept": 87,
+   "sequence": [
+    "workloads/lp_adlittle/simplex/B_1.mtx",
+    "workloads/lp_adlittle/simplex/B_2.mtx"
+   ],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_adlittle/simplex/basis_seq_raw",
+   "path": "workloads/lp_adlittle/simplex/B_0_raw.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "raw",
+   "tags": [
+    "simplex_sequence"
+   ],
+   "solver": "highs",
+   "workload": "simplex",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_adlittle/simplex/replay_0.json",
+    "workloads/lp_adlittle/simplex/replay_1.json",
+    "workloads/lp_adlittle/simplex/replay_2.json"
+   ],
+   "num_inverts_total": 3,
+   "num_updates_kept": 87,
+   "sequence": [
+    "workloads/lp_adlittle/simplex/B_1_raw.mtx",
+    "workloads/lp_adlittle/simplex/B_2_raw.mtx"
+   ],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_afiro/hipo_as/hipo_as_0_reg_early",
+   "path": "workloads/lp_afiro/hipo_as/hipo_as_0_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 0,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 1.0,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_afiro/hipo_as/hipo_as_4_reg_middle",
+   "path": "workloads/lp_afiro/hipo_as/hipo_as_4_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 4,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 185846.24199115508,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_afiro/hipo_as/hipo_as_9_reg_late",
+   "path": "workloads/lp_afiro/hipo_as/hipo_as_9_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "ill_conditioned",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 9,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 3.9108828892898765e+18,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_afiro/ipx/ipx_normal_early",
+   "path": "workloads/lp_afiro/ipx/ipx_normal_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "normal_eq",
+   "variant": "scaled",
+   "tags": [
+    "spd"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 0,
+   "diag_range": 1.0,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_afiro/ipx/ipx_normal_middle",
+   "path": "workloads/lp_afiro/ipx/ipx_normal_3.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "normal_eq",
+   "variant": "scaled",
+   "tags": [
+    "spd"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 3,
+   "diag_range": 3239215.250380883,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_afiro/ipx/ipx_normal_late",
+   "path": "workloads/lp_afiro/ipx/ipx_normal_6.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "normal_eq",
+   "variant": "scaled",
+   "tags": [
+    "spd",
+    "ill_conditioned"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 6,
+   "diag_range": 1.500349627791284e+21,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_afiro/pdlp_crossover/basis_seq",
+   "path": "workloads/lp_afiro/pdlp_crossover/B_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "scaled",
+   "tags": [
+    "crossover_cleanup"
+   ],
+   "solver": "highs",
+   "workload": "pdlp_crossover",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_afiro/pdlp_crossover/replay_0.json"
+   ],
+   "num_inverts_total": 1,
+   "num_updates_kept": 0,
+   "sequence": [],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_afiro/pdlp_crossover/crossover_basis_raw",
+   "path": "workloads/lp_afiro/pdlp_crossover/crossover_B_raw.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "raw",
+   "tags": [
+    "crossover_basis"
+   ],
+   "solver": "highs",
+   "workload": "pdlp_crossover",
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_afiro/simplex/basis_seq",
+   "path": "workloads/lp_afiro/simplex/B_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "scaled",
+   "tags": [
+    "simplex_sequence"
+   ],
+   "solver": "highs",
+   "workload": "simplex",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_afiro/simplex/replay_0.json",
+    "workloads/lp_afiro/simplex/replay_1.json"
+   ],
+   "num_inverts_total": 2,
+   "num_updates_kept": 6,
+   "sequence": [
+    "workloads/lp_afiro/simplex/B_1.mtx"
+   ],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_afiro/simplex/basis_seq_raw",
+   "path": "workloads/lp_afiro/simplex/B_0_raw.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "raw",
+   "tags": [
+    "simplex_sequence"
+   ],
+   "solver": "highs",
+   "workload": "simplex",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_afiro/simplex/replay_0.json",
+    "workloads/lp_afiro/simplex/replay_1.json"
+   ],
+   "num_inverts_total": 2,
+   "num_updates_kept": 6,
+   "sequence": [
+    "workloads/lp_afiro/simplex/B_1_raw.mtx"
+   ],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_blend/hipo_as/hipo_as_0_reg_early",
+   "path": "workloads/lp_blend/hipo_as/hipo_as_0_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 0,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 1.0,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_blend/hipo_as/hipo_as_5_reg_middle",
+   "path": "workloads/lp_blend/hipo_as/hipo_as_5_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 5,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 36857975.774771646,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_blend/hipo_as/hipo_as_10_reg_late",
+   "path": "workloads/lp_blend/hipo_as/hipo_as_10_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "ill_conditioned",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 10,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 1.7059172764761414e+17,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_blend/ipx/ipx_normal_early",
+   "path": "workloads/lp_blend/ipx/ipx_normal_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "normal_eq",
+   "variant": "scaled",
+   "tags": [
+    "spd"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 0,
+   "diag_range": 1.0,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_blend/ipx/ipx_normal_middle",
+   "path": "workloads/lp_blend/ipx/ipx_normal_1.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "normal_eq",
+   "variant": "scaled",
+   "tags": [
+    "spd"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 1,
+   "diag_range": 10106.365777224093,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_blend/ipx/ipx_normal_late",
+   "path": "workloads/lp_blend/ipx/ipx_normal_2.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "normal_eq",
+   "variant": "scaled",
+   "tags": [
+    "spd"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 2,
+   "diag_range": 33142.33093370089,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_blend/ipx/ipx_basis_early",
+   "path": "workloads/lp_blend/ipx/ipx_basis_2.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "scaled",
+   "tags": [
+    "ipm_preconditioner_basis"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 2,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_blend/ipx/ipx_basis_middle",
+   "path": "workloads/lp_blend/ipx/ipx_basis_6.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "scaled",
+   "tags": [
+    "ipm_preconditioner_basis"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 6,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_blend/ipx/ipx_basis_late",
+   "path": "workloads/lp_blend/ipx/ipx_basis_10.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "scaled",
+   "tags": [
+    "ipm_preconditioner_basis"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 10,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_blend/pdlp_crossover/basis_seq",
+   "path": "workloads/lp_blend/pdlp_crossover/B_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "scaled",
+   "tags": [
+    "crossover_cleanup"
+   ],
+   "solver": "highs",
+   "workload": "pdlp_crossover",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_blend/pdlp_crossover/replay_0.json"
+   ],
+   "num_inverts_total": 1,
+   "num_updates_kept": 0,
+   "sequence": [],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_blend/pdlp_crossover/crossover_basis_raw",
+   "path": "workloads/lp_blend/pdlp_crossover/crossover_B_raw.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "raw",
+   "tags": [
+    "crossover_basis"
+   ],
+   "solver": "highs",
+   "workload": "pdlp_crossover",
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_blend/simplex/basis_seq",
+   "path": "workloads/lp_blend/simplex/B_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "scaled",
+   "tags": [
+    "simplex_sequence"
+   ],
+   "solver": "highs",
+   "workload": "simplex",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_blend/simplex/replay_0.json",
+    "workloads/lp_blend/simplex/replay_1.json",
+    "workloads/lp_blend/simplex/replay_2.json"
+   ],
+   "num_inverts_total": 3,
+   "num_updates_kept": 92,
+   "sequence": [
+    "workloads/lp_blend/simplex/B_1.mtx",
+    "workloads/lp_blend/simplex/B_2.mtx"
+   ],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_blend/simplex/basis_seq_raw",
+   "path": "workloads/lp_blend/simplex/B_0_raw.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "raw",
+   "tags": [
+    "simplex_sequence"
+   ],
+   "solver": "highs",
+   "workload": "simplex",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_blend/simplex/replay_0.json",
+    "workloads/lp_blend/simplex/replay_1.json",
+    "workloads/lp_blend/simplex/replay_2.json"
+   ],
+   "num_inverts_total": 3,
+   "num_updates_kept": 92,
+   "sequence": [
+    "workloads/lp_blend/simplex/B_1_raw.mtx",
+    "workloads/lp_blend/simplex/B_2_raw.mtx"
+   ],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_e226/hipo_as/hipo_as_0_reg_early",
+   "path": "workloads/lp_e226/hipo_as/hipo_as_0_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 0,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 1.0,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_e226/hipo_as/hipo_as_10_reg_middle",
+   "path": "workloads/lp_e226/hipo_as/hipo_as_10_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 10,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 30344711150.114574,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_e226/hipo_as/hipo_as_20_reg_late",
+   "path": "workloads/lp_e226/hipo_as/hipo_as_20_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "ill_conditioned",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 20,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 1.1330140603540865e+25,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_e226/ipx/ipx_normal_early",
+   "path": "workloads/lp_e226/ipx/ipx_normal_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "normal_eq",
+   "variant": "scaled",
+   "tags": [
+    "spd"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 0,
+   "diag_range": 1.0,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_e226/ipx/ipx_normal_middle",
+   "path": "workloads/lp_e226/ipx/ipx_normal_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "normal_eq",
+   "variant": "scaled",
+   "tags": [
+    "spd"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 0,
+   "diag_range": 4.231644103545401,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_e226/ipx/ipx_basis_early",
+   "path": "workloads/lp_e226/ipx/ipx_basis_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "scaled",
+   "tags": [
+    "ipm_preconditioner_basis"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 0,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_e226/ipx/ipx_basis_middle",
+   "path": "workloads/lp_e226/ipx/ipx_basis_10.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "scaled",
+   "tags": [
+    "ipm_preconditioner_basis"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 10,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_e226/ipx/ipx_basis_late",
+   "path": "workloads/lp_e226/ipx/ipx_basis_20.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "scaled",
+   "tags": [
+    "ipm_preconditioner_basis"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 20,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_e226/pdlp_crossover/basis_seq",
+   "path": "workloads/lp_e226/pdlp_crossover/B_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "scaled",
+   "tags": [
+    "crossover_cleanup"
+   ],
+   "solver": "highs",
+   "workload": "pdlp_crossover",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_e226/pdlp_crossover/replay_0.json"
+   ],
+   "num_inverts_total": 1,
+   "num_updates_kept": 0,
+   "sequence": [],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_e226/pdlp_crossover/crossover_basis_raw",
+   "path": "workloads/lp_e226/pdlp_crossover/crossover_B_raw.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "raw",
+   "tags": [
+    "crossover_basis"
+   ],
+   "solver": "highs",
+   "workload": "pdlp_crossover",
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_e226/simplex/basis_seq",
+   "path": "workloads/lp_e226/simplex/B_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "scaled",
+   "tags": [
+    "simplex_sequence"
+   ],
+   "solver": "highs",
+   "workload": "simplex",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_e226/simplex/replay_0.json",
+    "workloads/lp_e226/simplex/replay_1.json",
+    "workloads/lp_e226/simplex/replay_2.json",
+    "workloads/lp_e226/simplex/replay_3.json",
+    "workloads/lp_e226/simplex/replay_4.json",
+    "workloads/lp_e226/simplex/replay_5.json",
+    "workloads/lp_e226/simplex/replay_6.json",
+    "workloads/lp_e226/simplex/replay_7.json"
+   ],
+   "num_inverts_total": 8,
+   "num_updates_kept": 326,
+   "sequence": [
+    "workloads/lp_e226/simplex/B_1.mtx",
+    "workloads/lp_e226/simplex/B_2.mtx",
+    "workloads/lp_e226/simplex/B_3.mtx",
+    "workloads/lp_e226/simplex/B_4.mtx",
+    "workloads/lp_e226/simplex/B_5.mtx",
+    "workloads/lp_e226/simplex/B_6.mtx",
+    "workloads/lp_e226/simplex/B_7.mtx"
+   ],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_e226/simplex/basis_seq_raw",
+   "path": "workloads/lp_e226/simplex/B_0_raw.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "raw",
+   "tags": [
+    "simplex_sequence"
+   ],
+   "solver": "highs",
+   "workload": "simplex",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_e226/simplex/replay_0.json",
+    "workloads/lp_e226/simplex/replay_1.json",
+    "workloads/lp_e226/simplex/replay_2.json",
+    "workloads/lp_e226/simplex/replay_3.json",
+    "workloads/lp_e226/simplex/replay_4.json",
+    "workloads/lp_e226/simplex/replay_5.json",
+    "workloads/lp_e226/simplex/replay_6.json",
+    "workloads/lp_e226/simplex/replay_7.json"
+   ],
+   "num_inverts_total": 8,
+   "num_updates_kept": 326,
+   "sequence": [
+    "workloads/lp_e226/simplex/B_1_raw.mtx",
+    "workloads/lp_e226/simplex/B_2_raw.mtx",
+    "workloads/lp_e226/simplex/B_3_raw.mtx",
+    "workloads/lp_e226/simplex/B_4_raw.mtx",
+    "workloads/lp_e226/simplex/B_5_raw.mtx",
+    "workloads/lp_e226/simplex/B_6_raw.mtx",
+    "workloads/lp_e226/simplex/B_7_raw.mtx"
+   ],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_israel/hipo_as/hipo_as_0_reg_early",
+   "path": "workloads/lp_israel/hipo_as/hipo_as_0_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 0,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 1.0,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_israel/hipo_as/hipo_as_10_reg_middle",
+   "path": "workloads/lp_israel/hipo_as/hipo_as_10_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 10,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 153229878558.00183,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_israel/hipo_as/hipo_as_21_reg_late",
+   "path": "workloads/lp_israel/hipo_as/hipo_as_21_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "ill_conditioned",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 21,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 5.982480628166311e+23,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_israel/ipx/ipx_normal_early",
+   "path": "workloads/lp_israel/ipx/ipx_normal_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "normal_eq",
+   "variant": "scaled",
+   "tags": [
+    "spd"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 0,
+   "diag_range": 1.0,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_israel/ipx/ipx_normal_middle",
+   "path": "workloads/lp_israel/ipx/ipx_normal_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "normal_eq",
+   "variant": "scaled",
+   "tags": [
+    "spd"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 0,
+   "diag_range": 2.8793310061804442,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_israel/ipx/ipx_basis_early",
+   "path": "workloads/lp_israel/ipx/ipx_basis_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "scaled",
+   "tags": [
+    "ipm_preconditioner_basis"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 0,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_israel/ipx/ipx_basis_middle",
+   "path": "workloads/lp_israel/ipx/ipx_basis_12.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "scaled",
+   "tags": [
+    "ipm_preconditioner_basis"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 12,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_israel/ipx/ipx_basis_late",
+   "path": "workloads/lp_israel/ipx/ipx_basis_23.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "scaled",
+   "tags": [
+    "ipm_preconditioner_basis"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 23,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_israel/pdlp_crossover/basis_seq",
+   "path": "workloads/lp_israel/pdlp_crossover/B_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "scaled",
+   "tags": [
+    "crossover_cleanup"
+   ],
+   "solver": "highs",
+   "workload": "pdlp_crossover",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_israel/pdlp_crossover/replay_0.json"
+   ],
+   "num_inverts_total": 1,
+   "num_updates_kept": 0,
+   "sequence": [],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_israel/pdlp_crossover/crossover_basis_raw",
+   "path": "workloads/lp_israel/pdlp_crossover/crossover_B_raw.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "raw",
+   "tags": [
+    "crossover_basis"
+   ],
+   "solver": "highs",
+   "workload": "pdlp_crossover",
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_israel/simplex/basis_seq",
+   "path": "workloads/lp_israel/simplex/B_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "scaled",
+   "tags": [
+    "simplex_sequence"
+   ],
+   "solver": "highs",
+   "workload": "simplex",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_israel/simplex/replay_0.json",
+    "workloads/lp_israel/simplex/replay_1.json",
+    "workloads/lp_israel/simplex/replay_2.json",
+    "workloads/lp_israel/simplex/replay_3.json"
+   ],
+   "num_inverts_total": 4,
+   "num_updates_kept": 133,
+   "sequence": [
+    "workloads/lp_israel/simplex/B_1.mtx",
+    "workloads/lp_israel/simplex/B_2.mtx",
+    "workloads/lp_israel/simplex/B_3.mtx"
+   ],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_israel/simplex/basis_seq_raw",
+   "path": "workloads/lp_israel/simplex/B_0_raw.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "raw",
+   "tags": [
+    "simplex_sequence"
+   ],
+   "solver": "highs",
+   "workload": "simplex",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_israel/simplex/replay_0.json",
+    "workloads/lp_israel/simplex/replay_1.json",
+    "workloads/lp_israel/simplex/replay_2.json",
+    "workloads/lp_israel/simplex/replay_3.json"
+   ],
+   "num_inverts_total": 4,
+   "num_updates_kept": 133,
+   "sequence": [
+    "workloads/lp_israel/simplex/B_1_raw.mtx",
+    "workloads/lp_israel/simplex/B_2_raw.mtx",
+    "workloads/lp_israel/simplex/B_3_raw.mtx"
+   ],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_sc105/hipo_as/hipo_as_0_reg_early",
+   "path": "workloads/lp_sc105/hipo_as/hipo_as_0_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 0,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 1.0,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_sc105/hipo_as/hipo_as_6_reg_middle",
+   "path": "workloads/lp_sc105/hipo_as/hipo_as_6_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 6,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 14717583.694385864,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_sc105/hipo_as/hipo_as_11_reg_late",
+   "path": "workloads/lp_sc105/hipo_as/hipo_as_11_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "ill_conditioned",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 11,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 9.291257134332402e+18,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_sc105/ipx/ipx_normal_early",
+   "path": "workloads/lp_sc105/ipx/ipx_normal_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "normal_eq",
+   "variant": "scaled",
+   "tags": [
+    "spd"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 0,
+   "diag_range": 1.0,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_sc105/ipx/ipx_normal_middle",
+   "path": "workloads/lp_sc105/ipx/ipx_normal_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "normal_eq",
+   "variant": "scaled",
+   "tags": [
+    "spd"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 0,
+   "diag_range": 3.2845355115306867,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_sc105/ipx/ipx_normal_late",
+   "path": "workloads/lp_sc105/ipx/ipx_normal_1.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "normal_eq",
+   "variant": "scaled",
+   "tags": [
+    "spd"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 1,
+   "diag_range": 10828.66032171129,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_sc105/ipx/ipx_basis_early",
+   "path": "workloads/lp_sc105/ipx/ipx_basis_1.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "scaled",
+   "tags": [
+    "ipm_preconditioner_basis"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 1,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_sc105/ipx/ipx_basis_middle",
+   "path": "workloads/lp_sc105/ipx/ipx_basis_6.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "scaled",
+   "tags": [
+    "ipm_preconditioner_basis"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 6,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_sc105/ipx/ipx_basis_late",
+   "path": "workloads/lp_sc105/ipx/ipx_basis_11.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "scaled",
+   "tags": [
+    "ipm_preconditioner_basis"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 11,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_sc105/pdlp_crossover/basis_seq",
+   "path": "workloads/lp_sc105/pdlp_crossover/B_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "scaled",
+   "tags": [
+    "crossover_cleanup"
+   ],
+   "solver": "highs",
+   "workload": "pdlp_crossover",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_sc105/pdlp_crossover/replay_0.json"
+   ],
+   "num_inverts_total": 1,
+   "num_updates_kept": 0,
+   "sequence": [],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_sc105/pdlp_crossover/crossover_basis_raw",
+   "path": "workloads/lp_sc105/pdlp_crossover/crossover_B_raw.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "raw",
+   "tags": [
+    "crossover_basis"
+   ],
+   "solver": "highs",
+   "workload": "pdlp_crossover",
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_sc105/simplex/basis_seq",
+   "path": "workloads/lp_sc105/simplex/B_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "scaled",
+   "tags": [
+    "simplex_sequence"
+   ],
+   "solver": "highs",
+   "workload": "simplex",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_sc105/simplex/replay_0.json",
+    "workloads/lp_sc105/simplex/replay_1.json"
+   ],
+   "num_inverts_total": 2,
+   "num_updates_kept": 37,
+   "sequence": [
+    "workloads/lp_sc105/simplex/B_1.mtx"
+   ],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_sc105/simplex/basis_seq_raw",
+   "path": "workloads/lp_sc105/simplex/B_0_raw.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "raw",
+   "tags": [
+    "simplex_sequence"
+   ],
+   "solver": "highs",
+   "workload": "simplex",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_sc105/simplex/replay_0.json",
+    "workloads/lp_sc105/simplex/replay_1.json"
+   ],
+   "num_inverts_total": 2,
+   "num_updates_kept": 37,
+   "sequence": [
+    "workloads/lp_sc105/simplex/B_1_raw.mtx"
+   ],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_sc50a/hipo_as/hipo_as_0_reg_early",
+   "path": "workloads/lp_sc50a/hipo_as/hipo_as_0_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 0,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 1.0,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_sc50a/hipo_as/hipo_as_6_reg_middle",
+   "path": "workloads/lp_sc50a/hipo_as/hipo_as_6_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 6,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 1724549.362814375,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_sc50a/hipo_as/hipo_as_11_reg_late",
+   "path": "workloads/lp_sc50a/hipo_as/hipo_as_11_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "ill_conditioned",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 11,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 8.736943492452063e+17,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_sc50a/ipx/ipx_normal_early",
+   "path": "workloads/lp_sc50a/ipx/ipx_normal_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "normal_eq",
+   "variant": "scaled",
+   "tags": [
+    "spd"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 0,
+   "diag_range": 1.0,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_sc50a/ipx/ipx_normal_middle",
+   "path": "workloads/lp_sc50a/ipx/ipx_normal_1.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "normal_eq",
+   "variant": "scaled",
+   "tags": [
+    "spd"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 1,
+   "diag_range": 211.2906646479131,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_sc50a/ipx/ipx_normal_late",
+   "path": "workloads/lp_sc50a/ipx/ipx_normal_2.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "normal_eq",
+   "variant": "scaled",
+   "tags": [
+    "spd"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 2,
+   "diag_range": 2459.8428909437307,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_sc50a/ipx/ipx_basis_early",
+   "path": "workloads/lp_sc50a/ipx/ipx_basis_2.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "scaled",
+   "tags": [
+    "ipm_preconditioner_basis"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 2,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_sc50a/ipx/ipx_basis_middle",
+   "path": "workloads/lp_sc50a/ipx/ipx_basis_5.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "scaled",
+   "tags": [
+    "ipm_preconditioner_basis"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 5,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_sc50a/ipx/ipx_basis_late",
+   "path": "workloads/lp_sc50a/ipx/ipx_basis_8.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "scaled",
+   "tags": [
+    "ipm_preconditioner_basis"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 8,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_sc50a/pdlp_crossover/basis_seq",
+   "path": "workloads/lp_sc50a/pdlp_crossover/B_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "scaled",
+   "tags": [
+    "crossover_cleanup"
+   ],
+   "solver": "highs",
+   "workload": "pdlp_crossover",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_sc50a/pdlp_crossover/replay_0.json"
+   ],
+   "num_inverts_total": 1,
+   "num_updates_kept": 0,
+   "sequence": [],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_sc50a/pdlp_crossover/crossover_basis_raw",
+   "path": "workloads/lp_sc50a/pdlp_crossover/crossover_B_raw.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "raw",
+   "tags": [
+    "crossover_basis"
+   ],
+   "solver": "highs",
+   "workload": "pdlp_crossover",
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_sc50a/simplex/basis_seq",
+   "path": "workloads/lp_sc50a/simplex/B_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "scaled",
+   "tags": [
+    "simplex_sequence"
+   ],
+   "solver": "highs",
+   "workload": "simplex",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_sc50a/simplex/replay_0.json",
+    "workloads/lp_sc50a/simplex/replay_1.json"
+   ],
+   "num_inverts_total": 2,
+   "num_updates_kept": 17,
+   "sequence": [
+    "workloads/lp_sc50a/simplex/B_1.mtx"
+   ],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_sc50a/simplex/basis_seq_raw",
+   "path": "workloads/lp_sc50a/simplex/B_0_raw.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "raw",
+   "tags": [
+    "simplex_sequence"
+   ],
+   "solver": "highs",
+   "workload": "simplex",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_sc50a/simplex/replay_0.json",
+    "workloads/lp_sc50a/simplex/replay_1.json"
+   ],
+   "num_inverts_total": 2,
+   "num_updates_kept": 17,
+   "sequence": [
+    "workloads/lp_sc50a/simplex/B_1_raw.mtx"
+   ],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_scfxm1/hipo_as/hipo_as_0_reg_early",
+   "path": "workloads/lp_scfxm1/hipo_as/hipo_as_0_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 0,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 1.0,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_scfxm1/hipo_as/hipo_as_8_reg_middle",
+   "path": "workloads/lp_scfxm1/hipo_as/hipo_as_8_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 8,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 18453615138.008842,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_scfxm1/hipo_as/hipo_as_17_reg_late",
+   "path": "workloads/lp_scfxm1/hipo_as/hipo_as_17_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "ill_conditioned",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 17,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 1.1220812618560374e+21,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_scfxm1/ipx/ipx_normal_early",
+   "path": "workloads/lp_scfxm1/ipx/ipx_normal_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "normal_eq",
+   "variant": "scaled",
+   "tags": [
+    "spd"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 0,
+   "diag_range": 1.0,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_scfxm1/ipx/ipx_normal_middle",
+   "path": "workloads/lp_scfxm1/ipx/ipx_normal_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "normal_eq",
+   "variant": "scaled",
+   "tags": [
+    "spd"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 0,
+   "diag_range": 4.833218422633135,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_scfxm1/ipx/ipx_basis_early",
+   "path": "workloads/lp_scfxm1/ipx/ipx_basis_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "scaled",
+   "tags": [
+    "ipm_preconditioner_basis"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 0,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_scfxm1/ipx/ipx_basis_middle",
+   "path": "workloads/lp_scfxm1/ipx/ipx_basis_10.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "scaled",
+   "tags": [
+    "ipm_preconditioner_basis"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 10,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_scfxm1/ipx/ipx_basis_late",
+   "path": "workloads/lp_scfxm1/ipx/ipx_basis_20.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "scaled",
+   "tags": [
+    "ipm_preconditioner_basis"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 20,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_scfxm1/pdlp_crossover/basis_seq",
+   "path": "workloads/lp_scfxm1/pdlp_crossover/B_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "scaled",
+   "tags": [
+    "crossover_cleanup"
+   ],
+   "solver": "highs",
+   "workload": "pdlp_crossover",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_scfxm1/pdlp_crossover/replay_0.json"
+   ],
+   "num_inverts_total": 1,
+   "num_updates_kept": 0,
+   "sequence": [],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_scfxm1/pdlp_crossover/crossover_basis_raw",
+   "path": "workloads/lp_scfxm1/pdlp_crossover/crossover_B_raw.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "raw",
+   "tags": [
+    "crossover_basis"
+   ],
+   "solver": "highs",
+   "workload": "pdlp_crossover",
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_scfxm1/simplex/basis_seq",
+   "path": "workloads/lp_scfxm1/simplex/B_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "scaled",
+   "tags": [
+    "simplex_sequence"
+   ],
+   "solver": "highs",
+   "workload": "simplex",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_scfxm1/simplex/replay_0.json",
+    "workloads/lp_scfxm1/simplex/replay_1.json",
+    "workloads/lp_scfxm1/simplex/replay_2.json",
+    "workloads/lp_scfxm1/simplex/replay_3.json",
+    "workloads/lp_scfxm1/simplex/replay_4.json",
+    "workloads/lp_scfxm1/simplex/replay_5.json",
+    "workloads/lp_scfxm1/simplex/replay_6.json",
+    "workloads/lp_scfxm1/simplex/replay_7.json",
+    "workloads/lp_scfxm1/simplex/replay_8.json"
+   ],
+   "num_inverts_total": 9,
+   "num_updates_kept": 370,
+   "sequence": [
+    "workloads/lp_scfxm1/simplex/B_1.mtx",
+    "workloads/lp_scfxm1/simplex/B_2.mtx",
+    "workloads/lp_scfxm1/simplex/B_3.mtx",
+    "workloads/lp_scfxm1/simplex/B_4.mtx",
+    "workloads/lp_scfxm1/simplex/B_5.mtx",
+    "workloads/lp_scfxm1/simplex/B_6.mtx",
+    "workloads/lp_scfxm1/simplex/B_7.mtx",
+    "workloads/lp_scfxm1/simplex/B_8.mtx"
+   ],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_scfxm1/simplex/basis_seq_raw",
+   "path": "workloads/lp_scfxm1/simplex/B_0_raw.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "raw",
+   "tags": [
+    "simplex_sequence"
+   ],
+   "solver": "highs",
+   "workload": "simplex",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_scfxm1/simplex/replay_0.json",
+    "workloads/lp_scfxm1/simplex/replay_1.json",
+    "workloads/lp_scfxm1/simplex/replay_2.json",
+    "workloads/lp_scfxm1/simplex/replay_3.json",
+    "workloads/lp_scfxm1/simplex/replay_4.json",
+    "workloads/lp_scfxm1/simplex/replay_5.json",
+    "workloads/lp_scfxm1/simplex/replay_6.json",
+    "workloads/lp_scfxm1/simplex/replay_7.json",
+    "workloads/lp_scfxm1/simplex/replay_8.json"
+   ],
+   "num_inverts_total": 9,
+   "num_updates_kept": 370,
+   "sequence": [
+    "workloads/lp_scfxm1/simplex/B_1_raw.mtx",
+    "workloads/lp_scfxm1/simplex/B_2_raw.mtx",
+    "workloads/lp_scfxm1/simplex/B_3_raw.mtx",
+    "workloads/lp_scfxm1/simplex/B_4_raw.mtx",
+    "workloads/lp_scfxm1/simplex/B_5_raw.mtx",
+    "workloads/lp_scfxm1/simplex/B_6_raw.mtx",
+    "workloads/lp_scfxm1/simplex/B_7_raw.mtx",
+    "workloads/lp_scfxm1/simplex/B_8_raw.mtx"
+   ],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_share1b/hipo_as/hipo_as_0_reg_early",
+   "path": "workloads/lp_share1b/hipo_as/hipo_as_0_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 0,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 1.0,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_share1b/hipo_as/hipo_as_10_reg_middle",
+   "path": "workloads/lp_share1b/hipo_as/hipo_as_10_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 10,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 302920230215.0686,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_share1b/hipo_as/hipo_as_21_reg_late",
+   "path": "workloads/lp_share1b/hipo_as/hipo_as_21_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "ill_conditioned",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 21,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 2.4855845416502894e+22,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_share1b/ipx/ipx_normal_early",
+   "path": "workloads/lp_share1b/ipx/ipx_normal_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "normal_eq",
+   "variant": "scaled",
+   "tags": [
+    "spd"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 0,
+   "diag_range": 1.0,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_share1b/ipx/ipx_normal_middle",
+   "path": "workloads/lp_share1b/ipx/ipx_normal_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "normal_eq",
+   "variant": "scaled",
+   "tags": [
+    "spd"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 0,
+   "diag_range": 3.4474321097130285,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_share1b/ipx/ipx_basis_early",
+   "path": "workloads/lp_share1b/ipx/ipx_basis_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "scaled",
+   "tags": [
+    "ipm_preconditioner_basis"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 0,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_share1b/ipx/ipx_basis_middle",
+   "path": "workloads/lp_share1b/ipx/ipx_basis_10.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "scaled",
+   "tags": [
+    "ipm_preconditioner_basis"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 10,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_share1b/ipx/ipx_basis_late",
+   "path": "workloads/lp_share1b/ipx/ipx_basis_20.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "scaled",
+   "tags": [
+    "ipm_preconditioner_basis"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 20,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_share1b/pdlp_crossover/basis_seq",
+   "path": "workloads/lp_share1b/pdlp_crossover/B_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "scaled",
+   "tags": [
+    "crossover_cleanup"
+   ],
+   "solver": "highs",
+   "workload": "pdlp_crossover",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_share1b/pdlp_crossover/replay_0.json"
+   ],
+   "num_inverts_total": 1,
+   "num_updates_kept": 0,
+   "sequence": [],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_share1b/pdlp_crossover/crossover_basis_raw",
+   "path": "workloads/lp_share1b/pdlp_crossover/crossover_B_raw.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "raw",
+   "tags": [
+    "crossover_basis"
+   ],
+   "solver": "highs",
+   "workload": "pdlp_crossover",
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_share1b/simplex/basis_seq",
+   "path": "workloads/lp_share1b/simplex/B_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "scaled",
+   "tags": [
+    "simplex_sequence"
+   ],
+   "solver": "highs",
+   "workload": "simplex",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_share1b/simplex/replay_0.json",
+    "workloads/lp_share1b/simplex/replay_1.json",
+    "workloads/lp_share1b/simplex/replay_2.json",
+    "workloads/lp_share1b/simplex/replay_3.json",
+    "workloads/lp_share1b/simplex/replay_4.json"
+   ],
+   "num_inverts_total": 5,
+   "num_updates_kept": 178,
+   "sequence": [
+    "workloads/lp_share1b/simplex/B_1.mtx",
+    "workloads/lp_share1b/simplex/B_2.mtx",
+    "workloads/lp_share1b/simplex/B_3.mtx",
+    "workloads/lp_share1b/simplex/B_4.mtx"
+   ],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_share1b/simplex/basis_seq_raw",
+   "path": "workloads/lp_share1b/simplex/B_0_raw.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "raw",
+   "tags": [
+    "simplex_sequence"
+   ],
+   "solver": "highs",
+   "workload": "simplex",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_share1b/simplex/replay_0.json",
+    "workloads/lp_share1b/simplex/replay_1.json",
+    "workloads/lp_share1b/simplex/replay_2.json",
+    "workloads/lp_share1b/simplex/replay_3.json",
+    "workloads/lp_share1b/simplex/replay_4.json"
+   ],
+   "num_inverts_total": 5,
+   "num_updates_kept": 178,
+   "sequence": [
+    "workloads/lp_share1b/simplex/B_1_raw.mtx",
+    "workloads/lp_share1b/simplex/B_2_raw.mtx",
+    "workloads/lp_share1b/simplex/B_3_raw.mtx",
+    "workloads/lp_share1b/simplex/B_4_raw.mtx"
+   ],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_stocfor1/hipo_as/hipo_as_0_reg_early",
+   "path": "workloads/lp_stocfor1/hipo_as/hipo_as_0_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 0,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 1.0,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_stocfor1/hipo_as/hipo_as_6_reg_middle",
+   "path": "workloads/lp_stocfor1/hipo_as/hipo_as_6_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 6,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 33867206195.69191,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_stocfor1/hipo_as/hipo_as_11_reg_late",
+   "path": "workloads/lp_stocfor1/hipo_as/hipo_as_11_reg.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "kkt",
+   "variant": "scaled",
+   "tags": [
+    "kkt_quasi_definite",
+    "ill_conditioned",
+    "regularised"
+   ],
+   "solver": "highs_hipo",
+   "factorise_index": 11,
+   "reg_primal": 1e-12,
+   "reg_dual": 1e-10,
+   "theta_inv_range": 8.571065446033169e+17,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_stocfor1/ipx/ipx_normal_early",
+   "path": "workloads/lp_stocfor1/ipx/ipx_normal_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "normal_eq",
+   "variant": "scaled",
+   "tags": [
+    "spd"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 0,
+   "diag_range": 1.0,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_stocfor1/ipx/ipx_normal_middle",
+   "path": "workloads/lp_stocfor1/ipx/ipx_normal_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "normal_eq",
+   "variant": "scaled",
+   "tags": [
+    "spd"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 0,
+   "diag_range": 5.901932462976684,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_stocfor1/ipx/ipx_normal_late",
+   "path": "workloads/lp_stocfor1/ipx/ipx_normal_1.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "normal_eq",
+   "variant": "scaled",
+   "tags": [
+    "spd"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 1,
+   "diag_range": 19256.99902366652,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_stocfor1/ipx/ipx_basis_early",
+   "path": "workloads/lp_stocfor1/ipx/ipx_basis_1.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "scaled",
+   "tags": [
+    "ipm_preconditioner_basis"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 1,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_stocfor1/ipx/ipx_basis_middle",
+   "path": "workloads/lp_stocfor1/ipx/ipx_basis_5.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "scaled",
+   "tags": [
+    "ipm_preconditioner_basis"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 5,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_stocfor1/ipx/ipx_basis_late",
+   "path": "workloads/lp_stocfor1/ipx/ipx_basis_9.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "scaled",
+   "tags": [
+    "ipm_preconditioner_basis"
+   ],
+   "solver": "highs_ipx",
+   "ipm_iteration": 9,
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_stocfor1/pdlp_crossover/basis_seq",
+   "path": "workloads/lp_stocfor1/pdlp_crossover/B_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "scaled",
+   "tags": [
+    "crossover_cleanup"
+   ],
+   "solver": "highs",
+   "workload": "pdlp_crossover",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_stocfor1/pdlp_crossover/replay_0.json"
+   ],
+   "num_inverts_total": 1,
+   "num_updates_kept": 0,
+   "sequence": [],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_stocfor1/pdlp_crossover/crossover_basis_raw",
+   "path": "workloads/lp_stocfor1/pdlp_crossover/crossover_B_raw.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis",
+   "variant": "raw",
+   "tags": [
+    "crossover_basis"
+   ],
+   "solver": "highs",
+   "workload": "pdlp_crossover",
+   "source": "suitesparse",
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_stocfor1/simplex/basis_seq",
+   "path": "workloads/lp_stocfor1/simplex/B_0.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "scaled",
+   "tags": [
+    "simplex_sequence"
+   ],
+   "solver": "highs",
+   "workload": "simplex",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_stocfor1/simplex/replay_0.json",
+    "workloads/lp_stocfor1/simplex/replay_1.json",
+    "workloads/lp_stocfor1/simplex/replay_2.json"
+   ],
+   "num_inverts_total": 3,
+   "num_updates_kept": 54,
+   "sequence": [
+    "workloads/lp_stocfor1/simplex/B_1.mtx",
+    "workloads/lp_stocfor1/simplex/B_2.mtx"
+   ],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "lp_stocfor1/simplex/basis_seq_raw",
+   "path": "workloads/lp_stocfor1/simplex/B_0_raw.mtx",
+   "tier": "T0",
+   "family": "lp_netlib",
+   "kind": "lp_basis_seq",
+   "variant": "raw",
+   "tags": [
+    "simplex_sequence"
+   ],
+   "solver": "highs",
+   "workload": "simplex",
+   "source": "suitesparse",
+   "updates": [
+    "workloads/lp_stocfor1/simplex/replay_0.json",
+    "workloads/lp_stocfor1/simplex/replay_1.json",
+    "workloads/lp_stocfor1/simplex/replay_2.json"
+   ],
+   "num_inverts_total": 3,
+   "num_updates_kept": 54,
+   "sequence": [
+    "workloads/lp_stocfor1/simplex/B_1_raw.mtx",
+    "workloads/lp_stocfor1/simplex/B_2_raw.mtx"
+   ],
+   "public": true,
+   "fetch": false,
+   "licence": "CC-BY-4.0"
+  }
+ ]
+}

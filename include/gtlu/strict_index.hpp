@@ -169,12 +169,14 @@ public:
   using tag_type = Tag;
 
   constexpr MaybeIdx() noexcept = default;
-  constexpr MaybeIdx(std::nullopt_t) noexcept {}  // NOLINT
-  constexpr MaybeIdx(Idx<Tag> i) noexcept  // NOLINT(google-explicit-*)
+  // NOLINTBEGIN(*-explicit-constructor): implicit like std::optional
+  constexpr MaybeIdx(std::nullopt_t /*none*/) noexcept {}
+  constexpr MaybeIdx(Idx<Tag> i) noexcept
       : m_v_(i.value_of())
   {
     assert(m_v_ >= 0);
   }
+  // NOLINTEND(*-explicit-constructor)
   template<class Other>
     requires(!std::same_as<Other, Tag>)
   MaybeIdx(Idx<Other>) = delete;  // an index of another domain

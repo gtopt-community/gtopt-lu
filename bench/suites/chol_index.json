@@ -1,0 +1,1825 @@
+{
+ "version": 1,
+ "description": "gtlu_chol_bench suite: generated T0 cases and symmetric versions of the real-case matrices (DC B, grounded Bbus, A^T A, A D A^T, LP saddle-point KKT, HiGHS IPX barrier systems) under ${GTLU_REAL_MATRICES_DIR} (skipped when unset). Fields: docs in bench/gtlu_chol_bench.cpp.",
+ "matrices": [
+  {
+   "name": "gen/ieee14_bred",
+   "tier": "T0",
+   "family": "dc_b",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [],
+   "generator": {
+    "name": "ieee14_bred"
+   }
+  },
+  {
+   "name": "gen/grid_laplacian30",
+   "tier": "T0",
+   "family": "laplacian",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [],
+   "generator": {
+    "name": "grid_laplacian",
+    "size": 30
+   }
+  },
+  {
+   "name": "gen/helmholtz15_bk",
+   "tier": "T0",
+   "family": "helmholtz",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [],
+   "generator": {
+    "name": "helmholtz",
+    "size": 15,
+    "shift": -1.3
+   },
+   "options": {
+    "pivoting": "bunch_kaufman"
+   }
+  },
+  {
+   "name": "gen/helmholtz15_rook",
+   "tier": "T0",
+   "family": "helmholtz",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [],
+   "generator": {
+    "name": "helmholtz",
+    "size": 15,
+    "shift": -1.3
+   },
+   "options": {
+    "pivoting": "rook"
+   }
+  },
+  {
+   "name": "gen/random_kkt400_static",
+   "tier": "T0",
+   "family": "kkt",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [],
+   "generator": {
+    "name": "random_kkt",
+    "size": 400
+   },
+   "d_range": [
+    0.01,
+    100.0
+   ],
+   "seed": 3,
+   "options": {
+    "signs": "kkt"
+   },
+   "inertia": "kkt"
+  },
+  {
+   "name": "gen/random_kkt400_rook",
+   "tier": "T0",
+   "family": "kkt",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [],
+   "generator": {
+    "name": "random_kkt",
+    "size": 400
+   },
+   "d_range": [
+    0.01,
+    100.0
+   ],
+   "seed": 3,
+   "options": {
+    "pivoting": "rook"
+   },
+   "inertia": "kkt"
+  },
+  {
+   "name": "gen/random_kkt400_lu",
+   "tier": "T0",
+   "family": "kkt",
+   "kind": "sym_indefinite",
+   "factor": "lu",
+   "variant": "raw",
+   "tags": [],
+   "generator": {
+    "name": "random_kkt",
+    "size": 400
+   },
+   "d_range": [
+    0.01,
+    100.0
+   ],
+   "seed": 3
+  },
+  {
+   "name": "dc/bolivia_sin_2026_sddp_stage001_Bred_pu",
+   "tier": "T2",
+   "family": "dc_b",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "scaled",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/bolivia/bolivia_sin_2026_sddp/network/bolivia_sin_2026_sddp_stage001_Bred_pu.mtx"
+  },
+  {
+   "name": "dc/bolivia_sin_2026_sddp_stage012_Bred_pu",
+   "tier": "T2",
+   "family": "dc_b",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "scaled",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/bolivia/bolivia_sin_2026_sddp/network/bolivia_sin_2026_sddp_stage012_Bred_pu.mtx"
+  },
+  {
+   "name": "dc/guatemala_sddp_plp_2025-2026_stage001_Bred_pu",
+   "tier": "T2",
+   "family": "dc_b",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "scaled",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/guatemala/guatemala_sddp_plp_2025-2026/network/guatemala_sddp_plp_2025-2026_stage001_Bred_pu.mtx"
+  },
+  {
+   "name": "dc/guatemala_sddp_plp_2025-2026_stage036_Bred_pu",
+   "tier": "T2",
+   "family": "dc_b",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "scaled",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/guatemala/guatemala_sddp_plp_2025-2026/network/guatemala_sddp_plp_2025-2026_stage036_Bred_pu.mtx"
+  },
+  {
+   "name": "dc/peru_coes_mrfo_2026_stage001_Bred_pu",
+   "tier": "T2",
+   "family": "dc_b",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "scaled",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/peru/peru_coes_mrfo_2026/network/peru_coes_mrfo_2026_stage001_Bred_pu.mtx"
+  },
+  {
+   "name": "dc/peru_coes_mrfo_2026_stage036_Bred_pu",
+   "tier": "T2",
+   "family": "dc_b",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "scaled",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/peru/peru_coes_mrfo_2026/network/peru_coes_mrfo_2026_stage036_Bred_pu.mtx"
+  },
+  {
+   "name": "dc/pet27_e01_stage001_Bred_pu",
+   "tier": "T2",
+   "family": "dc_b",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "scaled",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/pet27/pet27_e01/network/pet27_e01_stage001_Bred_pu.mtx"
+  },
+  {
+   "name": "dc/pet27_e01_stage012_Bred_pu",
+   "tier": "T2",
+   "family": "dc_b",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "scaled",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/pet27/pet27_e01/network/pet27_e01_stage012_Bred_pu.mtx"
+  },
+  {
+   "name": "dc/plp_23y_stage001_Bred_pu",
+   "tier": "T2",
+   "family": "dc_b",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "scaled",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/plp/plp_23y/network/plp_23y_stage001_Bred_pu.mtx"
+  },
+  {
+   "name": "dc/plp_23y_stage012_Bred_pu",
+   "tier": "T2",
+   "family": "dc_b",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "scaled",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/plp/plp_23y/network/plp_23y_stage012_Bred_pu.mtx"
+  },
+  {
+   "name": "dc/plp_2y_stage001_Bred_pu",
+   "tier": "T1",
+   "family": "dc_b",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "scaled",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/plp/plp_2y/network/plp_2y_stage001_Bred_pu.mtx"
+  },
+  {
+   "name": "dc/plp_2y_stage052_Bred_pu",
+   "tier": "T2",
+   "family": "dc_b",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "scaled",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/plp/plp_2y/network/plp_2y_stage052_Bred_pu.mtx"
+  },
+  {
+   "name": "dc/plp_5y_stage001_Bred_pu",
+   "tier": "T2",
+   "family": "dc_b",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "scaled",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/plp/plp_5y/network/plp_5y_stage001_Bred_pu.mtx"
+  },
+  {
+   "name": "dc/plp_5y_stage072_Bred_pu",
+   "tier": "T2",
+   "family": "dc_b",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "scaled",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/plp/plp_5y/network/plp_5y_stage072_Bred_pu.mtx"
+  },
+  {
+   "name": "dc/bolivia_sin_2026_sddp_stage001_Bbus_raw+ground",
+   "tier": "T2",
+   "family": "laplacian_ground",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/bolivia/bolivia_sin_2026_sddp/network/bolivia_sin_2026_sddp_stage001_Bbus_raw.mtx",
+   "transform": "ground"
+  },
+  {
+   "name": "dc/bolivia_sin_2026_sddp_stage012_Bbus_raw+ground",
+   "tier": "T2",
+   "family": "laplacian_ground",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/bolivia/bolivia_sin_2026_sddp/network/bolivia_sin_2026_sddp_stage012_Bbus_raw.mtx",
+   "transform": "ground"
+  },
+  {
+   "name": "dc/guatemala_sddp_plp_2025-2026_stage001_Bbus_raw+ground",
+   "tier": "T2",
+   "family": "laplacian_ground",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/guatemala/guatemala_sddp_plp_2025-2026/network/guatemala_sddp_plp_2025-2026_stage001_Bbus_raw.mtx",
+   "transform": "ground"
+  },
+  {
+   "name": "dc/guatemala_sddp_plp_2025-2026_stage036_Bbus_raw+ground",
+   "tier": "T2",
+   "family": "laplacian_ground",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/guatemala/guatemala_sddp_plp_2025-2026/network/guatemala_sddp_plp_2025-2026_stage036_Bbus_raw.mtx",
+   "transform": "ground"
+  },
+  {
+   "name": "dc/peru_coes_mrfo_2026_stage001_Bbus_raw+ground",
+   "tier": "T2",
+   "family": "laplacian_ground",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/peru/peru_coes_mrfo_2026/network/peru_coes_mrfo_2026_stage001_Bbus_raw.mtx",
+   "transform": "ground"
+  },
+  {
+   "name": "dc/peru_coes_mrfo_2026_stage036_Bbus_raw+ground",
+   "tier": "T2",
+   "family": "laplacian_ground",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/peru/peru_coes_mrfo_2026/network/peru_coes_mrfo_2026_stage036_Bbus_raw.mtx",
+   "transform": "ground"
+  },
+  {
+   "name": "dc/pet27_e01_stage001_Bbus_raw+ground",
+   "tier": "T2",
+   "family": "laplacian_ground",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/pet27/pet27_e01/network/pet27_e01_stage001_Bbus_raw.mtx",
+   "transform": "ground"
+  },
+  {
+   "name": "dc/pet27_e01_stage012_Bbus_raw+ground",
+   "tier": "T2",
+   "family": "laplacian_ground",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/pet27/pet27_e01/network/pet27_e01_stage012_Bbus_raw.mtx",
+   "transform": "ground"
+  },
+  {
+   "name": "dc/plp_23y_stage001_Bbus_raw+ground",
+   "tier": "T2",
+   "family": "laplacian_ground",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/plp/plp_23y/network/plp_23y_stage001_Bbus_raw.mtx",
+   "transform": "ground"
+  },
+  {
+   "name": "dc/plp_23y_stage012_Bbus_raw+ground",
+   "tier": "T2",
+   "family": "laplacian_ground",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/plp/plp_23y/network/plp_23y_stage012_Bbus_raw.mtx",
+   "transform": "ground"
+  },
+  {
+   "name": "dc/plp_2y_stage001_Bbus_raw+ground",
+   "tier": "T1",
+   "family": "laplacian_ground",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/plp/plp_2y/network/plp_2y_stage001_Bbus_raw.mtx",
+   "transform": "ground"
+  },
+  {
+   "name": "dc/plp_2y_stage052_Bbus_raw+ground",
+   "tier": "T2",
+   "family": "laplacian_ground",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/plp/plp_2y/network/plp_2y_stage052_Bbus_raw.mtx",
+   "transform": "ground"
+  },
+  {
+   "name": "dc/plp_5y_stage001_Bbus_raw+ground",
+   "tier": "T2",
+   "family": "laplacian_ground",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/plp/plp_5y/network/plp_5y_stage001_Bbus_raw.mtx",
+   "transform": "ground"
+  },
+  {
+   "name": "dc/plp_5y_stage072_Bbus_raw+ground",
+   "tier": "T2",
+   "family": "laplacian_ground",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/plp/plp_5y/network/plp_5y_stage072_Bbus_raw.mtx",
+   "transform": "ground"
+  },
+  {
+   "name": "lp/cuopt_barrier_interior_ieee_14b_optimal/AtA",
+   "tier": "T2",
+   "family": "normal_ata",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_14b/raw/cuopt_barrier_interior_ieee_14b_optimal.mtx",
+   "transform": "ata"
+  },
+  {
+   "name": "lp/cuopt_barrier_interior_ieee_14b_optimal/ADAt_1e8",
+   "tier": "T2",
+   "family": "normal_adat",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_14b/raw/cuopt_barrier_interior_ieee_14b_optimal.mtx",
+   "transform": "adat",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 1
+  },
+  {
+   "name": "lp/cuopt_barrier_interior_ieee_14b_optimal/ADAt_1e8_ldlt_reg",
+   "tier": "T2",
+   "family": "normal_adat",
+   "kind": "spd",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_14b/raw/cuopt_barrier_interior_ieee_14b_optimal.mtx",
+   "transform": "adat",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 1,
+   "options": {
+    "regularization": "dynamic",
+    "delta": 1e-14,
+    "signs": "positive"
+   }
+  },
+  {
+   "name": "lp/cuopt_barrier_interior_ieee_14b_optimal/KKT_1e8_static",
+   "tier": "T2",
+   "family": "kkt_lp",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_14b/raw/cuopt_barrier_interior_ieee_14b_optimal.mtx",
+   "transform": "kkt",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 2,
+   "options": {
+    "signs": "kkt"
+   },
+   "inertia": "kkt"
+  },
+  {
+   "name": "lp/cuopt_barrier_interior_ieee_14b_optimal/KKT_1e8_rook",
+   "tier": "T2",
+   "family": "kkt_lp",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_14b/raw/cuopt_barrier_interior_ieee_14b_optimal.mtx",
+   "transform": "kkt",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 2,
+   "options": {
+    "pivoting": "rook"
+   },
+   "inertia": "kkt"
+  },
+  {
+   "name": "lp/cuopt_barrier_interior_ieee_14b_optimal/KKT_1e8_lu",
+   "tier": "T2",
+   "family": "kkt_lp",
+   "kind": "sym_indefinite",
+   "factor": "lu",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_14b/raw/cuopt_barrier_interior_ieee_14b_optimal.mtx",
+   "transform": "kkt",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 2
+  },
+  {
+   "name": "lp/cuopt_barrier_interior_ieee_9b_optimal/AtA",
+   "tier": "T2",
+   "family": "normal_ata",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_9b/raw/cuopt_barrier_interior_ieee_9b_optimal.mtx",
+   "transform": "ata"
+  },
+  {
+   "name": "lp/cuopt_barrier_interior_ieee_9b_optimal/ADAt_1e8",
+   "tier": "T2",
+   "family": "normal_adat",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_9b/raw/cuopt_barrier_interior_ieee_9b_optimal.mtx",
+   "transform": "adat",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 1
+  },
+  {
+   "name": "lp/cuopt_barrier_interior_ieee_9b_optimal/ADAt_1e8_ldlt_reg",
+   "tier": "T2",
+   "family": "normal_adat",
+   "kind": "spd",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_9b/raw/cuopt_barrier_interior_ieee_9b_optimal.mtx",
+   "transform": "adat",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 1,
+   "options": {
+    "regularization": "dynamic",
+    "delta": 1e-14,
+    "signs": "positive"
+   }
+  },
+  {
+   "name": "lp/cuopt_barrier_interior_ieee_9b_optimal/KKT_1e8_static",
+   "tier": "T2",
+   "family": "kkt_lp",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_9b/raw/cuopt_barrier_interior_ieee_9b_optimal.mtx",
+   "transform": "kkt",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 2,
+   "options": {
+    "signs": "kkt"
+   },
+   "inertia": "kkt"
+  },
+  {
+   "name": "lp/cuopt_barrier_interior_ieee_9b_optimal/KKT_1e8_rook",
+   "tier": "T2",
+   "family": "kkt_lp",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_9b/raw/cuopt_barrier_interior_ieee_9b_optimal.mtx",
+   "transform": "kkt",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 2,
+   "options": {
+    "pivoting": "rook"
+   },
+   "inertia": "kkt"
+  },
+  {
+   "name": "lp/cuopt_barrier_interior_ieee_9b_optimal/KKT_1e8_lu",
+   "tier": "T2",
+   "family": "kkt_lp",
+   "kind": "sym_indefinite",
+   "factor": "lu",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_9b/raw/cuopt_barrier_interior_ieee_9b_optimal.mtx",
+   "transform": "kkt",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 2
+  },
+  {
+   "name": "lp/highs_mip_slow_itdep36_c1_optimal/AtA",
+   "tier": "T2",
+   "family": "normal_ata",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/highs_mip_slow_itdep36_c1/raw/highs_mip_slow_itdep36_c1_optimal.mtx",
+   "transform": "ata"
+  },
+  {
+   "name": "lp/highs_mip_slow_itdep36_c1_optimal/ADAt_1e8",
+   "tier": "T2",
+   "family": "normal_adat",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/highs_mip_slow_itdep36_c1/raw/highs_mip_slow_itdep36_c1_optimal.mtx",
+   "transform": "adat",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 1
+  },
+  {
+   "name": "lp/highs_mip_slow_itdep36_c1_optimal/ADAt_1e8_ldlt_reg",
+   "tier": "T2",
+   "family": "normal_adat",
+   "kind": "spd",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/highs_mip_slow_itdep36_c1/raw/highs_mip_slow_itdep36_c1_optimal.mtx",
+   "transform": "adat",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 1,
+   "options": {
+    "regularization": "dynamic",
+    "delta": 1e-14,
+    "signs": "positive"
+   }
+  },
+  {
+   "name": "lp/highs_mip_slow_itdep36_c1_optimal/KKT_1e8_static",
+   "tier": "T2",
+   "family": "kkt_lp",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/highs_mip_slow_itdep36_c1/raw/highs_mip_slow_itdep36_c1_optimal.mtx",
+   "transform": "kkt",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 2,
+   "options": {
+    "signs": "kkt"
+   },
+   "inertia": "kkt"
+  },
+  {
+   "name": "lp/highs_mip_slow_itdep36_c1_optimal/KKT_1e8_rook",
+   "tier": "T2",
+   "family": "kkt_lp",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/highs_mip_slow_itdep36_c1/raw/highs_mip_slow_itdep36_c1_optimal.mtx",
+   "transform": "kkt",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 2,
+   "options": {
+    "pivoting": "rook"
+   },
+   "inertia": "kkt"
+  },
+  {
+   "name": "lp/highs_mip_slow_itdep36_c1_optimal/KKT_1e8_lu",
+   "tier": "T2",
+   "family": "kkt_lp",
+   "kind": "sym_indefinite",
+   "factor": "lu",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/highs_mip_slow_itdep36_c1/raw/highs_mip_slow_itdep36_c1_optimal.mtx",
+   "transform": "kkt",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 2
+  },
+  {
+   "name": "lp/highs_mip_slow_ldf_recon33bw_optimal/AtA",
+   "tier": "T2",
+   "family": "normal_ata",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/highs_mip_slow_ldf_recon33bw/raw/highs_mip_slow_ldf_recon33bw_optimal.mtx",
+   "transform": "ata"
+  },
+  {
+   "name": "lp/highs_mip_slow_ldf_recon33bw_optimal/ADAt_1e8",
+   "tier": "T2",
+   "family": "normal_adat",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/highs_mip_slow_ldf_recon33bw/raw/highs_mip_slow_ldf_recon33bw_optimal.mtx",
+   "transform": "adat",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 1
+  },
+  {
+   "name": "lp/highs_mip_slow_ldf_recon33bw_optimal/ADAt_1e8_ldlt_reg",
+   "tier": "T2",
+   "family": "normal_adat",
+   "kind": "spd",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/highs_mip_slow_ldf_recon33bw/raw/highs_mip_slow_ldf_recon33bw_optimal.mtx",
+   "transform": "adat",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 1,
+   "options": {
+    "regularization": "dynamic",
+    "delta": 1e-14,
+    "signs": "positive"
+   }
+  },
+  {
+   "name": "lp/highs_mip_slow_ldf_recon33bw_optimal/KKT_1e8_static",
+   "tier": "T2",
+   "family": "kkt_lp",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/highs_mip_slow_ldf_recon33bw/raw/highs_mip_slow_ldf_recon33bw_optimal.mtx",
+   "transform": "kkt",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 2,
+   "options": {
+    "signs": "kkt"
+   },
+   "inertia": "kkt"
+  },
+  {
+   "name": "lp/highs_mip_slow_ldf_recon33bw_optimal/KKT_1e8_rook",
+   "tier": "T2",
+   "family": "kkt_lp",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/highs_mip_slow_ldf_recon33bw/raw/highs_mip_slow_ldf_recon33bw_optimal.mtx",
+   "transform": "kkt",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 2,
+   "options": {
+    "pivoting": "rook"
+   },
+   "inertia": "kkt"
+  },
+  {
+   "name": "lp/highs_mip_slow_ldf_recon33bw_optimal/KKT_1e8_lu",
+   "tier": "T2",
+   "family": "kkt_lp",
+   "kind": "sym_indefinite",
+   "factor": "lu",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/highs_mip_slow_ldf_recon33bw/raw/highs_mip_slow_ldf_recon33bw_optimal.mtx",
+   "transform": "kkt",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 2
+  },
+  {
+   "name": "lp/highs_mip_slow_rts_gmlc_uc_d195_optimal/AtA",
+   "tier": "T2",
+   "family": "normal_ata",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/highs_mip_slow_rts_gmlc_uc_d195/raw/highs_mip_slow_rts_gmlc_uc_d195_optimal.mtx",
+   "transform": "ata"
+  },
+  {
+   "name": "lp/highs_mip_slow_rts_gmlc_uc_d195_optimal/ADAt_1e8",
+   "tier": "T2",
+   "family": "normal_adat",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/highs_mip_slow_rts_gmlc_uc_d195/raw/highs_mip_slow_rts_gmlc_uc_d195_optimal.mtx",
+   "transform": "adat",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 1
+  },
+  {
+   "name": "lp/highs_mip_slow_rts_gmlc_uc_d195_optimal/ADAt_1e8_ldlt_reg",
+   "tier": "T2",
+   "family": "normal_adat",
+   "kind": "spd",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/highs_mip_slow_rts_gmlc_uc_d195/raw/highs_mip_slow_rts_gmlc_uc_d195_optimal.mtx",
+   "transform": "adat",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 1,
+   "options": {
+    "regularization": "dynamic",
+    "delta": 1e-14,
+    "signs": "positive"
+   }
+  },
+  {
+   "name": "lp/highs_mip_slow_rts_gmlc_uc_d195_optimal/KKT_1e8_static",
+   "tier": "T1",
+   "family": "kkt_lp",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/highs_mip_slow_rts_gmlc_uc_d195/raw/highs_mip_slow_rts_gmlc_uc_d195_optimal.mtx",
+   "transform": "kkt",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 2,
+   "options": {
+    "signs": "kkt"
+   },
+   "inertia": "kkt"
+  },
+  {
+   "name": "lp/highs_mip_slow_rts_gmlc_uc_d195_optimal/KKT_1e8_rook",
+   "tier": "T1",
+   "family": "kkt_lp",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/highs_mip_slow_rts_gmlc_uc_d195/raw/highs_mip_slow_rts_gmlc_uc_d195_optimal.mtx",
+   "transform": "kkt",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 2,
+   "options": {
+    "pivoting": "rook"
+   },
+   "inertia": "kkt"
+  },
+  {
+   "name": "lp/highs_mip_slow_rts_gmlc_uc_d195_optimal/KKT_1e8_lu",
+   "tier": "T1",
+   "family": "kkt_lp",
+   "kind": "sym_indefinite",
+   "factor": "lu",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/highs_mip_slow_rts_gmlc_uc_d195/raw/highs_mip_slow_rts_gmlc_uc_d195_optimal.mtx",
+   "transform": "kkt",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 2
+  },
+  {
+   "name": "lp/mindopt_false_optimum_gas_belgian_a1_radial_optimal/AtA",
+   "tier": "T2",
+   "family": "normal_ata",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/mindopt_false_optimum_gas_belgian_a1_radial/raw/mindopt_false_optimum_gas_belgian_a1_radial_optimal.mtx",
+   "transform": "ata"
+  },
+  {
+   "name": "lp/mindopt_false_optimum_gas_belgian_a1_radial_optimal/ADAt_1e8",
+   "tier": "T2",
+   "family": "normal_adat",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/mindopt_false_optimum_gas_belgian_a1_radial/raw/mindopt_false_optimum_gas_belgian_a1_radial_optimal.mtx",
+   "transform": "adat",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 1
+  },
+  {
+   "name": "lp/mindopt_false_optimum_gas_belgian_a1_radial_optimal/ADAt_1e8_ldlt_reg",
+   "tier": "T2",
+   "family": "normal_adat",
+   "kind": "spd",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/mindopt_false_optimum_gas_belgian_a1_radial/raw/mindopt_false_optimum_gas_belgian_a1_radial_optimal.mtx",
+   "transform": "adat",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 1,
+   "options": {
+    "regularization": "dynamic",
+    "delta": 1e-14,
+    "signs": "positive"
+   }
+  },
+  {
+   "name": "lp/mindopt_false_optimum_gas_belgian_a1_radial_optimal/KKT_1e8_static",
+   "tier": "T2",
+   "family": "kkt_lp",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/mindopt_false_optimum_gas_belgian_a1_radial/raw/mindopt_false_optimum_gas_belgian_a1_radial_optimal.mtx",
+   "transform": "kkt",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 2,
+   "options": {
+    "signs": "kkt"
+   },
+   "inertia": "kkt"
+  },
+  {
+   "name": "lp/mindopt_false_optimum_gas_belgian_a1_radial_optimal/KKT_1e8_rook",
+   "tier": "T2",
+   "family": "kkt_lp",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/mindopt_false_optimum_gas_belgian_a1_radial/raw/mindopt_false_optimum_gas_belgian_a1_radial_optimal.mtx",
+   "transform": "kkt",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 2,
+   "options": {
+    "pivoting": "rook"
+   },
+   "inertia": "kkt"
+  },
+  {
+   "name": "lp/mindopt_false_optimum_gas_belgian_a1_radial_optimal/KKT_1e8_lu",
+   "tier": "T2",
+   "family": "kkt_lp",
+   "kind": "sym_indefinite",
+   "factor": "lu",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/mindopt_false_optimum_gas_belgian_a1_radial/raw/mindopt_false_optimum_gas_belgian_a1_radial_optimal.mtx",
+   "transform": "kkt",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 2
+  },
+  {
+   "name": "lp/mip_ieee_24b_tep_optimal/AtA",
+   "tier": "T2",
+   "family": "normal_ata",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/mip_ieee_24b_tep/raw/mip_ieee_24b_tep_optimal.mtx",
+   "transform": "ata"
+  },
+  {
+   "name": "lp/mip_ieee_24b_tep_optimal/ADAt_1e8",
+   "tier": "T2",
+   "family": "normal_adat",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/mip_ieee_24b_tep/raw/mip_ieee_24b_tep_optimal.mtx",
+   "transform": "adat",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 1
+  },
+  {
+   "name": "lp/mip_ieee_24b_tep_optimal/ADAt_1e8_ldlt_reg",
+   "tier": "T2",
+   "family": "normal_adat",
+   "kind": "spd",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/mip_ieee_24b_tep/raw/mip_ieee_24b_tep_optimal.mtx",
+   "transform": "adat",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 1,
+   "options": {
+    "regularization": "dynamic",
+    "delta": 1e-14,
+    "signs": "positive"
+   }
+  },
+  {
+   "name": "lp/mip_ieee_24b_tep_optimal/KKT_1e8_static",
+   "tier": "T2",
+   "family": "kkt_lp",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/mip_ieee_24b_tep/raw/mip_ieee_24b_tep_optimal.mtx",
+   "transform": "kkt",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 2,
+   "options": {
+    "signs": "kkt"
+   },
+   "inertia": "kkt"
+  },
+  {
+   "name": "lp/mip_ieee_24b_tep_optimal/KKT_1e8_rook",
+   "tier": "T2",
+   "family": "kkt_lp",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/mip_ieee_24b_tep/raw/mip_ieee_24b_tep_optimal.mtx",
+   "transform": "kkt",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 2,
+   "options": {
+    "pivoting": "rook"
+   },
+   "inertia": "kkt"
+  },
+  {
+   "name": "lp/mip_ieee_24b_tep_optimal/KKT_1e8_lu",
+   "tier": "T2",
+   "family": "kkt_lp",
+   "kind": "sym_indefinite",
+   "factor": "lu",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/mip_ieee_24b_tep/raw/mip_ieee_24b_tep_optimal.mtx",
+   "transform": "kkt",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 2
+  },
+  {
+   "name": "lp/mip_uc_daily_breaks_optimal/AtA",
+   "tier": "T2",
+   "family": "normal_ata",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/mip_uc_daily_breaks/raw/mip_uc_daily_breaks_optimal.mtx",
+   "transform": "ata"
+  },
+  {
+   "name": "lp/mip_uc_daily_breaks_optimal/ADAt_1e8",
+   "tier": "T2",
+   "family": "normal_adat",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/mip_uc_daily_breaks/raw/mip_uc_daily_breaks_optimal.mtx",
+   "transform": "adat",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 1
+  },
+  {
+   "name": "lp/mip_uc_daily_breaks_optimal/ADAt_1e8_ldlt_reg",
+   "tier": "T2",
+   "family": "normal_adat",
+   "kind": "spd",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/mip_uc_daily_breaks/raw/mip_uc_daily_breaks_optimal.mtx",
+   "transform": "adat",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 1,
+   "options": {
+    "regularization": "dynamic",
+    "delta": 1e-14,
+    "signs": "positive"
+   }
+  },
+  {
+   "name": "lp/mip_uc_daily_breaks_optimal/KKT_1e8_static",
+   "tier": "T2",
+   "family": "kkt_lp",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/mip_uc_daily_breaks/raw/mip_uc_daily_breaks_optimal.mtx",
+   "transform": "kkt",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 2,
+   "options": {
+    "signs": "kkt"
+   },
+   "inertia": "kkt"
+  },
+  {
+   "name": "lp/mip_uc_daily_breaks_optimal/KKT_1e8_rook",
+   "tier": "T2",
+   "family": "kkt_lp",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/mip_uc_daily_breaks/raw/mip_uc_daily_breaks_optimal.mtx",
+   "transform": "kkt",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 2,
+   "options": {
+    "pivoting": "rook"
+   },
+   "inertia": "kkt"
+  },
+  {
+   "name": "lp/mip_uc_daily_breaks_optimal/KKT_1e8_lu",
+   "tier": "T2",
+   "family": "kkt_lp",
+   "kind": "sym_indefinite",
+   "factor": "lu",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/mip_uc_daily_breaks/raw/mip_uc_daily_breaks_optimal.mtx",
+   "transform": "kkt",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 2
+  },
+  {
+   "name": "lp/mip_uc_small_optimal/AtA",
+   "tier": "T2",
+   "family": "normal_ata",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/mip_uc_small/raw/mip_uc_small_optimal.mtx",
+   "transform": "ata"
+  },
+  {
+   "name": "lp/mip_uc_small_optimal/ADAt_1e8",
+   "tier": "T2",
+   "family": "normal_adat",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/mip_uc_small/raw/mip_uc_small_optimal.mtx",
+   "transform": "adat",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 1
+  },
+  {
+   "name": "lp/mip_uc_small_optimal/ADAt_1e8_ldlt_reg",
+   "tier": "T2",
+   "family": "normal_adat",
+   "kind": "spd",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/mip_uc_small/raw/mip_uc_small_optimal.mtx",
+   "transform": "adat",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 1,
+   "options": {
+    "regularization": "dynamic",
+    "delta": 1e-14,
+    "signs": "positive"
+   }
+  },
+  {
+   "name": "lp/mip_uc_small_optimal/KKT_1e8_static",
+   "tier": "T2",
+   "family": "kkt_lp",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/mip_uc_small/raw/mip_uc_small_optimal.mtx",
+   "transform": "kkt",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 2,
+   "options": {
+    "signs": "kkt"
+   },
+   "inertia": "kkt"
+  },
+  {
+   "name": "lp/mip_uc_small_optimal/KKT_1e8_rook",
+   "tier": "T2",
+   "family": "kkt_lp",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/mip_uc_small/raw/mip_uc_small_optimal.mtx",
+   "transform": "kkt",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 2,
+   "options": {
+    "pivoting": "rook"
+   },
+   "inertia": "kkt"
+  },
+  {
+   "name": "lp/mip_uc_small_optimal/KKT_1e8_lu",
+   "tier": "T2",
+   "family": "kkt_lp",
+   "kind": "sym_indefinite",
+   "factor": "lu",
+   "variant": "raw",
+   "tags": [
+    "late_ipm"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/mip_uc_small/raw/mip_uc_small_optimal.mtx",
+   "transform": "kkt",
+   "d_range": [
+    1e-08,
+    100000000.0
+   ],
+   "seed": 2
+  },
+  {
+   "name": "ipm/cen_plp_sddp_scene1_phase14/kkt_scaled/cen_plp_sddp_scene1_phase14_kkt_tol1e-03_augmented",
+   "tier": "T2",
+   "family": "ipm_augmented",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "scaled",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cen_plp_sddp_scene1_phase14/kkt_scaled/cen_plp_sddp_scene1_phase14_kkt_tol1e-03_augmented.mtx",
+   "options": {
+    "pivoting": "rook"
+   }
+  },
+  {
+   "name": "ipm/cen_plp_sddp_scene1_phase14/kkt_scaled/cen_plp_sddp_scene1_phase14_kkt_tol1e-03_normal",
+   "tier": "T2",
+   "family": "ipm_normal",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "scaled",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cen_plp_sddp_scene1_phase14/kkt_scaled/cen_plp_sddp_scene1_phase14_kkt_tol1e-03_normal.mtx"
+  },
+  {
+   "name": "ipm/cen_plp_sddp_scene1_phase14/kkt_scaled/cen_plp_sddp_scene1_phase14_kkt_tol1e-08_augmented",
+   "tier": "T2",
+   "family": "ipm_augmented",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "scaled",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cen_plp_sddp_scene1_phase14/kkt_scaled/cen_plp_sddp_scene1_phase14_kkt_tol1e-08_augmented.mtx",
+   "options": {
+    "pivoting": "rook"
+   }
+  },
+  {
+   "name": "ipm/cen_plp_sddp_scene1_phase14/kkt_scaled/cen_plp_sddp_scene1_phase14_kkt_tol1e-08_normal",
+   "tier": "T2",
+   "family": "ipm_normal",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "scaled",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cen_plp_sddp_scene1_phase14/kkt_scaled/cen_plp_sddp_scene1_phase14_kkt_tol1e-08_normal.mtx"
+  },
+  {
+   "name": "ipm/cuopt_barrier_interior_ieee_14b/kkt_raw/cuopt_barrier_interior_ieee_14b_kkt_tol1e-03_augmented",
+   "tier": "T2",
+   "family": "ipm_augmented",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_14b/kkt_raw/cuopt_barrier_interior_ieee_14b_kkt_tol1e-03_augmented.mtx",
+   "options": {
+    "pivoting": "rook"
+   }
+  },
+  {
+   "name": "ipm/cuopt_barrier_interior_ieee_14b/kkt_raw/cuopt_barrier_interior_ieee_14b_kkt_tol1e-03_normal",
+   "tier": "T2",
+   "family": "ipm_normal",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_14b/kkt_raw/cuopt_barrier_interior_ieee_14b_kkt_tol1e-03_normal.mtx"
+  },
+  {
+   "name": "ipm/cuopt_barrier_interior_ieee_14b/kkt_raw/cuopt_barrier_interior_ieee_14b_kkt_tol1e-08_augmented",
+   "tier": "T2",
+   "family": "ipm_augmented",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_14b/kkt_raw/cuopt_barrier_interior_ieee_14b_kkt_tol1e-08_augmented.mtx",
+   "options": {
+    "pivoting": "rook"
+   }
+  },
+  {
+   "name": "ipm/cuopt_barrier_interior_ieee_14b/kkt_raw/cuopt_barrier_interior_ieee_14b_kkt_tol1e-08_normal",
+   "tier": "T2",
+   "family": "ipm_normal",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_14b/kkt_raw/cuopt_barrier_interior_ieee_14b_kkt_tol1e-08_normal.mtx"
+  },
+  {
+   "name": "ipm/cuopt_barrier_interior_ieee_14b/kkt_scaled/cuopt_barrier_interior_ieee_14b_kkt_tol1e-03_augmented",
+   "tier": "T2",
+   "family": "ipm_augmented",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "scaled",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_14b/kkt_scaled/cuopt_barrier_interior_ieee_14b_kkt_tol1e-03_augmented.mtx",
+   "options": {
+    "pivoting": "rook"
+   }
+  },
+  {
+   "name": "ipm/cuopt_barrier_interior_ieee_14b/kkt_scaled/cuopt_barrier_interior_ieee_14b_kkt_tol1e-03_normal",
+   "tier": "T2",
+   "family": "ipm_normal",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "scaled",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_14b/kkt_scaled/cuopt_barrier_interior_ieee_14b_kkt_tol1e-03_normal.mtx"
+  },
+  {
+   "name": "ipm/cuopt_barrier_interior_ieee_14b/kkt_scaled/cuopt_barrier_interior_ieee_14b_kkt_tol1e-08_augmented",
+   "tier": "T2",
+   "family": "ipm_augmented",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "scaled",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_14b/kkt_scaled/cuopt_barrier_interior_ieee_14b_kkt_tol1e-08_augmented.mtx",
+   "options": {
+    "pivoting": "rook"
+   }
+  },
+  {
+   "name": "ipm/cuopt_barrier_interior_ieee_14b/kkt_scaled/cuopt_barrier_interior_ieee_14b_kkt_tol1e-08_normal",
+   "tier": "T1",
+   "family": "ipm_normal",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "scaled",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_14b/kkt_scaled/cuopt_barrier_interior_ieee_14b_kkt_tol1e-08_normal.mtx"
+  },
+  {
+   "name": "ipm/cuopt_barrier_interior_ieee_9b/kkt_raw/cuopt_barrier_interior_ieee_9b_kkt_tol1e-03_augmented",
+   "tier": "T2",
+   "family": "ipm_augmented",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_9b/kkt_raw/cuopt_barrier_interior_ieee_9b_kkt_tol1e-03_augmented.mtx",
+   "options": {
+    "pivoting": "rook"
+   }
+  },
+  {
+   "name": "ipm/cuopt_barrier_interior_ieee_9b/kkt_raw/cuopt_barrier_interior_ieee_9b_kkt_tol1e-03_normal",
+   "tier": "T2",
+   "family": "ipm_normal",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_9b/kkt_raw/cuopt_barrier_interior_ieee_9b_kkt_tol1e-03_normal.mtx"
+  },
+  {
+   "name": "ipm/cuopt_barrier_interior_ieee_9b/kkt_raw/cuopt_barrier_interior_ieee_9b_kkt_tol1e-08_augmented",
+   "tier": "T2",
+   "family": "ipm_augmented",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_9b/kkt_raw/cuopt_barrier_interior_ieee_9b_kkt_tol1e-08_augmented.mtx",
+   "options": {
+    "pivoting": "rook"
+   }
+  },
+  {
+   "name": "ipm/cuopt_barrier_interior_ieee_9b/kkt_raw/cuopt_barrier_interior_ieee_9b_kkt_tol1e-08_normal",
+   "tier": "T2",
+   "family": "ipm_normal",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_9b/kkt_raw/cuopt_barrier_interior_ieee_9b_kkt_tol1e-08_normal.mtx"
+  },
+  {
+   "name": "ipm/cuopt_barrier_interior_ieee_9b/kkt_scaled/cuopt_barrier_interior_ieee_9b_kkt_tol1e-03_augmented",
+   "tier": "T2",
+   "family": "ipm_augmented",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "scaled",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_9b/kkt_scaled/cuopt_barrier_interior_ieee_9b_kkt_tol1e-03_augmented.mtx",
+   "options": {
+    "pivoting": "rook"
+   }
+  },
+  {
+   "name": "ipm/cuopt_barrier_interior_ieee_9b/kkt_scaled/cuopt_barrier_interior_ieee_9b_kkt_tol1e-03_normal",
+   "tier": "T2",
+   "family": "ipm_normal",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "scaled",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_9b/kkt_scaled/cuopt_barrier_interior_ieee_9b_kkt_tol1e-03_normal.mtx"
+  },
+  {
+   "name": "ipm/cuopt_barrier_interior_ieee_9b/kkt_scaled/cuopt_barrier_interior_ieee_9b_kkt_tol1e-08_augmented",
+   "tier": "T2",
+   "family": "ipm_augmented",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "scaled",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_9b/kkt_scaled/cuopt_barrier_interior_ieee_9b_kkt_tol1e-08_augmented.mtx",
+   "options": {
+    "pivoting": "rook"
+   }
+  },
+  {
+   "name": "ipm/cuopt_barrier_interior_ieee_9b/kkt_scaled/cuopt_barrier_interior_ieee_9b_kkt_tol1e-08_normal",
+   "tier": "T2",
+   "family": "ipm_normal",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "scaled",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_barrier_interior_ieee_9b/kkt_scaled/cuopt_barrier_interior_ieee_9b_kkt_tol1e-08_normal.mtx"
+  },
+  {
+   "name": "ipm/cuopt_lp_barrier_interior_bat_single_flow_118/kkt_raw/cuopt_lp_barrier_interior_bat_single_flow_118_kkt_tol1e-03_augmented",
+   "tier": "T2",
+   "family": "ipm_augmented",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_lp_barrier_interior_bat_single_flow_118/kkt_raw/cuopt_lp_barrier_interior_bat_single_flow_118_kkt_tol1e-03_augmented.mtx",
+   "options": {
+    "pivoting": "rook"
+   }
+  },
+  {
+   "name": "ipm/cuopt_lp_barrier_interior_bat_single_flow_118/kkt_raw/cuopt_lp_barrier_interior_bat_single_flow_118_kkt_tol1e-03_normal",
+   "tier": "T2",
+   "family": "ipm_normal",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_lp_barrier_interior_bat_single_flow_118/kkt_raw/cuopt_lp_barrier_interior_bat_single_flow_118_kkt_tol1e-03_normal.mtx"
+  },
+  {
+   "name": "ipm/cuopt_lp_barrier_interior_bat_single_flow_118/kkt_raw/cuopt_lp_barrier_interior_bat_single_flow_118_kkt_tol1e-08_augmented",
+   "tier": "T2",
+   "family": "ipm_augmented",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "raw",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_lp_barrier_interior_bat_single_flow_118/kkt_raw/cuopt_lp_barrier_interior_bat_single_flow_118_kkt_tol1e-08_augmented.mtx",
+   "options": {
+    "pivoting": "rook"
+   }
+  },
+  {
+   "name": "ipm/cuopt_lp_barrier_interior_bat_single_flow_118/kkt_raw/cuopt_lp_barrier_interior_bat_single_flow_118_kkt_tol1e-08_normal",
+   "tier": "T2",
+   "family": "ipm_normal",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "raw",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_lp_barrier_interior_bat_single_flow_118/kkt_raw/cuopt_lp_barrier_interior_bat_single_flow_118_kkt_tol1e-08_normal.mtx"
+  },
+  {
+   "name": "ipm/cuopt_lp_barrier_interior_bat_single_flow_118/kkt_scaled/cuopt_lp_barrier_interior_bat_single_flow_118_kkt_tol1e-03_augmented",
+   "tier": "T2",
+   "family": "ipm_augmented",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "scaled",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_lp_barrier_interior_bat_single_flow_118/kkt_scaled/cuopt_lp_barrier_interior_bat_single_flow_118_kkt_tol1e-03_augmented.mtx",
+   "options": {
+    "pivoting": "rook"
+   }
+  },
+  {
+   "name": "ipm/cuopt_lp_barrier_interior_bat_single_flow_118/kkt_scaled/cuopt_lp_barrier_interior_bat_single_flow_118_kkt_tol1e-03_normal",
+   "tier": "T2",
+   "family": "ipm_normal",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "scaled",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_lp_barrier_interior_bat_single_flow_118/kkt_scaled/cuopt_lp_barrier_interior_bat_single_flow_118_kkt_tol1e-03_normal.mtx"
+  },
+  {
+   "name": "ipm/cuopt_lp_barrier_interior_bat_single_flow_118/kkt_scaled/cuopt_lp_barrier_interior_bat_single_flow_118_kkt_tol1e-08_augmented",
+   "tier": "T2",
+   "family": "ipm_augmented",
+   "kind": "sym_indefinite",
+   "factor": "ldlt",
+   "variant": "scaled",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_lp_barrier_interior_bat_single_flow_118/kkt_scaled/cuopt_lp_barrier_interior_bat_single_flow_118_kkt_tol1e-08_augmented.mtx",
+   "options": {
+    "pivoting": "rook"
+   }
+  },
+  {
+   "name": "ipm/cuopt_lp_barrier_interior_bat_single_flow_118/kkt_scaled/cuopt_lp_barrier_interior_bat_single_flow_118_kkt_tol1e-08_normal",
+   "tier": "T2",
+   "family": "ipm_normal",
+   "kind": "spd",
+   "factor": "chol",
+   "variant": "scaled",
+   "tags": [
+    "highs_ipx"
+   ],
+   "path": "${GTLU_REAL_MATRICES_DIR}/basis/cuopt_lp_barrier_interior_bat_single_flow_118/kkt_scaled/cuopt_lp_barrier_interior_bat_single_flow_118_kkt_tol1e-08_normal.mtx"
+  }
+ ]
+}

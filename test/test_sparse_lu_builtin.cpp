@@ -1865,8 +1865,8 @@ TEST_CASE("sparse LU builtin: NaN and Inf in the values")
   // invalid_value (one in U, made by the elimination: tiny_pivot).
   // absolute (no growth limit, no row scan): a NaN or Inf pivot is
   // tiny_pivot at its index.
-  // absolute: a NaN / Inf off the pivots factors ok and the solve
-  // propagates it (the affected components are non-finite).
+  // absolute: a NaN / Inf off the pivots factors ok; the solve then
+  // reports the non-finite solution (failed) instead of returning it.
   const auto two = [](double a00, double a01, double a10, double a11)
   {
     return from_triplets(2,
@@ -1926,9 +1926,8 @@ TEST_CASE("sparse LU builtin: NaN and Inf in the values")
     fails_at(builtin_solve(two(1.0, k_nan, 0.0, 2.0), ones), 0);
     const auto x =
         builtin_solve(two(1.0, k_nan, 0.0, 2.0), ones, absolute_options());
-    REQUIRE(x.has_value());
-    CHECK(std::isnan((*x)[0]));
-    CHECK((*x)[1] == doctest::Approx(0.5));  // row 1 is NaN-free
+    REQUIRE_FALSE(x.has_value());  // x_0 is NaN: reported, not returned
+    CHECK(x.error().status == Status::failed);
   }
 
   SUBCASE("NaN in L off the pivots")
@@ -1943,8 +1942,8 @@ TEST_CASE("sparse LU builtin: NaN and Inf in the values")
                                  });
     fails_at(builtin_solve(s, Vec {0.0, 1.0}), 1);
     const auto x = builtin_solve(s, Vec {0.0, 1.0}, absolute_options());
-    REQUIRE(x.has_value());
-    CHECK(std::isnan((*x)[1]));  // NaN * 0 is NaN
+    REQUIRE_FALSE(x.has_value());  // NaN * 0 is NaN: reported
+    CHECK(x.error().status == Status::failed);
   }
 
   SUBCASE("Inf off the pivots")
@@ -1953,15 +1952,12 @@ TEST_CASE("sparse LU builtin: NaN and Inf in the values")
     fails_at(builtin_solve(two(1.0, 1.0, k_inf, 1.0), ones), 1);
     const auto x =
         builtin_solve(two(1.0, k_inf, 0.0, 2.0), ones, absolute_options());
-    REQUIRE(x.has_value());
-    CHECK_FALSE(all_finite(*x));
+    REQUIRE_FALSE(x.has_value());
+    CHECK(x.error().status == Status::failed);
     const auto y =
         builtin_solve(two(1.0, 1.0, k_inf, 1.0), ones, absolute_options());
-    if (y) {
-      CHECK_FALSE(all_finite(*y));
-    } else {
-      CHECK(flagged(y.error().status));
-    }
+    REQUIRE_FALSE(y.has_value());  // never ok with a non-finite x
+    CHECK((flagged(y.error().status) || y.error().status == Status::failed));
   }
 }
 

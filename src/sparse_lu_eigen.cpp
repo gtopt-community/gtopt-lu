@@ -22,6 +22,7 @@
 
 #  define EIGEN_DONT_PARALLELIZE
 #  include <algorithm>
+#  include <cmath>
 #  include <memory>
 #  include <new>
 
@@ -44,6 +45,38 @@ public:
   {
     return static_cast<std::size_t>(m_nnzL + m_nnzU);
   }
+  /// The first pivot failing the relative test |u_jj| <= tol·s_j (s_j
+  /// = max |a| over column j of the column-permuted A, the column the
+  /// pivot came from) or non-finite, as a column of the caller's A; -1
+  /// when every pivot passes.  SparseLU itself fails only on an exact
+  /// zero, so a pivot of rounding size (a singular A) would factor "ok".
+  /// The diagonal of U sits in the supernodal L store (as in Eigen's
+  /// own absDeterminant).
+  [[nodiscard]] Index tiny_pivot(double tol) const
+  {
+    for (Index j = 0; j < m_mat.cols(); ++j) {
+      double s = 0.0;
+      for (NCMatrix::InnerIterator it(m_mat, j); it; ++it) {
+        s = std::max(s, std::abs(it.value()));
+      }
+      double d = 0.0;
+      for (SCMatrix::InnerIterator it(m_Lstore, j); it; ++it) {
+        if (it.index() == j) {
+          d = it.value();
+          break;
+        }
+      }
+      if (!std::isfinite(d) || std::abs(d) <= tol * s) {
+        for (Index i = 0; i < m_perm_c.indices().size(); ++i) {
+          if (m_perm_c.indices()(i) == j) {
+            return i;
+          }
+        }
+        return j;
+      }
+    }
+    return -1;
+  }
   [[nodiscard]] std::size_t bytes() const noexcept
   {
     const auto& g = m_glu;
@@ -65,6 +98,7 @@ struct Num
 {
   Mat a;
   Lu lu;
+  double tol {0.0};
 };
 
 Status analyze(const Pattern& /*p*/,
@@ -102,6 +136,7 @@ Status create(const Pattern& p,
                                    zero.data());
     num->a.makeCompressed();
     num->lu.setPivotThreshold(o.pivot_threshold);
+    num->tol = o.pivot_tolerance;
     num->lu.analyzePattern(num->a);
     *out = num.release();
     return Status::ok;
@@ -130,6 +165,10 @@ Status factor(const void* /*s*/,
     *index = -1;
     return num.lu.info() == Eigen::NumericalIssue ? Status::singular
                                                   : Status::failed;
+  }
+  if (const auto k = num.lu.tiny_pivot(num.tol); k >= 0) {
+    *index = k;
+    return Status::tiny_pivot;
   }
   return Status::ok;
 }
