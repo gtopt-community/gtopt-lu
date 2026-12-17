@@ -346,8 +346,12 @@ struct BuiltinNumeric
   /// Transposed sparsity graphs of L and U, built after each scalar
   /// factor / refactor for the reach searches of `solve_sparse` FTRAN:
   /// column j of L lists rows i > j; column j of U lists rows i < j.
+  /// Built on demand by the first hypersparse solve after a factor /
+  /// refactor (`lt_valid`), so callers that never call `solve_sparse`
+  /// (the DAE integrators, AC Newton) never pay for them.
   IndexVector<Index> lt_ptr {}, lt_col {}, ut_ptr {}, ut_col {};
   std::uint32_t hs_stamp {0};
+  bool lt_valid {false};
 };
 
 /// The growth record of a factor: the totals and the worst row.
@@ -1104,7 +1108,7 @@ Status threshold_factor_of(const BuiltinSymbolic& s,
   }
   f.tf_valid = true;
   f.pivot_ratio = pivot_ratio_of(f.d);
-  build_transposed_factors(f.rows, f);
+  f.lt_valid = false;  // transposed graphs: on demand (solve_sparse)
   return Status::ok;
 }
 
@@ -1171,6 +1175,7 @@ Status builtin_factor(const void* sp,
 {
   const auto& s = *static_cast<const BuiltinSymbolic*>(sp);
   auto& f = *static_cast<BuiltinNumeric*>(np);
+  f.lt_valid = false;  // new factors: their transposed graphs on demand
   f.pivot_ratio = -1.0;
   f.fell_back = false;
   f.block_fell_back = false;
@@ -1219,9 +1224,7 @@ Status builtin_factor(const void* sp,
     }
     if (st == Status::ok) {
       f.pivot_ratio = pivot_ratio_of(f.d);
-      if (f.nblocks == 0) {
-        build_transposed_factors(s, f);
-      }
+      f.lt_valid = false;  // transposed graphs: on demand (solve_sparse)
       return st;
     }
     if (!s.fallback || !repairable(st)) {
@@ -1247,6 +1250,7 @@ Status builtin_refactor(const void* sp,
   if (!f.threshold || !f.tf_valid) {
     return builtin_factor(sp, np, values, index);
   }
+  f.lt_valid = false;
   f.pivot_ratio = -1.0;
   f.fell_back = false;  // the pivots of before: no new fallback
   if (f.scaled) {
@@ -1266,7 +1270,7 @@ Status builtin_refactor(const void* sp,
     return st;
   }
   f.pivot_ratio = pivot_ratio_of(f.d);
-  build_transposed_factors(f.rows, f);
+  f.lt_valid = false;  // transposed graphs: on demand (solve_sparse)
   return Status::ok;
 }
 
@@ -1534,6 +1538,12 @@ Status builtin_solve_sparse(const BuiltinSymbolic& s,
     const double* u = f.u.data();
     const double* d = f.d.data();
     double* x = f.hs_x.data();
+    if (!f.lt_valid) {
+      // the factors' transposed graphs, once per factor (not per factor
+      // of callers that only solve dense right-hand sides)
+      build_transposed_factors(rows, f);
+      f.lt_valid = true;
+    }
 
     Index n_seeds = 0;
     for (const Index r : nz) {

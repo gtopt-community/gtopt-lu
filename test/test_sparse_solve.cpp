@@ -266,6 +266,76 @@ TEST_CASE("sparse solve: bit-for-bit against dense solves")  // NOLINT
   }
 }
 
+/// 3x3 arrow blocks [[d, 0, 1], [0, 1, 1], [1, 1, 1]]: with d = 4
+/// threshold pivoting keeps the diagonal (no fill); with d tiny it
+/// pivots column 0 on row 2, which fills (0, 1): L / U grow.
+Mat triple_blocks(Index blocks, double d)
+{
+  const Index n = 3 * blocks;
+  std::vector<double> a(ux(n) * ux(n), 0.0);
+  for (Index k = 0; k < blocks; ++k) {
+    const auto i = ux(3 * k);
+    const auto at = [&](std::size_t r, std::size_t c) -> double&
+    { return a[((i + r) * ux(n)) + i + c]; };
+    at(0, 0) = d;
+    at(0, 2) = 1.0;
+    at(1, 1) = 1.0;
+    at(1, 2) = 1.0;
+    at(2, 0) = 1.0;
+    at(2, 1) = 1.0;
+    at(2, 2) = 1.0;
+  }
+  return from_dense(n, a);
+}
+
+TEST_CASE("sparse solve: graphs follow every factor and refactor")  // NOLINT
+{
+  // The transposed L / U graphs of the reach searches are built on
+  // demand by the first sparse solve after a factor or refactor: a new
+  // pivot sequence (threshold re-pivot, another L / U structure) or new
+  // values must never be solved on the graphs of the factors before,
+  // and dense-only solves in between change nothing.
+  const Index blocks = 64;
+  const Index n = 3 * blocks;
+  const auto a = triple_blocks(blocks, 4.0);
+  const auto b = triple_blocks(blocks, 1e-6);
+  const std::vector<Index> nz {0, 3, 31, 60, 99};
+  for (const auto piv : {Pivoting::static_order, Pivoting::threshold}) {
+    CAPTURE(pivoting_name(piv));
+    Options opts;
+    opts.pivoting = piv;
+    opts.threshold_fallback = piv == Pivoting::static_order;
+    auto sym = analyze(Backend::builtin, a.pattern, opts);
+    REQUIRE(sym.has_value());
+    Numeric num(*sym);
+    REQUIRE(num.factor(a.values).has_value());
+    // dense solves only: the graphs are never built (factor + dense
+    // solves keep the memory of before)
+    std::vector<double> x(ux(n), 1.0);
+    REQUIRE(num.solve(x).has_value());
+    const auto bytes_dense = num.memory_bytes();
+    for (const bool tr : {false, true}) {
+      check_sparse_matches_dense(num, a, nz, tr, false);
+    }
+    CHECK(num.memory_bytes() > bytes_dense);  // built by the sparse solve
+    // re-pivot on other values, then refactor on the first ones
+    REQUIRE(num.factor(b.values).has_value());
+    for (const bool tr : {false, true}) {
+      check_sparse_matches_dense(num, b, nz, tr, false);
+      check_sparse_matches_dense(num, b, nz, tr, true);
+    }
+    REQUIRE(num.refactor(a.values).has_value());
+    for (const bool tr : {false, true}) {
+      check_sparse_matches_dense(num, a, nz, tr, false);
+    }
+    REQUIRE(num.factor(a.values).has_value());
+    for (const bool tr : {false, true}) {
+      check_sparse_matches_dense(num, a, nz, tr, true);
+    }
+    CHECK(num.stats().hyper_solves > 0);
+  }
+}
+
 TEST_CASE("sparse solve: oversized reach bails out to dense")  // NOLINT
 {
   const Index n = 128;
