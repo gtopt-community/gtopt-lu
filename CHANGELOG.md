@@ -149,6 +149,10 @@ follows [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- `BasisLu` kernel compaction: a compacted row or column gets its
+  length + 4, which can exceed the old end of the storage when lines
+  were full; the arrays are now sized for it first (heap overflow seen
+  in `refactor` of large fill-heavy kernels).
 - `gtlu_svd_lapack_check` with MKL as the system LAPACK: its three
   libraries are linked `--no-as-needed`, so `--as-needed` linkers
   (lld in particular) no longer drop `mkl_sequential` / `mkl_core`

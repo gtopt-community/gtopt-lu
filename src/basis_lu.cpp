@@ -747,8 +747,18 @@ void BasisLu::kernel_compact_cols()
   // copy the live columns to the front, in order of their start, through
   // the scratch arrays (sized once, reused)
   const Index m = m_m_;
-  basis_lu_ensure(m_tmp_idx_, m_kc_end_, m_opts_.storage_headroom);
-  basis_lu_ensure(m_tmp_val_, m_kc_end_, m_opts_.storage_headroom);
+  // each live column gets its length + 4: that may exceed the old end
+  // (a full column had no slack), so size both arrays for it first
+  Index need = 0;
+  for (Index c = 0; c < m; ++c) {
+    if (m_col_done_[c] == 0 && m_kc_cap_[c] != 0) {
+      need += m_kc_len_[c] + 4;
+    }
+  }
+  basis_lu_ensure(m_tmp_idx_, need, m_opts_.storage_headroom);
+  basis_lu_ensure(m_tmp_val_, need, m_opts_.storage_headroom);
+  basis_lu_ensure(m_kc_idx_, need, m_opts_.storage_headroom);
+  basis_lu_ensure(m_kc_val_, need, m_opts_.storage_headroom);
   Index p = 0;
   for (Index c = 0; c < m; ++c) {
     if (m_col_done_[c] != 0 || m_kc_cap_[c] == 0) {
@@ -775,7 +785,15 @@ void BasisLu::kernel_compact_cols()
 void BasisLu::kernel_compact_rows()
 {
   const Index m = m_m_;
-  basis_lu_ensure(m_tmp_idx_, m_kr_end_, m_opts_.storage_headroom);
+  // each live row gets its length + 4 (see kernel_compact_cols)
+  Index need = 0;
+  for (Index r = 0; r < m; ++r) {
+    if (m_row_done_[r] == 0 && m_kr_cap_[r] != 0) {
+      need += m_kr_len_[r] + 4;
+    }
+  }
+  basis_lu_ensure(m_tmp_idx_, need, m_opts_.storage_headroom);
+  basis_lu_ensure(m_kr_idx_, need, m_opts_.storage_headroom);
   Index p = 0;
   for (Index r = 0; r < m; ++r) {
     if (m_row_done_[r] != 0 || m_kr_cap_[r] == 0) {

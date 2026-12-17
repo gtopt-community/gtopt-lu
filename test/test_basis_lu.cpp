@@ -1160,6 +1160,33 @@ TEST_CASE("BasisLu: refactor modes agree on [A | I] bases")  // NOLINT
   }
 }
 
+TEST_CASE("BasisLu: kernel compaction under heavy fill")  // NOLINT
+{
+  // a structural basis (no logicals) with a large kernel, tight storage
+  // and a stale pivot order: the kernel lines grow by fill and compact
+  // several times; a compaction gives every live line its length + 4,
+  // which may exceed the old end of the arrays (a regression: it wrote
+  // past them)
+  for (const std::uint32_t seed : {5U, 9U, 13U}) {
+    CAPTURE(seed);
+    auto b = random_basis(250, 0.0, 9, seed);
+    BasisLu lu(BasisLuOptions {
+        .pivot_threshold = 0.9,
+        .search_limit = 1,
+        .update_limit = 1000,
+        .update_fill_limit = 1e9,
+        .storage_headroom = 1.0,
+    });
+    walk(lu, b, 120, seed + 7);
+    REQUIRE(lu.refactor(b.view()).has_value());
+    // NOLINTNEXTLINE(bugprone-random-generator-seed) reproducible
+    std::mt19937 r2(seed);
+    CHECK(check_solves(lu, b, 6, r2) <= 1e6 * k_eps);
+    REQUIRE(lu.factor(b.view()).has_value());
+    CHECK(check_solves(lu, b, 6, r2) <= 1e6 * k_eps);
+  }
+}
+
 TEST_CASE("BasisLu: dense U sweep entries through many updates")  // NOLINT
 {
   // the packed entries of the FTRAN U dense sweep follow the column
