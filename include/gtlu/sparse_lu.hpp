@@ -346,6 +346,29 @@ enum class Ordering : std::uint8_t
   btf_amd,
 };
 
+/// The backward error the refinement measures and stops on
+/// (`Options::refine_berr`).
+enum class BerrMode : std::uint8_t
+{
+  /// Arioli, Demmel and Duff (1989): the componentwise
+  /// max_i |r_i| / (|A||x| + |b|)_i on the rows whose denominator is
+  /// above tau_i = 1000·n·eps·(||A_i||_inf·||x||_inf + |b_i|), and
+  /// |r_i| / ((|A||x| + |b|)_i + ||A_i||_inf·||x||_inf) on the others
+  /// (a row with b_i = 0 whose entries meet only components of x that
+  /// should vanish: the plain ratio is |a x_j| / |a x_j| = 1 for any
+  /// roundoff x_j, and the refinement never stops).  Default.
+  arioli_demmel_duff,
+  /// The plain componentwise max_i |r_i| / (|A||x| + |b|)_i (Oettli and
+  /// Prager), the measure before; it reads 1 on the rows above.
+  componentwise,
+};
+
+/// "arioli_demmel_duff", "componentwise".
+[[nodiscard]] std::string_view berr_mode_name(BerrMode m) noexcept;
+/// The mode named `name` (ASCII case-insensitive), or nullopt.
+[[nodiscard]] std::optional<BerrMode> parse_berr_mode(
+    std::string_view name) noexcept;
+
 /// Builtin equilibration (`Options::scaling`).
 enum class Scaling : std::uint8_t
 {
@@ -418,6 +441,10 @@ struct Options  // NOLINT(clang-analyzer-optin.performance.Padding)
   /// stops after it instead of trying a second step that cannot halve a
   /// berr at the rounding floor (bare eps did, every solve).
   double refine_tol {4.0 * std::numeric_limits<double>::epsilon()};
+  /// The backward error of the refinement (`BerrMode`): the stop test,
+  /// `NumericStats::last_berr_initial` / `last_berr`.  The public
+  /// `backward_error` stays componentwise.
+  BerrMode refine_berr {BerrMode::arioli_demmel_duff};
   /// Builtin, static-pivot perturbation (Li & Demmel, SuperLU_DIST): a
   /// finite pivot failing the `relative` test, |d_k| <= tol·s_k, is
   /// replaced by sign(d_k)·sqrt(eps)·s_k (s_k = max(max_j |a_kj|,
@@ -993,7 +1020,8 @@ private:
   NumericStats m_stats_ {};
   /// refinement workspace (b, r, |A||x| + |b|, the previous x): sized
   /// on the first refined solve
-  std::vector<double> m_ref_b_ {}, m_ref_r_ {}, m_ref_den_ {}, m_ref_x_ {};
+  std::vector<double> m_ref_b_ {}, m_ref_r_ {}, m_ref_den_ {}, m_ref_x_ {},
+      m_ref_amax_ {};
   std::shared_ptr<Executor> m_executor_ {};
 };
 

@@ -16,7 +16,10 @@ follows [Semantic Versioning](https://semver.org/).
   descending index order: every nonzero entry is bit for bit identical
   to `solve` / `solve_transpose` (exact zeros are +0.0).  NaN / Inf
   checks read only the listed input entries and the solution support.
-  Workspaces are allocated in `factor` (no allocation per solve);
+  Workspaces are allocated with the numeric object; the transposed
+  L / U graphs of the reach searches are built by the first sparse
+  solve after each factor / refactor (callers that only solve dense
+  right-hand sides never pay for them);
   external backends return `Status::unavailable`.  Feature macro
   `GTLU_HAS_SPARSE_SOLVE`.
 - `NumericStats`: appended `hyper_solves`, `hyper_reach_nodes`,
@@ -42,6 +45,16 @@ follows [Semantic Versioning](https://semver.org/).
 - `BasisLu::factor`: the singleton phase writes the U rows directly
   (about 15 % fewer instructions per factor on bases with many
   logicals).
+- Iterative refinement measures the backward error of Arioli, Demmel
+  and Duff (`Options::refine_berr`, `BerrMode::arioli_demmel_duff`,
+  default): a row whose componentwise denominator (|A||x| + |b|)_i is
+  below 1000·n·eps·(||A_i||·||x|| + |b_i|) is measured against
+  ||A_i||·||x||.  The componentwise ratio reads 1 on a row with b_i = 0
+  whose entries meet only components of x that vanish but come out as
+  roundoff, and asked for a correction on every solve (gtopt-dynamics
+  Kundur after a threshold re-pivot: berr 1.0 reported, 346 refinement
+  steps).  `BerrMode::componentwise` keeps the measure of before;
+  `backward_error` is unchanged.
 - On-demand iterative refinement (`Options::refine_max_iter > 0`):
   - `Numeric::solve_sparse(values, nz, rhs, out_nz)` /
     `solve_sparse_transpose(values, ...)`: the componentwise backward

@@ -13,6 +13,7 @@
  * solve counts; option validation; `multiply` and `backward_error`.
  */
 
+#include <algorithm>
 #include <bit>
 #include <cmath>
 #include <cstddef>
@@ -212,6 +213,69 @@ TEST_CASE("sparse LU refine: growth blocks, berr down to eps")  // NOLINT
     CHECK(st.last_berr <= 16.0 * k_eps);
     CHECK(berr_of(m, x, b, true) == doctest::Approx(st.last_berr));
   }
+}
+
+TEST_CASE("sparse LU refine: zero-rhs rows (Arioli-Demmel-Duff)")  // NOLINT
+{
+  // blocks [[d, 0], [1, 1]] with natural order: threshold pivoting takes
+  // column 0 on row 1, so x_{2k} (exactly 0: row 2k reads d x_{2k} = 0)
+  // comes out as roundoff, e.g. 1e-17.  The componentwise berr of row
+  // 2k is |d x| / |d x| = 1 whatever the roundoff: it asks for a
+  // correction on every solve.  Arioli-Demmel-Duff measures that row
+  // against ||A_i|| ||x||: rounding level, no step.  n = 80 > 64 (the
+  // full residual, not the small-matrix sample).
+  const Index blocks = 40;
+  const Index n = 2 * blocks;
+  std::vector<double> a(ux(n) * ux(n), 0.0);
+  for (Index k = 0; k < blocks; ++k) {
+    const auto i = ux(2 * k);
+    a[(i * ux(n)) + i] = 0.0371;
+    a[((i + 1) * ux(n)) + i] = 1.0;
+    a[((i + 1) * ux(n)) + i + 1] = 1.0;
+  }
+  const auto m = from_dense(n, a);
+  std::vector<double> b(ux(n), 0.0);
+  for (Index k = 0; k < blocks; ++k) {
+    b[ux((2 * k) + 1)] = 1.0 / (3.0 + static_cast<double>(k));
+  }
+  for (const auto mode :
+       {BerrMode::componentwise, BerrMode::arioli_demmel_duff})
+  {
+    CAPTURE(berr_mode_name(mode));
+    Options o;
+    o.pivoting = Pivoting::threshold;
+    o.ordering = Ordering::natural;
+    o.refine_max_iter = 2;
+    o.refine_berr = mode;
+    auto sym = analyze(Backend::builtin, m.pattern, o);
+    REQUIRE(sym.has_value());
+    Numeric num(*sym);
+    REQUIRE(num.factor(m.values).has_value());
+    auto plain = b;
+    REQUIRE(num.solve(plain).has_value());
+    double noise = 0.0;
+    for (Index k = 0; k < blocks; ++k) {
+      noise = std::max(noise, std::abs(plain[ux(2 * k)]));
+    }
+    REQUIRE(noise > 0.0);  // the case needs roundoff in x_{2k}
+    CHECK(noise < 1e-15);
+    auto x = b;
+    REQUIRE(num.solve(m.values, x).has_value());
+    const auto st = num.stats();
+    if (mode == BerrMode::componentwise) {
+      CHECK(st.last_berr_initial == doctest::Approx(1.0));
+      CHECK(st.last_refine_steps >= 1);
+    } else {
+      CHECK(st.last_berr_initial <= o.refine_tol);
+      CHECK(st.last_refine_steps == 0);
+      CHECK(x == plain);  // no step: the plain solve
+    }
+  }
+  CHECK(berr_mode_name(BerrMode::arioli_demmel_duff) == "arioli_demmel_duff");
+  CHECK(parse_berr_mode("Componentwise") == BerrMode::componentwise);
+  CHECK(parse_berr_mode("arioli_demmel_duff") == BerrMode::arioli_demmel_duff);
+  CHECK_FALSE(parse_berr_mode("normwise").has_value());
+  CHECK(Options {}.refine_berr == BerrMode::arioli_demmel_duff);
 }
 
 TEST_CASE("sparse LU refine: berr never increases")  // NOLINT

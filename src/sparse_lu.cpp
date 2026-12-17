@@ -115,6 +115,27 @@ std::optional<PivotMode> parse_pivot_mode(std::string_view name) noexcept
   return std::nullopt;
 }
 
+std::string_view berr_mode_name(BerrMode m) noexcept
+{
+  switch (m) {
+    case BerrMode::arioli_demmel_duff:
+      return "arioli_demmel_duff";
+    case BerrMode::componentwise:
+      return "componentwise";
+  }
+  return "?";
+}
+
+std::optional<BerrMode> parse_berr_mode(std::string_view name) noexcept
+{
+  for (const auto m : {BerrMode::arioli_demmel_duff, BerrMode::componentwise}) {
+    if (ascii_iequals(name, berr_mode_name(m))) {
+      return m;
+    }
+  }
+  return std::nullopt;
+}
+
 std::string_view pivoting_name(Pivoting p) noexcept
 {
   switch (p) {
@@ -2704,6 +2725,7 @@ namespace
   mix_real(o.growth_limit);
   mix(std::bit_cast<std::uint32_t>(o.refine_max_iter));
   mix_real(o.refine_tol);
+  mix(std::to_underlying(o.refine_berr));
   mix(o.pivot_perturbation ? 1U : 0U);
   mix(std::bit_cast<std::uint32_t>(o.perturbation_limit));
   mix(o.caller_refines ? 1U : 0U);
@@ -3130,14 +3152,40 @@ constexpr double k_perturbed_residual_max = 1.4901161193847656e-08;
 /// r = b − op(A) x and den = |op(A)||x| + |b| (op(A) = A or A^T, A in
 /// the CSC order of `p`); returns berr = max_i |r_i| / den_i, 0/0 read
 /// as 0, anything else non-finite as +Inf.  No allocation.
+/// One row's backward error under `BerrMode` (`add`: Arioli–Demmel–Duff
+/// with tau = 1000·n·eps·(||A_i||·||x|| + |b_i|), else componentwise);
+/// -1 for a 0 / 0 row (solved exactly, skipped), +inf for a residual
+/// over a zero denominator.
+[[nodiscard]] inline double row_berr(double ri,
+                                     double den,
+                                     double b_abs,
+                                     double a_row_x,
+                                     double tau_c,
+                                     bool add) noexcept
+{
+  if (add && den <= tau_c * (a_row_x + b_abs)) {
+    den += a_row_x;  // ADD's second ratio: the row's normwise scale
+  }
+  if (ri == 0.0 && den == 0.0) {
+    return -1.0;
+  }
+  return ri / den;
+}
+
 double residual_berr(const Pattern& p,
                      const double* v,
                      const double* x,
                      const double* b,
                      double* r,
                      double* den,
-                     bool transpose) noexcept
+                     bool transpose,
+                     // BerrMode::arioli_demmel_duff: n row maxima of
+                     // |A| (workspace, non-transpose); nullptr: the
+                     // plain componentwise berr
+                     double* amax = nullptr,
+                     bool add = false) noexcept
 {
+  add = add && amax != nullptr;
   const Index n = p.n;
   const Index* col_ptr = p.col_ptr.data();
   const Index* row_idx = p.row_idx.data();
@@ -3146,18 +3194,26 @@ double residual_berr(const Pattern& p,
     for (Index j = 0; j < n; ++j) {
       double acc = b[j];
       double mag = std::abs(b[j]);
+      double am = 0.0;
       for (Index q = col_ptr[j]; q < col_ptr[j + 1]; ++q) {
         const double xi = x[row_idx[q]];
         acc -= v[q] * xi;
         mag += std::abs(v[q]) * std::abs(xi);
+        am = std::max(am, std::abs(v[q]));
       }
       r[j] = acc;
       den[j] = mag;
+      if (add) {
+        amax[j] = am;
+      }
     }
   } else {
     for (Index i = 0; i < n; ++i) {
       r[i] = b[i];
       den[i] = std::abs(b[i]);
+    }
+    if (add) {
+      std::fill_n(amax, n, 0.0);
     }
     for (Index j = 0; j < n; ++j) {
       const double xj = x[j];
@@ -3166,16 +3222,33 @@ double residual_berr(const Pattern& p,
         r[row_idx[q]] -= v[q] * xj;
         den[row_idx[q]] += std::abs(v[q]) * axj;
       }
+      if (add) {
+        for (Index q = col_ptr[j]; q < col_ptr[j + 1]; ++q) {
+          amax[row_idx[q]] = std::max(amax[row_idx[q]], std::abs(v[q]));
+        }
+      }
     }
   }
+  double xnorm = 0.0;
+  if (add) {
+    for (Index j = 0; j < n; ++j) {
+      xnorm = std::max(xnorm, std::abs(x[j]));
+    }
+  }
+  const double tau_c =
+      1000.0 * static_cast<double>(n) * std::numeric_limits<double>::epsilon();
   constexpr double inf = std::numeric_limits<double>::infinity();
   double berr = 0.0;
   for (Index i = 0; i < n; ++i) {
-    const double ri = std::abs(r[i]);
-    if (ri == 0.0 && den[i] == 0.0) {
+    const double q = row_berr(std::abs(r[i]),
+                              den[i],
+                              std::abs(b[i]),
+                              add ? amax[i] * xnorm : 0.0,
+                              tau_c,
+                              add);
+    if (q < 0.0) {
       continue;  // 0 / 0: an empty row solved exactly
     }
-    const double q = ri / den[i];
     if (!std::isfinite(q)) {
       return inf;  // NaN / Inf, or a residual over a zero denominator
     }
@@ -3246,11 +3319,20 @@ double full_small_residual_berr(const BuiltinSymbolic& s,
                                 const double* v,
                                 const double* x,
                                 const double* b,
-                                const bool transpose) noexcept
+                                const bool transpose,
+                                const bool add) noexcept
 {
   const Index n = p.n;
   const Index ns = std::min<Index>(n, 64);
   double berr = 0.0;
+  double xnorm = 0.0;
+  if (add) {
+    for (Index j = 0; j < n; ++j) {
+      xnorm = std::max(xnorm, std::abs(x[j]));
+    }
+  }
+  const double tau_c =
+      1000.0 * static_cast<double>(n) * std::numeric_limits<double>::epsilon();
   if (transpose) {
     const Index* cp = p.col_ptr.data();
     const Index* ri = p.row_idx.data();
@@ -3259,16 +3341,18 @@ double full_small_residual_berr(const BuiltinSymbolic& s,
           static_cast<Index>((static_cast<std::int64_t>(t) * n) / ns);
       double acc = b[j];
       double mag = std::abs(b[j]);
+      double am = 0.0;
       for (Index q = cp[j]; q < cp[j + 1]; ++q) {
         const double xi = x[ri[q]];
         acc -= v[q] * xi;
         mag += std::abs(v[q]) * std::abs(xi);
+        am = std::max(am, std::abs(v[q]));
       }
-      const double r = std::abs(acc);
-      if (r == 0.0 && mag == 0.0) {
+      const double c =
+          row_berr(std::abs(acc), mag, std::abs(b[j]), am * xnorm, tau_c, add);
+      if (c < 0.0) {
         continue;
       }
-      const double c = r / mag;
       if (!std::isfinite(c)) {
         return std::numeric_limits<double>::infinity();
       }
@@ -3288,18 +3372,20 @@ double full_small_residual_berr(const BuiltinSymbolic& s,
       const Index r_orig = prow != nullptr ? prow[k] : k;
       double acc = b[r_orig];
       double mag = std::abs(b[r_orig]);
+      double am = 0.0;
       for (Index e = ap[k]; e < ap[k + 1]; ++e) {
         const Index j = q != nullptr ? q[ac[e]] : ac[e];
         const double a = v[apos[e]];
         const double xj = x[j];
         acc -= a * xj;
         mag += std::abs(a) * std::abs(xj);
+        am = std::max(am, std::abs(a));
       }
-      const double r = std::abs(acc);
-      if (r == 0.0 && mag == 0.0) {
+      const double c = row_berr(
+          std::abs(acc), mag, std::abs(b[r_orig]), am * xnorm, tau_c, add);
+      if (c < 0.0) {
         continue;
       }
-      const double c = r / mag;
       if (!std::isfinite(c)) {
         return std::numeric_limits<double>::infinity();
       }
@@ -3688,6 +3774,11 @@ Expected<> Numeric::refined_solve(std::span<const double> values,
   }
   const auto& p = sym.pattern();
   const double tol = sym.options().refine_tol;
+  const bool add_berr =
+      sym.options().refine_berr == BerrMode::arioli_demmel_duff;
+  if (add_berr && m_ref_amax_.size() != n) {
+    m_ref_amax_.assign(n, 0.0);
+  }
   if (p.n <= 64 && m_stats_.last_perturbations == 0 && tol > 0.0) {
     const auto* bn = builtin_numeric(sym, m_handle_.get());
     if (factor_healthy_for_skip(bn)) {
@@ -3698,7 +3789,8 @@ Expected<> Numeric::refined_solve(std::span<const double> values,
           values.data(),
           rhs.data(),
           m_ref_b_.data(),
-          transpose);
+          transpose,
+          add_berr);
       if (sample <= 0.25 * tol) {
         ++m_stats_.skipped_refinements;
         ++m_stats_.refined_solves;
@@ -3719,7 +3811,9 @@ Expected<> Numeric::refined_solve(std::span<const double> values,
                          m_ref_b_.data(),
                          m_ref_r_.data(),
                          m_ref_den_.data(),
-                         transpose);
+                         transpose,
+                         m_ref_amax_.data(),
+                         add_berr);
   };
   double best = berr_of();
   ++m_stats_.refined_solves;
