@@ -1,6 +1,11 @@
 # gtlu as the basis factorisation of a simplex method
 
-Status: integration sketch.  No code exists in the forks yet.
+Status: implemented in HiGHS-dse (`gtopt-community/HiGHS-dse`, branch
+`feat/pluggable-lu-backend`): `highs/simplex/HighsGtluBasisBackend.h` /
+`.cpp` selects `gtlu::BasisLu` with `simplex_lu_backend = gtlu_basis`
+(and `crossover_lu_backend = gtlu_basis`), alongside `HighsGtluBackend`
+(`gtlu::Numeric`, which also uses `Numeric::solve_sparse` when built
+against this branch).  cuOpt remains an integration target.
 
 `gtlu::BasisLu` (`<gtlu/basis_lu.hpp>`) has the operations a revised
 simplex method needs from its basis factorisation:
