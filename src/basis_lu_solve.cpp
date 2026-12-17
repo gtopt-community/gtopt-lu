@@ -497,7 +497,7 @@ void BasisLu::ftran_u(SparseVec& v)
   SparseVec& w = m_work_;  // slot space, all zero
   bool done = false;
   if (use_hyper(v.count, m_avg_[stage_u])) {
-    const std::int64_t limit = search_budget(m_uc_list_.size());
+    const std::int64_t limit = search_budget(static_cast<Index>(m_ucd_.size()));
     const auto adj = [this](Index r) -> std::span<const Index>
     {
       const Index s = m_pcol_[r];
@@ -571,8 +571,9 @@ void BasisLu::ftran_u_dense(SparseVec& v, SparseVec& w)
   const double fin = m_opts_.drop_tolerance;
   ++m_stats_.dense_stages;
   ++m_stats_.dense_by_stage[stage_u];
-  m_stats_.sweep_work +=
-      v.count < 0 ? m_order_.size() : m_uc_list_.size() + v.count;
+  m_stats_.sweep_work += v.count < 0
+      ? m_order_.size()
+      : static_cast<Index>(m_ucd_.size()) + v.count;
   Index c = 0;
   if (v.count < 0) {
     // no index list: every pivot, last to first
@@ -614,13 +615,13 @@ void BasisLu::ftran_u_dense(SparseVec& v, SparseVec& w)
   double* va = v.array.data();
   double* wa = w.array.data();
   Index* wi = w.index.data();
-  const Index* order = m_order_.data();
-  const Index* list = m_uc_list_.data();
+  const UcSweep* ucd = m_ucd_.data();
   Index cnt = v.count;
   bool fits = true;
   std::int64_t flops = 0;
-  for (Index t = m_uc_list_.size() - 1; t >= 0; --t) {
-    const Index r = order[list[t]];
+  for (auto t = static_cast<Index>(m_ucd_.size()) - 1; t >= 0; --t) {
+    const UcSweep& e = ucd[t];
+    const Index r = e.row;
     if (r < 0) {
       continue;
     }
@@ -629,15 +630,15 @@ void BasisLu::ftran_u_dense(SparseVec& v, SparseVec& w)
     if (std::abs(zr) <= tol) {
       continue;
     }
-    const Index s = m_pcol_[r];
-    const double xs = zr / m_diag_[r];
+    const Index s = e.slot;
+    const double xs = zr / e.diag;
     const double ax = std::abs(xs);
     if (ax > fin) {  // the final drop, done here
       wa[s] = xs;
       wi[c++] = s;
     }
-    const Index b = m_uc_start_[s];
-    const Index n = m_uc_len_[s];
+    const Index b = e.start;
+    const Index n = e.len;
     flops += n;
     if (fits) {
       fits = basis_lu_axpy_list(va,
@@ -1224,8 +1225,14 @@ void BasisLu::u_compact_cols()
   const Index m = m_m_;
   basis_lu_solve_ensure(m_tmp_idx_, m_uc_end_, m_opts_.storage_headroom);
   basis_lu_solve_ensure(m_tmp_val_, m_uc_end_, m_opts_.storage_headroom);
+  // in pivot order, as finish_factor lays them out
   Index p = 0;
-  for (Index s = 0; s < m; ++s) {
+  for (Index q = 0; q < m_order_.size(); ++q) {
+    const Index r = m_order_[q];
+    if (r < 0) {
+      continue;
+    }
+    const Index s = m_pcol_[r];
     const Index b = m_uc_start_[s];
     const Index len = m_uc_len_[s];
     for (Index t = 0; t < len; ++t) {
@@ -1239,6 +1246,11 @@ void BasisLu::u_compact_cols()
   std::copy_n(m_tmp_idx_.begin(), p, m_uc_idx_.begin());
   std::copy_n(m_tmp_val_.begin(), p, m_uc_val_.begin());
   m_uc_end_ = p;
+  for (UcSweep& e : m_ucd_) {
+    if (e.row >= 0) {
+      e.start = m_uc_start_[e.slot];
+    }
+  }
   m_uwork_ += m + (2 * static_cast<std::int64_t>(p));
 }
 
@@ -1399,6 +1411,11 @@ UpdateStatus BasisLu::update_ft(Index slot, double alpha, double scale)
     }
     m_u_nnz_ -= m_uc_len_[slot];
     m_uc_len_[slot] = 0;
+    if (const Index e = m_ucd_of_slot_[slot]; e >= 0) {
+      m_ucd_[static_cast<std::size_t>(e)].row = -1;  // the old column
+      m_ucd_[static_cast<std::size_t>(e)].len = 0;
+      m_ucd_of_slot_[slot] = -1;
+    }
   }
   // 4. remove row r from the columns that hold it
   {
@@ -1413,6 +1430,9 @@ UpdateStatus BasisLu::update_ft(Index slot, double alpha, double scale)
           m_uc_idx_[cb + q] = m_uc_idx_[cb + cl - 1];
           m_uc_val_[cb + q] = m_uc_val_[cb + cl - 1];
           --cl;
+          if (const Index e = m_ucd_of_slot_[j]; e >= 0) {
+            m_ucd_[static_cast<std::size_t>(e)].len = cl;
+          }
           break;
         }
       }
@@ -1454,7 +1474,14 @@ UpdateStatus BasisLu::update_ft(Index slot, double alpha, double scale)
   m_order_[m_pos_[r]] = -1;
   m_pos_[r] = m_order_.push_back(r);
   if (m_uc_len_[slot] > 0) {
-    m_uc_list_.push_back(m_pos_[r]);
+    m_ucd_of_slot_[slot] = static_cast<Index>(m_ucd_.size());
+    m_ucd_.push_back({
+        .row = r,
+        .slot = slot,
+        .start = m_uc_start_[slot],
+        .len = m_uc_len_[slot],
+        .diag = d_new,
+    });
   }
   // 7. the row eta joins the R file
   if (!m_eta_tmp_idx_.empty()) {

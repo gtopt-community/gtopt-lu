@@ -25,6 +25,23 @@ follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- `BasisLu::refactor` runs the triangular (singleton) phase of a fresh
+  factor first and reuses the old pivot order only for the kernel (no
+  Markowitz search; a slot keeps its old row when that one passes the
+  threshold test, else the active row of fewest entries that does).
+  The old refactor eliminated the whole basis in the old order (no
+  triangular phase) and cost 3-4x a fresh factor on simplex bases;
+  the triangular-first one costs 0.8-1.0x.  The old behaviour stays
+  available with `BasisLuOptions::refactor_triangular = false`.
+- `BasisLu` FTRAN, dense U sweep: one packed entry per pivot with a U
+  column (row, slot, column start / length, pivot) read in one stream,
+  instead of four row- and slot-indexed arrays per pivot; the U columns
+  are laid out (and compacted) in pivot order.  Same arithmetic, bit for
+  bit; about 20 % less time in the dense FTRAN of large radial-network
+  bases (memory bound).
+- `BasisLu::factor`: the singleton phase writes the U rows directly
+  (about 15 % fewer instructions per factor on bases with many
+  logicals).
 - On-demand iterative refinement (`Options::refine_max_iter > 0`):
   - `Numeric::solve_sparse(values, nz, rhs, out_nz)` /
     `solve_sparse_transpose(values, ...)`: the componentwise backward

@@ -383,6 +383,15 @@ public:
       m_work_.resize(pool.rows);
     }
     m_basic_ = basic;
+    if (!m_opts_set_) {
+      // the simplex adapters' settings: the replay's --limit decides the
+      // refactors, the update file may grow to 5 nnz(L + U)
+      gtlu::BasisLuOptions o = m_lu_.options();
+      o.update_limit = 1 << 20;
+      o.update_fill_limit = 5.0;
+      m_lu_.set_options(o);
+      m_opts_set_ = true;
+    }
     const gtlu::CscView a {.n_rows = pool.rows,
                            .n_cols = pool.cols,
                            .col_ptr = pool.p,
@@ -458,6 +467,7 @@ private:
 
   const Csc* m_pool_ {nullptr};
   std::vector<int> m_basic_ {};
+  bool m_opts_set_ {false};
   gtlu::BasisLu m_lu_ {};
   gtlu::SparseVec m_aq_ {};
   gtlu::SparseVec m_ep_ {};

@@ -1036,15 +1036,197 @@ TEST_CASE("BasisLu: refactor on the current order")  // NOLINT
       }
     }
     b.build();
-    const auto fb = lu.stats().refactor_fallbacks;
-    const auto r2 = lu.refactor(b.view());
-    if (r2.has_value()) {
-      CHECK(lu.stats().refactor_fallbacks == fb + 1);
-      CHECK(check_solves(lu, b, 6, rng) <= 1e3 * k_eps);
-    } else {
-      CHECK(r2.error().status == Status::singular);
+    SUBCASE("whole-basis forced order: falls back")
+    {
+      BasisLuOptions o = lu.options();
+      o.refactor_triangular = false;
+      lu.set_options(o);
+      const auto fb = lu.stats().refactor_fallbacks;
+      const auto r2 = lu.refactor(b.view());
+      if (r2.has_value()) {
+        CHECK(lu.stats().refactor_fallbacks == fb + 1);
+        CHECK(check_solves(lu, b, 6, rng) <= 1e3 * k_eps);
+      } else {
+        CHECK(r2.error().status == Status::singular);
+      }
+    }
+    SUBCASE("triangular first: another row of the slot, or a factor")
+    {
+      const auto r2 = lu.refactor(b.view());
+      if (r2.has_value()) {
+        CHECK(check_solves(lu, b, 6, rng) <= 1e3 * k_eps);
+      } else {
+        CHECK(r2.error().status == Status::singular);
+      }
     }
   }
+}
+
+namespace
+{
+
+/// B after `steps` simplex steps from a random LP-like basis, factored
+/// (and updated) by `lu`.
+void walk(BasisLu& lu, Basis& b, Index steps, std::uint32_t seed)
+{
+  REQUIRE(lu.factor(b.view()).has_value());
+  std::mt19937 rng(seed);
+  SparseVec x(b.m);
+  for (Index k = 0; k < steps; ++k) {
+    const UpdateStatus st = simplex_step(lu, b, x, rng);
+    if (st == UpdateStatus::unstable || st == UpdateStatus::refactor_needed) {
+      REQUIRE(lu.factor(b.view()).has_value());
+    }
+  }
+}
+
+}  // namespace
+
+TEST_CASE("BasisLu: refactor runs the triangular phase first")  // NOLINT
+{
+  for (const double logical : {0.2, 0.5, 0.8}) {
+    for (const std::uint32_t seed : {3U, 11U, 29U}) {
+      CAPTURE(logical);
+      CAPTURE(seed);
+      auto b = random_basis(500, logical, 5, seed);
+      BasisLu lu(BasisLuOptions {.update_limit = 1000});
+      walk(lu, b, 80, seed + 1);
+      // the same B factored fresh: the singleton phase is the same, so
+      // the kernel of the refactor has the size of the fresh one
+      BasisLu fresh;
+      REQUIRE(fresh.factor(b.view()).has_value());
+      const auto refactors = lu.stats().refactors;
+      const auto fallbacks = lu.stats().refactor_fallbacks;
+      REQUIRE(lu.refactor(b.view()).has_value());
+      CHECK(lu.stats().refactors == refactors + 1);
+      CHECK(lu.stats().refactor_fallbacks == fallbacks);
+      CHECK(lu.stats().kernel_dim == fresh.stats().kernel_dim);
+      CHECK(lu.updates_since_factor() == 0);
+      CHECK(lu.update_nnz() == 0);
+      // NOLINTNEXTLINE(bugprone-random-generator-seed) reproducible
+      std::mt19937 r2(seed);
+      CHECK(check_solves(lu, b, 8, r2) <= 1e3 * k_eps);
+      // and the two factors solve alike
+      SparseVec v1(b.m);
+      SparseVec v2(b.m);
+      for (Index k = 0; k < 4; ++k) {
+        const auto rhs = random_dense(b.m, 3, r2);
+        load(v1, rhs);
+        load(v2, rhs);
+        lu.ftran(v1);
+        fresh.ftran(v2);
+        for (Index i = 0; i < b.m; ++i) {
+          CHECK(v1.array[i]
+                == doctest::Approx(v2.array[i]).epsilon(1e-9).scale(1.0));
+        }
+      }
+      // Forrest-Tomlin updates on the refactor stay exact
+      SparseVec x(b.m);
+      Index applied = 0;
+      for (Index k = 0; k < 60; ++k) {
+        const UpdateStatus st = simplex_step(lu, b, x, r2);
+        if (st == UpdateStatus::ok) {
+          ++applied;
+        } else {
+          REQUIRE(lu.refactor(b.view()).has_value());
+        }
+        if (k % 10 == 9) {
+          CHECK(check_solves(lu, b, 3, r2) <= 1e5 * k_eps);
+        }
+      }
+      CHECK(applied > 40);
+    }
+  }
+}
+
+TEST_CASE("BasisLu: refactor modes agree on [A | I] bases")  // NOLINT
+{
+  // the refactor of a factor that went through updates, triangular first
+  // and whole-basis forced: both factor the current B; FTRAN and BTRAN
+  // agree with a fresh factor
+  for (const bool triangular : {true, false}) {
+    CAPTURE(triangular);
+    auto b = random_basis(300, 0.6, 4, 41);
+    BasisLu lu(BasisLuOptions {.refactor_triangular = triangular,
+                               .update_limit = 500});
+    walk(lu, b, 50, 43);
+    REQUIRE(lu.refactor(b.view()).has_value());
+    // NOLINTNEXTLINE(bugprone-random-generator-seed) reproducible
+    std::mt19937 r2(5);
+    CHECK(check_solves(lu, b, 8, r2) <= 1e3 * k_eps);
+    // a second refactor in a row (the order of the first one reused)
+    REQUIRE(lu.refactor(b.view()).has_value());
+    CHECK(check_solves(lu, b, 4, r2) <= 1e3 * k_eps);
+  }
+}
+
+TEST_CASE("BasisLu: dense U sweep entries through many updates")  // NOLINT
+{
+  // the packed entries of the FTRAN U dense sweep follow the column
+  // removals, the replaced columns and the compactions of U: a dense-only
+  // and a hypersparse-only factor of one update sequence keep solving
+  // within roundoff; tight storage forces the compactions early
+  auto b = random_basis(300, 0.5, 5, 61);
+  auto bh = b;
+  const BasisLuOptions base {
+      .update_limit = 100000,
+      .update_fill_limit = 1e9,
+      .storage_headroom = 1.0,
+  };
+  BasisLuOptions od = base;
+  od.solve_mode = SolveMode::dense;
+  BasisLuOptions oh = base;
+  oh.solve_mode = SolveMode::hypersparse;
+  BasisLu dense(od);
+  BasisLu hyper(oh);
+  REQUIRE(dense.factor(b.view()).has_value());
+  REQUIRE(hyper.factor(bh.view()).has_value());
+  // NOLINTNEXTLINE(bugprone-random-generator-seed) reproducible
+  std::mt19937 rd(71);
+  // NOLINTNEXTLINE(bugprone-random-generator-seed) reproducible
+  std::mt19937 rh(71);
+  SparseVec xd(b.m);
+  SparseVec xh(b.m);
+  Index applied = 0;
+  for (Index step = 0; step < 400; ++step) {
+    const UpdateStatus sd = simplex_step(dense, b, xd, rd);
+    const UpdateStatus sh = simplex_step(hyper, bh, xh, rh);
+    REQUIRE(sd == sh);
+    if (sd != UpdateStatus::ok) {
+      REQUIRE(dense.factor(b.view()).has_value());
+      REQUIRE(hyper.factor(bh.view()).has_value());
+    } else {
+      ++applied;
+    }
+    if (step % 25 == 24) {
+      // NOLINTNEXTLINE(bugprone-random-generator-seed) reproducible
+      std::mt19937 c1(static_cast<std::uint32_t>(step));
+      // NOLINTNEXTLINE(bugprone-random-generator-seed) reproducible
+      std::mt19937 c2(static_cast<std::uint32_t>(step));
+      // 400 random updates without a refactor lose some digits; a
+      // stale entry would lose them all
+      CHECK(check_solves(dense, b, 3, c1) <= 1e7 * k_eps);
+      CHECK(check_solves(hyper, bh, 3, c2) <= 1e7 * k_eps);
+      // and the dense sweep of one factor solves as its hypersparse one
+      const auto rhs = random_dense(b.m, 4, c1);
+      load(xd, rhs);
+      load(xh, rhs);
+      dense.ftran(xd);
+      dense.set_options(oh);
+      dense.ftran(xh);
+      dense.set_options(od);
+      double xmax = 0.0;
+      double dmax = 0.0;
+      for (Index i = 0; i < b.m; ++i) {
+        xmax = std::max(xmax, std::abs(xh.array[i]));
+        dmax = std::max(dmax, std::abs(xd.array[i] - xh.array[i]));
+      }
+      CHECK(dmax <= 1e-8 * std::max(xmax, 1.0));
+    }
+  }
+  CHECK(applied > 300);
+  CHECK(dense.stats().dense_by_stage[1] > 0);
+  CHECK(hyper.stats().hyper_stages > 0);
 }
 
 TEST_CASE("BasisLu: singular bases")  // NOLINT

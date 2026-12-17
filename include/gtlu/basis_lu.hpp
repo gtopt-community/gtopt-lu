@@ -35,9 +35,13 @@
  *   (PFI, eta columns of B^-1 a_q; Dantzig and Orchard-Hays) is kept as
  *   the simpler baseline (`UpdateMethod::product_form`).
  * - `refactor`: a new factor that reuses the current pivot sequence
- *   (rows and slots, the update moves included) instead of searching:
- *   the cheap refactor when B changed in a few columns; it falls back to
- *   `factor` when a reused pivot fails the threshold test.
+ *   (rows and slots, the update moves included) instead of searching.
+ *   By default (`refactor_triangular`) the singleton phase runs as in
+ *   `factor` and only the kernel follows the old order (its slots in the
+ *   old order, each with its old row when that one passes the threshold
+ *   test, else the active row of fewest entries that does): no
+ *   Markowitz search.  It falls back to `factor` when a slot has no
+ *   acceptable pivot.
  *
  * Written from the literature only:
  *  [1] H. M. Markowitz, The elimination form of the inverse and its
@@ -175,6 +179,12 @@ struct BasisLuOptions
   double pivot_threshold {0.1};
   /// Absolute floor of an acceptable pivot (factor and update).
   double pivot_tolerance {1e-11};
+  /// `refactor`: true runs the triangular (singleton) phase of a fresh
+  /// factor first and reuses the old pivot order only for the kernel
+  /// (its slots in the old order, each with its old row when that one
+  /// passes the threshold test); false eliminates the whole basis in the
+  /// old order (no triangular phase), the original refactor.
+  bool refactor_triangular {true};
   /// Markowitz search: rows / columns examined after the first
   /// acceptable pivot (Zlatev's limited search); >= 1.
   Index search_limit {4};
@@ -409,6 +419,8 @@ private:
   void gather(const CscView& a, std::span<const Index> basic, bool square);
   [[nodiscard]] Expected<> factor_gathered();
   [[nodiscard]] bool refactor_gathered();
+  void factor_begin();
+  [[nodiscard]] bool guided_refactor();
   void triangular_phase();
   [[nodiscard]] bool kernel_phase();
   [[nodiscard]] bool forced_elimination();
@@ -521,6 +533,7 @@ private:
   IndexVector<Index> m_parked_list_ {};
   IndexVector<Index> m_rcount_ {}, m_ccount_ {};
   IndexVector<Index> m_br_start_ {}, m_br_idx_ {};  ///< B by row (slots)
+  bool m_br_ready_ {false};  ///< B by row built (else row counts)
   IndexVector<double> m_br_val_ {};
   IndexVector<Index> m_queue_ {};
   IndexVector<Index> m_kc_start_ {}, m_kc_len_ {}, m_kc_cap_ {};
@@ -549,7 +562,22 @@ private:
   // m_order_, ascending) whose U column / U row is not empty, and the
   // rows with a nonempty L row in factor order; supersets, kept by the
   // updates (the row list is rebuilt when a row gains its first entry)
-  IndexVector<Index> m_uc_list_ {};
+  /// The FTRAN U dense sweep, one entry per pivot with a nonempty U
+  /// column in pivot order (its row, slot, column storage and pivot), so
+  /// that the sweep reads them in one stream instead of gathering four
+  /// row- and slot-indexed arrays per pivot; a dead entry (row −1) is
+  /// the old column of a slot an update replaced.  Kept by the updates
+  /// (column lengths, compaction) as m_uc_start_ / m_uc_len_.
+  struct UcSweep
+  {
+    Index row;
+    Index slot;
+    Index start;
+    Index len;
+    double diag;
+  };
+  std::vector<UcSweep> m_ucd_ {};
+  IndexVector<Index> m_ucd_of_slot_ {};  ///< entry of a slot, −1 none
   IndexVector<Index> m_ur_list_ {};
   IndexVector<Index> m_lr_list_ {};
 

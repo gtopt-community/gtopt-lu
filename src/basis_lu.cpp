@@ -248,6 +248,7 @@ void BasisLu::gather(const CscView& a,
   }
   m_b_start_[m] = q;
   m_b_max_ = bmax;
+  m_br_ready_ = false;  // m_br_start_ holds the row counts
 }
 
 // ------------------------------------------------------------------ factor
@@ -376,10 +377,11 @@ void BasisLu::record_u(Index slot, double u)
   ++m_uc_len_[slot];
 }
 
-Expected<> BasisLu::factor_gathered()
+/// The state every factor starts from (pivots, L, U, counts cleared)
+/// and B by row.
+void BasisLu::factor_begin()
 {
   const Index m = m_m_;
-  ++m_stats_.factors;
   m_fwork_ = 0;
   m_fwork_mk_ = 0;
   m_factored_ = false;
@@ -419,6 +421,9 @@ Expected<> BasisLu::factor_gathered()
 
   // the per-row / per-slot state that must start cleared, in one pass;
   // B by row: running ends of the row counts gather left at each row
+  // (B by row once per gather: a refactor that falls back to a factor
+  // starts again from the same B)
+  const bool by_row = !m_br_ready_;
   Index end = 0;
   for (Index k = 0; k < m; ++k) {
     m_l_of_row_[k] = -1;
@@ -427,8 +432,13 @@ Expected<> BasisLu::factor_gathered()
     m_row_done_[k] = 0;
     m_col_done_[k] = 0;
     m_ccount_[k] = m_b_start_[k + 1] - m_b_start_[k];
-    end += m_br_start_[k];
-    m_br_start_[k] = end;
+    if (by_row) {
+      end += m_br_start_[k];
+      m_br_start_[k] = end;
+    }
+  }
+  if (!by_row) {
+    return;
   }
   const Index nnz = m_b_start_[m];
   m_br_start_[m] = nnz;
@@ -443,7 +453,14 @@ Expected<> BasisLu::factor_gathered()
       m_br_val_[at] = m_b_val_[q];
     }
   }
+  m_br_ready_ = true;
+}
 
+Expected<> BasisLu::factor_gathered()
+{
+  const Index m = m_m_;
+  ++m_stats_.factors;
+  factor_begin();
   triangular_phase();
   if (!kernel_phase()) {
     // unpivoted rows / slots: B is singular
@@ -546,16 +563,29 @@ void BasisLu::triangular_phase()
     record_pivot(i, j, v);
     m_row_done_[i] = 1;
     m_col_done_[j] = 1;
+    // the active part of row i is its U row (record_u inlined: the room
+    // for every entry of B was made by factor_gathered)
+    Index* ur_idx = m_ur_idx_.data();
+    double* ur_val = m_ur_val_.data();
+    Index end = m_ur_end_;
     for (Index q = m_br_start_[i]; q < m_br_start_[i + 1]; ++q) {
       const Index c = m_br_idx_[q];
       if (m_col_done_[c] != 0) {
         continue;
       }
-      record_u(c, m_br_val_[q]);
+      const double u = m_br_val_[q];
+      if (u != 0.0) {
+        ur_idx[end] = c;
+        ur_val[end] = u;
+        ++end;
+        ++m_uc_len_[c];
+      }
       if (--m_ccount_[c] == 1) {
         m_queue_[qn++] = c;
       }
     }
+    m_ur_len_[i] = end - m_ur_end_;
+    m_ur_end_ = end;
   }
   // active row counts, and the row singletons: one entry in the active
   // columns, multipliers but no fill; the threshold test keeps the
@@ -1143,6 +1173,74 @@ bool BasisLu::forced_elimination()
   return true;
 }
 
+bool BasisLu::guided_refactor()
+{
+  // the triangular phase as a fresh factor (cheap, and it finds the
+  // singletons of the new basis, wherever the old order had them)
+  factor_begin();
+  triangular_phase();
+  const Index m = m_m_;
+  Index nk = 0;
+  for (Index j = 0; j < m; ++j) {
+    nk += m_col_done_[j] == 0 ? 1 : 0;
+  }
+  m_stats_.kernel_dim = nk;
+  if (nk == 0) {
+    return true;
+  }
+  // the kernel in the old order of its slots, no Markowitz search: each
+  // slot keeps its old pivot row when that row is active and its entry
+  // passes the threshold test, else the active row of fewest entries
+  // among those that pass (largest |a| on a tie)
+  kernel_load(/*all=*/false);
+  m_bk_head_c_.clear();  // no count buckets: kernel_eliminate skips them
+  const double u = m_opts_.pivot_threshold;
+  const double tol = m_opts_.pivot_tolerance;
+  for (Index t = 0; t < m; ++t) {
+    const Index s = m_seq_slot_[t];
+    if (m_col_done_[s] != 0) {
+      continue;
+    }
+    const double cmax = kernel_col_max(s);
+    const double floor = std::max(tol, u * cmax);
+    Index pr = -1;
+    {
+      const Index r = m_seq_row_[t];
+      if (m_row_done_[r] == 0) {
+        const Index q = kernel_find(s, r);
+        if (q >= 0 && std::abs(m_kc_val_[q]) > tol
+            && std::abs(m_kc_val_[q]) >= floor)
+        {
+          pr = r;
+        }
+      }
+    }
+    if (pr < 0) {
+      Index best_len = std::numeric_limits<Index>::max();
+      double best_abs = 0.0;
+      const Index b = m_kc_start_[s];
+      for (Index e = 0; e < m_kc_len_[s]; ++e) {
+        const Index k = m_kc_idx_[b + e];
+        const double a = std::abs(m_kc_val_[b + e]);
+        if (!(a > tol) || a < floor) {
+          continue;
+        }
+        const Index len = m_kr_len_[k];
+        if (len < best_len || (len == best_len && a > best_abs)) {
+          best_len = len;
+          best_abs = a;
+          pr = k;
+        }
+      }
+      m_fwork_ += m_kc_len_[s];
+    }
+    if (pr < 0 || !kernel_eliminate(pr, s)) {
+      return false;  // no acceptable pivot left: a fresh factor decides
+    }
+  }
+  return true;
+}
+
 bool BasisLu::refactor_gathered()
 {
   const Index m = m_m_;
@@ -1161,6 +1259,14 @@ bool BasisLu::refactor_gathered()
     return false;
   }
   ++m_stats_.refactors;
+  if (m_opts_.refactor_triangular) {
+    if (!guided_refactor()) {
+      --m_stats_.refactors;
+      return false;
+    }
+    finish_factor();
+    return true;
+  }
   m_fwork_ = 0;
   m_fwork_mk_ = 0;
   m_factored_ = false;
@@ -1209,9 +1315,19 @@ void BasisLu::finish_factor()
   // column, from the rows (the column counts were kept by record_u)
   basis_lu_size(m_uc_start_, m);
   basis_lu_size(m_uc_cap_, m);
+  // the columns laid out in pivot order, the order of the dense sweeps
+  // (last to first): their reads of U stream through memory instead of
+  // jumping by slot
   Index p = 0;
   for (Index k = 0; k < m; ++k) {
     m_ur_cap_[k] = m_ur_len_[k];
+  }
+  for (Index q = 0; q < m_order_.size(); ++q) {
+    const Index r = m_order_[q];
+    if (r < 0) {
+      continue;
+    }
+    const Index k = m_pcol_[r];
     m_uc_start_[k] = p;
     m_uc_cap_[k] = m_uc_len_[k];
     p += m_uc_len_[k];
@@ -1265,7 +1381,8 @@ void BasisLu::finish_factor()
     }
   }
   // the pivots with work for the dense sweeps
-  m_uc_list_.clear();
+  m_ucd_.clear();
+  basis_lu_assign(m_ucd_of_slot_, m, Index {-1});
   m_ur_list_.clear();
   m_lr_list_.clear();
   for (Index q = 0; q < m_order_.size(); ++q) {
@@ -1273,8 +1390,16 @@ void BasisLu::finish_factor()
     if (r < 0) {
       continue;
     }
-    if (m_uc_len_[m_pcol_[r]] > 0) {
-      m_uc_list_.push_back(q);
+    const Index s = m_pcol_[r];
+    if (m_uc_len_[s] > 0) {
+      m_ucd_of_slot_[s] = static_cast<Index>(m_ucd_.size());
+      m_ucd_.push_back({
+          .row = r,
+          .slot = s,
+          .start = m_uc_start_[s],
+          .len = m_uc_len_[s],
+          .diag = m_diag_[r],
+      });
     }
     if (m_ur_len_[r] > 0) {
       m_ur_list_.push_back(q);
@@ -1284,7 +1409,10 @@ void BasisLu::finish_factor()
     }
   }
   m_ur_list_dirty_ = false;
-  m_stats_.work_u_cols = m_uc_list_.size();
+  // the updates append one entry each: room for them, kept over factors
+  m_ucd_.reserve(m_ucd_.size()
+                 + static_cast<std::size_t>(std::min(m_opts_.update_limit, m)));
+  m_stats_.work_u_cols = static_cast<Index>(m_ucd_.size());
   m_stats_.work_u_rows = m_ur_list_.size();
   m_stats_.work_l_rows = m_lr_list_.size();
   // update file empty; its room follows the longest file so far
@@ -1398,6 +1526,8 @@ std::size_t BasisLu::memory_bytes() const noexcept
   add(m_uc_cap_);
   add(m_uc_idx_);
   add(m_uc_val_);
+  add(m_ucd_);
+  add(m_ucd_of_slot_);
   add(m_ur_start_);
   add(m_ur_len_);
   add(m_ur_cap_);
