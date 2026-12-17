@@ -803,11 +803,13 @@ struct NumericStats
   std::int64_t hyper_solves {0};
   std::int64_t hyper_reach_nodes {0};
   std::int64_t hyper_dense_fallbacks {0};
-  /// Refined solves (`Options::refine_max_iter` > 0) that skipped the
-  /// full residual matvec and correction because the builtin factor is
-  /// healthy (growth in [0, 10], last_pivot_ratio >= 1e-6, no perturbed
-  /// pivots) and a stratified row / column sample of the backward error
-  /// already met refine_tol / 4.
+  /// Refined solves (`Options::refine_max_iter` > 0) that needed no
+  /// correction step: either their exact backward error (computed on
+  /// the touched rows only in `solve_sparse(values, ...)`) was already
+  /// <= refine_tol, or (dense solve with n <= 64 on a healthy builtin
+  /// factor: growth in [0, 10], last_pivot_ratio >= 1e-6, no perturbed
+  /// pivots) reading every row once gave berr <= refine_tol / 4 and
+  /// skipped the refinement loop.
   std::int64_t skipped_refinements {0};
 };
 
@@ -852,7 +854,11 @@ public:
   /// the same pattern, whose solution the stale factors then approach).
   /// Off (`refine_max_iter` 0): `solve(rhs)` bit for bit, `values` only
   /// checked for its size.  On: allocates its workspace (4 vectors of n)
-  /// on the first call only; berr and the steps go to `stats()`.
+  /// on the first call only; berr and the steps go to `stats()`.  For
+  /// n <= 64 on a healthy builtin factor (growth in [0, 10],
+  /// last_pivot_ratio >= 1e-6, no perturbed pivots), a single pass over
+  /// all rows showing berr <= refine_tol / 4 returns without entering
+  /// the refinement loop.
   [[nodiscard]] Expected<> solve(std::span<const double> values,
                                  std::span<double> rhs);
   /// A^T x = rhs with the same refinement (residual b − A^T x, berr with
@@ -864,16 +870,17 @@ public:
   /// scaled).  `nz` lists the positions of `rhs` that may be nonzero
   /// (each in [0, n), at most once; every other entry of `rhs` must be
   /// 0).  On the builtin backend, a sparse right-hand side (nz.size() <=
-  /// n / 8) is solved by a Gilbert–Peierls reach on L and U (in pivot
-  /// order, so every stage visits only the reachable rows, in the same
-  /// arithmetic order as the dense sweep: the nonzero entries are bit
-  /// for bit those of `solve`).  When `out_nz` is non-empty it must have
-  /// size >= n and receives the nonzero positions of the solution in
-  /// [0, count); it may alias `nz`.  Finiteness (NaN / Inf) is checked on
-  /// the `nz` entries before touching `rhs` (refused as `invalid_value`,
-  /// `rhs` unchanged) and on the solution entries (`failed` on
-  /// overflow).  Other backends return `unavailable`.  Counted in
-  /// `NumericStats::solves` and `hyper_solves`.
+  /// n / 8) is solved by a reach on the transposed L / U graphs (FTRAN)
+  /// or the row graphs of U / L (BTRAN), then sweeps only the reached
+  /// rows in ascending / descending index order: every nonzero entry is
+  /// bit for bit identical to `solve` (exact zeros are +0.0).  When
+  /// `out_nz` is non-empty it must have size >= n and receives the
+  /// ascending nonzero positions of the solution in [0, count); it may
+  /// alias `nz`.  Finiteness (NaN / Inf) is checked on the `nz` entries
+  /// before touching `rhs` (refused as `invalid_value`, `rhs` unchanged)
+  /// and on the solution entries (`failed` on overflow).  Other backends
+  /// return `unavailable`.  Counted in `NumericStats::solves` and
+  /// `hyper_solves`.
   [[nodiscard]] Expected<Index> solve_sparse(std::span<const Index> nz,
                                              std::span<double> rhs,
                                              std::span<Index> out_nz = {});
@@ -885,8 +892,10 @@ public:
       std::span<Index> out_nz = {});
   /// `solve_sparse` with the iterative refinement of
   /// `Options::refine_max_iter` against A = `values` (off: `solve_sparse`
-  /// directly; healthy factors with a sampled berr <= refine_tol / 4
-  /// skip the full residual and correction).
+  /// directly).  The componentwise backward error is accumulated exactly
+  /// on only the rows touched by `nz` and the nonzero columns of `x`
+  /// (all other rows have r_i = den_i = 0), so no O(n) or O(nnz) matvec
+  /// runs unless a correction with berr > refine_tol is needed.
   [[nodiscard]] Expected<Index> solve_sparse(std::span<const double> values,
                                              std::span<const Index> nz,
                                              std::span<double> rhs,

@@ -343,6 +343,10 @@ struct BuiltinNumeric
   IndexVector<std::uint32_t> hs_mark {};
   IndexVector<Index> hs_seeds {}, hs_stack {}, hs_iter {}, hs_topo {},
       hs_qinv {};
+  /// Transposed sparsity graphs of L and U, built after each scalar
+  /// factor / refactor for the reach searches of `solve_sparse` FTRAN:
+  /// column j of L lists rows i > j; column j of U lists rows i < j.
+  IndexVector<Index> lt_ptr {}, lt_col {}, ut_ptr {}, ut_col {};
   std::uint32_t hs_stamp {0};
 };
 
@@ -1027,6 +1031,9 @@ Status run_scalar(const detail::BuiltinRows& rows,
 }
 
 /// The threshold factor (Pivoting::threshold, or the fallback of the
+void build_transposed_factors(const detail::BuiltinRows& rows,
+                              BuiltinNumeric& f) noexcept;
+
 /// static order): `f.threshold` is set, `tf_valid` on success.
 Status threshold_factor_of(const BuiltinSymbolic& s,
                            BuiltinNumeric& f,
@@ -1097,7 +1104,56 @@ Status threshold_factor_of(const BuiltinSymbolic& s,
   }
   f.tf_valid = true;
   f.pivot_ratio = pivot_ratio_of(f.d);
+  build_transposed_factors(f.rows, f);
   return Status::ok;
+}
+
+/// Transposed sparsity graphs of L and U for the reach searches of
+/// `solve_sparse` FTRAN: a nonzero w_j in L w = y can only feed rows
+/// i > j with L(i, j) != 0 (column j of L), and a nonzero z_j in
+/// (D + U) z = w can only feed rows i < j with U(i, j) != 0 (column j
+/// of U).  Uses `f.hs_iter` as the column cursors.
+void build_transposed_factors(const detail::BuiltinRows& rows,
+                              BuiltinNumeric& f) noexcept
+{
+  if (f.hs_x.empty()) {
+    return;
+  }
+  const Index n = rows.l_ptr.size() - 1;
+  const Index* lp = rows.l_ptr.data();
+  const Index* lc = rows.l_col.data();
+  const Index* up = rows.u_ptr.data();
+  const Index* uc = rows.u_col.data();
+  f.lt_ptr.assign(n + 1, 0);
+  f.ut_ptr.assign(n + 1, 0);
+  f.lt_col.resize(lp[n]);
+  f.ut_col.resize(up[n]);
+  for (Index i = 0; i < n; ++i) {
+    for (Index p = lp[i]; p < lp[i + 1]; ++p) {
+      ++f.lt_ptr[lc[p] + 1];
+    }
+    for (Index q = up[i]; q < up[i + 1]; ++q) {
+      ++f.ut_ptr[uc[q] + 1];
+    }
+  }
+  for (Index j = 0; j < n; ++j) {
+    f.lt_ptr[j + 1] += f.lt_ptr[j];
+    f.ut_ptr[j + 1] += f.ut_ptr[j];
+    f.hs_iter[j] = f.lt_ptr[j];
+  }
+  for (Index i = 0; i < n; ++i) {
+    for (Index p = lp[i]; p < lp[i + 1]; ++p) {
+      f.lt_col[f.hs_iter[lc[p]]++] = i;
+    }
+  }
+  for (Index j = 0; j < n; ++j) {
+    f.hs_iter[j] = f.ut_ptr[j];
+  }
+  for (Index i = 0; i < n; ++i) {
+    for (Index q = up[i]; q < up[i + 1]; ++q) {
+      f.ut_col[f.hs_iter[uc[q]]++] = i;
+    }
+  }
 }
 
 /// A static-order failure that the threshold fallback may repair: a
@@ -1163,6 +1219,9 @@ Status builtin_factor(const void* sp,
     }
     if (st == Status::ok) {
       f.pivot_ratio = pivot_ratio_of(f.d);
+      if (f.nblocks == 0) {
+        build_transposed_factors(s, f);
+      }
       return st;
     }
     if (!s.fallback || !repairable(st)) {
@@ -1207,6 +1266,7 @@ Status builtin_refactor(const void* sp,
     return st;
   }
   f.pivot_ratio = pivot_ratio_of(f.d);
+  build_transposed_factors(f.rows, f);
   return Status::ok;
 }
 
@@ -1381,53 +1441,45 @@ std::uint32_t next_hs_stamp(BuiltinNumeric& f) noexcept
   return f.hs_stamp;
 }
 
-/// Iterative depth-first reach on the row graph `ptr[u]..ptr[u+1]` ->
-/// `col`, seeded by `seeds`.  Nodes are appended to `topo` as they
-/// finish: along every edge u -> v, v finishes before u.  Hence `topo`
-/// visits dependencies first for L (edges i -> j < i), and `topo`
-/// reversed visits dependents first for U (edges i -> j > i).  Returns
-/// the node count, or -1 when the stack exceeds `budget`.
-Index reach_dfs(std::span<const Index> seeds,
-                const Index* ptr,
-                const Index* col,
-                std::uint32_t* mark,
-                const std::uint32_t stamp,
-                Index* stack,
-                Index* iter,
-                Index* topo,
-                const Index budget) noexcept
+/// Reachable set of the graph `ptr[u]..ptr[u+1]` -> `col` from `seeds`,
+/// sorted in ascending order so each stage sweeps its rows in the exact
+/// index order of the dense kernels (bit-for-bit identical arithmetic).
+/// Returns the node count, or -1 when the reach exceeds `budget`.
+Index reach_sorted(std::span<const Index> seeds,
+                   const Index* ptr,
+                   const Index* col,
+                   std::uint32_t* mark,
+                   const std::uint32_t stamp,
+                   Index* stack,
+                   Index* out,
+                   const Index budget) noexcept
 {
   Index sp = 0;
-  Index nt = 0;
+  Index n_out = 0;
   for (const Index s : seeds) {
     if (mark[s] == stamp) {
       continue;
     }
     mark[s] = stamp;
-    stack[sp] = s;
-    iter[sp] = ptr[s];
-    ++sp;
+    out[n_out++] = s;
+    stack[sp++] = s;
     while (sp > 0) {
-      const Index u = stack[sp - 1];
-      Index& p = iter[sp - 1];
-      if (p < ptr[u + 1]) {
-        const Index v = col[p++];
+      const Index u = stack[--sp];
+      for (Index p = ptr[u]; p < ptr[u + 1]; ++p) {
+        const Index v = col[p];
         if (mark[v] != stamp) {
           mark[v] = stamp;
-          stack[sp] = v;
-          iter[sp] = ptr[v];
-          ++sp;
-          if (sp > budget) {
+          out[n_out++] = v;
+          stack[sp++] = v;
+          if (n_out > budget || sp > budget) {
             return -1;
           }
         }
-      } else {
-        topo[nt++] = u;
-        --sp;
       }
     }
   }
-  return nt;
+  std::sort(out, out + n_out);
+  return n_out;
 }
 
 /// Sparse-right-hand-side solve on the builtin factors: Gilbert–Peierls
@@ -1519,18 +1571,18 @@ Status builtin_solve_sparse(const BuiltinSymbolic& s,
     };
 
     const Index budget = std::max<Index>(64, n / 4);
-    // Stage 1: L (FTRAN) or U^T (BTRAN)
-    const Index nt1 = reach_dfs(
+    // Stage 1: L (FTRAN, reach on L^T) or U^T (BTRAN, reach on U rows)
+    const Index nt1 = reach_sorted(
         {f.hs_seeds.data(), static_cast<std::size_t>(n_seeds)},
-        transpose ? u_ptr : l_ptr,
-        transpose ? u_col : l_col,
+        transpose ? u_ptr : f.lt_ptr.data(),
+        transpose ? u_col : f.lt_col.data(),
         f.hs_mark.data(),
         next_hs_stamp(f),
         f.hs_stack.data(),
-        f.hs_iter.data(),
         f.hs_topo.data(),
         budget);
     if (nt1 < 0) {
+      used_hyper = false;
       if (transpose) {
         solve_rows_transpose(rows, n, f, x);
       } else {
@@ -1553,7 +1605,7 @@ Status builtin_solve_sparse(const BuiltinSymbolic& s,
         }
       }
     } else {
-      for (Index t = nt1; t-- > 0;) {
+      for (Index t = 0; t < nt1; ++t) {
         const Index i = f.hs_topo[t];
         const double wi = x[i] / d[i];
         x[i] = wi;
@@ -1566,18 +1618,18 @@ Status builtin_solve_sparse(const BuiltinSymbolic& s,
       }
     }
 
-    // Stage 2: U (FTRAN) or L^T (BTRAN)
-    const Index nt2 = reach_dfs(
+    // Stage 2: U (FTRAN, reach on U^T) or L^T (BTRAN, reach on L rows)
+    const Index nt2 = reach_sorted(
         {f.hs_seeds.data(), static_cast<std::size_t>(n_mid)},
-        transpose ? l_ptr : u_ptr,
-        transpose ? l_col : u_col,
+        transpose ? l_ptr : f.ut_ptr.data(),
+        transpose ? l_col : f.ut_col.data(),
         f.hs_mark.data(),
         next_hs_stamp(f),
         f.hs_stack.data(),
-        f.hs_iter.data(),
         f.hs_topo.data(),
         budget);
     if (nt2 < 0) {
+      used_hyper = false;
       if (transpose) {
         for (Index i = n; i-- > 0;) {
           const double xi = x[i];
@@ -1600,7 +1652,7 @@ Status builtin_solve_sparse(const BuiltinSymbolic& s,
     }
     reach_nodes += nt2;
     if (!transpose) {
-      for (Index t = 0; t < nt2; ++t) {
+      for (Index t = nt2; t-- > 0;) {
         const Index i = f.hs_topo[t];
         double acc = x[i];
         for (Index q2 = u_ptr[i]; q2 < u_ptr[i + 1]; ++q2) {
@@ -1642,15 +1694,17 @@ Status builtin_solve_sparse(const BuiltinSymbolic& s,
 
   // Dense path (block factors, small n, or a dense right-hand side):
   // rhs already holds zeros outside nz.
+  bool finite = true;
   for (Index i = 0; i < n; ++i) {
     if (b[i] != 0.0) {
       if (out_nz != nullptr) {
         out_nz[out_count] = i;
       }
       ++out_count;
+      finite = finite && std::isfinite(b[i]);
     }
   }
-  return Status::ok;
+  return finite ? Status::ok : Status::failed;
 }
 
 void builtin_free_numeric(void* np) noexcept
@@ -1679,7 +1733,8 @@ std::size_t builtin_numeric_bytes(const void* np) noexcept
             + f.rows.u_col.capacity() + f.hs_seeds.capacity()
             + f.hs_stack.capacity() + f.hs_iter.capacity()
             + f.hs_topo.capacity() + f.hs_qinv.capacity()
-            + f.hs_mark.capacity()))
+            + f.hs_mark.capacity() + f.lt_ptr.capacity() + f.lt_col.capacity()
+            + f.ut_ptr.capacity() + f.ut_col.capacity()))
       + f.blk.capacity() + detail::parallel_rows_bytes(f.par.get())
       + (f.block ? detail::block_numeric_bytes(*f.block) : 0);
 }
@@ -3170,20 +3225,20 @@ double residual_berr(const Pattern& p,
       && f->growth <= 10.0 && f->pivot_ratio >= 1e-6;
 }
 
-/// Backward error on a stratified sample of at most 32 rows (A x = b,
-/// read from the CSR of the builtin scalar factors) or columns (A^T x =
-/// b, read from the CSC pattern), with the caller's values.  For n <= 32
-/// every row / column is sampled, so the result is the exact berr.
-double sampled_residual_berr(const BuiltinSymbolic& s,
-                             const BuiltinNumeric& f,
-                             const Pattern& p,
-                             const double* v,
-                             const double* x,
-                             const double* b,
-                             const bool transpose) noexcept
+/// Backward error on every row (A x = b, read from the CSR of the
+/// builtin scalar factors) or column (A^T x = b, read from the CSC
+/// pattern) when n <= 64, so the result is the exact berr.  Used only
+/// for small dense right-hand sides where sampling all of them is cheap.
+double full_small_residual_berr(const BuiltinSymbolic& s,
+                                const BuiltinNumeric& f,
+                                const Pattern& p,
+                                const double* v,
+                                const double* x,
+                                const double* b,
+                                const bool transpose) noexcept
 {
   const Index n = p.n;
-  const Index ns = std::min<Index>(n, 32);
+  const Index ns = std::min<Index>(n, 64);
   double berr = 0.0;
   if (transpose) {
     const Index* cp = p.col_ptr.data();
@@ -3242,6 +3297,90 @@ double sampled_residual_berr(const BuiltinSymbolic& s,
   }
   return berr;
 }
+
+/// Exact componentwise backward error of a sparse solution `x` (whose
+/// nonzeros are the ascending list `x_nz`, all other entries of `x`
+/// being 0) against `b` (nonzero only on `b_nz`), accumulated only on
+/// the rows touched by `b` and `op(A) x` in the same index order as
+/// `residual_berr` (rows outside the touched set have r_i = den_i = 0).
+/// `r` and `den` must be all zero on entry and are left all zero.
+double sparse_residual_berr(const BuiltinSymbolic& s,
+                            const BuiltinNumeric& f,
+                            const Pattern& p,
+                            const double* v,
+                            const double* x,
+                            std::span<const Index> x_nz,
+                            const double* b,
+                            std::span<const Index> b_nz,
+                            double* r,
+                            double* den,
+                            std::uint32_t* mark,
+                            const std::uint32_t stamp,
+                            Index* touched,
+                            const bool transpose) noexcept
+{
+  Index nt = 0;
+  auto touch = [&](Index i) noexcept {
+    if (mark[i] != stamp) {
+      mark[i] = stamp;
+      touched[nt++] = i;
+    }
+  };
+  for (const Index i : b_nz) {
+    r[i] = b[i];
+    den[i] = std::abs(b[i]);
+    touch(i);
+  }
+  if (!transpose) {
+    const Index* cp = p.col_ptr.data();
+    const Index* ri = p.row_idx.data();
+    for (const Index j : x_nz) {
+      const double xj = x[j];
+      const double axj = std::abs(xj);
+      for (Index q = cp[j]; q < cp[j + 1]; ++q) {
+        const Index i = ri[q];
+        r[i] -= v[q] * xj;
+        den[i] += std::abs(v[q]) * axj;
+        touch(i);
+      }
+    }
+  } else {
+    const auto& rows =
+        f.threshold ? f.rows : static_cast<const detail::BuiltinRows&>(s);
+    const Index* ap = rows.a_ptr.data();
+    const Index* ac = rows.a_col.data();
+    const Index* apos = rows.a_pos.data();
+    for (const Index i : x_nz) {
+      const double xi = x[i];
+      const double axi = std::abs(xi);
+      for (Index e = ap[i]; e < ap[i + 1]; ++e) {
+        const Index j = ac[e];
+        const double a = v[apos[e]];
+        r[j] -= a * xi;
+        den[j] += std::abs(a) * axi;
+        touch(j);
+      }
+    }
+  }
+  constexpr double inf = std::numeric_limits<double>::infinity();
+  double berr = 0.0;
+  for (Index t = 0; t < nt; ++t) {
+    const Index i = touched[t];
+    const double ri = std::abs(r[i]);
+    const double di = den[i];
+    r[i] = 0.0;
+    den[i] = 0.0;
+    if (ri == 0.0 && di == 0.0) {
+      continue;
+    }
+    const double c = ri / di;
+    if (!std::isfinite(c)) {
+      return inf;
+    }
+    berr = std::max(berr, c);
+  }
+  return berr;
+}
 }  // namespace
 
 Expected<Index> Numeric::sparse_solve_impl(std::span<const Index> nz,
@@ -3289,6 +3428,12 @@ Expected<Index> Numeric::sparse_solve_impl(std::span<const Index> nz,
     m_stats_.solve_seconds += since(t0);
   }
   if (st != Status::ok) {
+    if (st == Status::failed) {
+      return std::unexpected(Error {
+          .status = Status::failed,
+          .message = "sparse LU: the solution is not finite (overflow)",
+      });
+    }
     return std::unexpected(
         make_error(sym.backend(), st, -1, status_text(st)));
   }
@@ -3363,52 +3508,74 @@ Expected<Index> Numeric::refined_sparse_solve(std::span<const double> values,
     m_ref_den_.assign(n, 0.0);
     m_ref_x_.assign(n, 0.0);
   }
+  auto* bn = builtin_numeric(sym, m_handle_.get());
+  if (n < 64 || bn == nullptr || bn->hs_seeds.size() < sym.pattern().n) {
+    auto r = refined_solve(values, rhs, transpose);
+    if (!r) {
+      return std::unexpected(std::move(r.error()));
+    }
+    Index count = 0;
+    for (std::size_t i = 0; i < n; ++i) {
+      if (rhs[i] != 0.0) {
+        if (!out_nz.empty()) {
+          out_nz[count] = static_cast<Index>(i);
+        }
+        ++count;
+      }
+    }
+    return count;
+  }
+  // Pass a buffer for the solution's support when the caller did not
+  // ask for it: the exact sparse residual reads only those columns.
+  const std::span<Index> support =
+      out_nz.empty() ? std::span<Index>(bn->hs_seeds.data(), n)
+                     : out_nz;
   std::ranges::copy(rhs, m_ref_b_.begin());
-  auto first = sparse_solve_impl(nz, rhs, out_nz, transpose);
+  auto first = sparse_solve_impl(nz, rhs, support, transpose);
   if (!first) {
     return first;
   }
   Index count = *first;
   const auto& p = sym.pattern();
   const double tol = sym.options().refine_tol;
-  if (m_stats_.last_perturbations == 0 && tol > 0.0) {
-    const auto* bn = builtin_numeric(sym, m_handle_.get());
-    if (factor_healthy_for_skip(bn)) {
-      const double sample = sampled_residual_berr(
-          *static_cast<const BuiltinSymbolic*>(sym.handle()),
-          *bn,
-          p,
-          values.data(),
-          rhs.data(),
-          m_ref_b_.data(),
-          transpose);
-      if (sample <= 0.25 * tol) {
-        ++m_stats_.skipped_refinements;
-        ++m_stats_.refined_solves;
-        m_stats_.last_berr_initial = sample;
-        m_stats_.last_berr = sample;
-        m_stats_.last_refine_steps = 0;
-        return count;
-      }
-    }
-  }
   const double* v = values.data();
   const double* x = rhs.data();
-  const auto berr_of = [&]
-  {
-    return residual_berr(p,
-                         v,
-                         x,
-                         m_ref_b_.data(),
-                         m_ref_r_.data(),
-                         m_ref_den_.data(),
-                         transpose);
+  const auto x_nz = [&]() -> std::span<const Index> {
+    return {support.data(), static_cast<std::size_t>(count)};
   };
-  double best = berr_of();
+  const auto sparse_berr_of = [&]() -> double {
+    return sparse_residual_berr(*static_cast<const BuiltinSymbolic*>(sym.handle()),
+                                *bn,
+                                p,
+                                v,
+                                x,
+                                x_nz(),
+                                m_ref_b_.data(),
+                                nz,
+                                m_ref_r_.data(),
+                                m_ref_den_.data(),
+                                bn->hs_mark.data(),
+                                next_hs_stamp(*bn),
+                                bn->hs_stack.data(),
+                                transpose);
+  };
+  double best = sparse_berr_of();
   ++m_stats_.refined_solves;
   m_stats_.last_berr_initial = best;
   std::int32_t steps = 0;
+  if (best <= tol) {
+    ++m_stats_.skipped_refinements;
+  }
   while (steps < max_iter && best > tol) {
+    // The correction needs the dense residual r; the scalar berr above
+    // already decided no correction was needed on healthy solves.
+    (void)residual_berr(p,
+                        v,
+                        x,
+                        m_ref_b_.data(),
+                        m_ref_r_.data(),
+                        m_ref_den_.data(),
+                        transpose);
     std::ranges::copy(rhs, m_ref_x_.begin());
     if (const auto st = raw_solve(m_ref_r_, transpose); st != Status::ok) {
       std::ranges::copy(m_ref_x_, rhs.begin());
@@ -3418,9 +3585,23 @@ Expected<Index> Numeric::refined_sparse_solve(std::span<const double> values,
       rhs[i] += m_ref_r_[i];
     }
     ++steps;
-    const double berr = berr_of();
+    count = 0;
+    for (std::size_t i = 0; i < n; ++i) {
+      if (rhs[i] != 0.0) {
+        support[count++] = static_cast<Index>(i);
+      }
+    }
+    std::ranges::fill(m_ref_r_, 0.0);
+    std::ranges::fill(m_ref_den_, 0.0);
+    const double berr = sparse_berr_of();
     if (!(berr < best)) {
       std::ranges::copy(m_ref_x_, rhs.begin());
+      count = 0;
+      for (std::size_t i = 0; i < n; ++i) {
+        if (rhs[i] != 0.0) {
+          support[count++] = static_cast<Index>(i);
+        }
+      }
       break;
     }
     const bool stagnating = berr > 0.5 * best;
@@ -3432,19 +3613,14 @@ Expected<Index> Numeric::refined_sparse_solve(std::span<const double> values,
   m_stats_.refine_steps += steps;
   m_stats_.last_refine_steps = steps;
   m_stats_.last_berr = best;
-  if (steps > 0) {
-    count = 0;
-    for (std::size_t i = 0; i < n; ++i) {
-      if (rhs[i] != 0.0) {
-        if (!out_nz.empty()) {
-          out_nz[count] = static_cast<Index>(i);
-        }
-        ++count;
-      }
-    }
-  }
   if (m_stats_.last_perturbations > 0) {
-    (void)berr_of();
+    (void)residual_berr(p,
+                        v,
+                        x,
+                        m_ref_b_.data(),
+                        m_ref_r_.data(),
+                        m_ref_den_.data(),
+                        transpose);
     double rmax = 0.0;
     double bmax = 0.0;
     for (std::size_t i = 0; i < n; ++i) {
@@ -3501,10 +3677,10 @@ Expected<> Numeric::refined_solve(std::span<const double> values,
   }
   const auto& p = sym.pattern();
   const double tol = sym.options().refine_tol;
-  if (m_stats_.last_perturbations == 0 && tol > 0.0) {
+  if (p.n <= 64 && m_stats_.last_perturbations == 0 && tol > 0.0) {
     const auto* bn = builtin_numeric(sym, m_handle_.get());
     if (factor_healthy_for_skip(bn)) {
-      const double sample = sampled_residual_berr(
+      const double sample = full_small_residual_berr(
           *static_cast<const BuiltinSymbolic*>(sym.handle()),
           *bn,
           p,
@@ -3538,6 +3714,9 @@ Expected<> Numeric::refined_solve(std::span<const double> values,
   ++m_stats_.refined_solves;
   m_stats_.last_berr_initial = best;
   std::int32_t steps = 0;
+  if (best <= tol) {
+    ++m_stats_.skipped_refinements;
+  }
   while (steps < max_iter && best > tol) {
     std::ranges::copy(rhs, m_ref_x_.begin());
     // the correction d = op(A)^-1 r, in place in r

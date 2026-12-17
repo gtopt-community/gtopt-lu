@@ -76,8 +76,9 @@ int main()  // NOLINT(bugprone-exception-escape)
   using namespace gtlu;
   constexpr Index n = 256;
   RawPatternBuilder pb(n);
+  std::vector<Index> diag_entry;
   for (Index c = 0; c < n; ++c) {
-    pb.add(c, c);
+    diag_entry.push_back(pb.add(c, c));
     for (Index k = 1; k <= 3; ++k) {
       if (c + k < n) {
         pb.add(c + k, c);
@@ -91,7 +92,8 @@ int main()  // NOLINT(bugprone-exception-escape)
   const auto pattern = pb.finish(slot);
   std::vector<double> values(static_cast<std::size_t>(pattern.nnz()), 0.1);
   for (Index c = 0; c < n; ++c) {
-    values[static_cast<std::size_t>(pattern.col_ptr[c])] = 5.0;
+    values[static_cast<std::size_t>(slot[diag_entry[static_cast<std::size_t>(c)]])] =
+        5.0;
   }
   for (const auto piv : {Pivoting::static_order, Pivoting::threshold}) {
     for (const auto sc : {Scaling::none, Scaling::max}) {

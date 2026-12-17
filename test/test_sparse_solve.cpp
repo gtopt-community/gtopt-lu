@@ -131,14 +131,24 @@ Numeric factored(const Mat& m, const Options& opts)
   return num;
 }
 
+/// Nonzero entries are bit for bit identical; exact zeros compare equal
+/// (a dense sweep writes -0.0 on zero rows with a negative pivot, while
+/// a sparse solve leaves +0.0).
 bool same_bits(const std::vector<double>& a, const std::vector<double>& b)
 {
   if (a.size() != b.size()) {
     return false;
   }
   for (std::size_t i = 0; i < a.size(); ++i) {
-    if (std::bit_cast<std::uint64_t>(a[i])
-        != std::bit_cast<std::uint64_t>(b[i]))
+    if (std::isnan(a[i]) && std::isnan(b[i])) {
+      continue;
+    }
+    if (a[i] != b[i]) {
+      return false;
+    }
+    if (a[i] != 0.0
+        && std::bit_cast<std::uint64_t>(a[i])
+               != std::bit_cast<std::uint64_t>(b[i]))
     {
       return false;
     }
@@ -171,6 +181,9 @@ void check_sparse_matches_dense(Numeric& num,
                                 bool transpose,
                                 bool alias)
 {
+  CAPTURE(transpose);
+  CAPTURE(alias);
+  CAPTURE(nz.size());
   std::vector<double> dense(ux(m.n), 0.0);
   for (const Index i : nz) {
     dense[ux(i)] = 0.25 + 0.125 * static_cast<double>(i % 5);
@@ -230,7 +243,7 @@ TEST_CASE("sparse solve: bit-for-bit against dense solves")  // NOLINT
         opts.ordering = ord;
         opts.scaling = sc;
         auto num = factored(m, opts);
-        for (const std::vector<Index> nz :
+        for (const std::vector<Index>& nz :
              {std::vector<Index>{},
               std::vector<Index>{0},
               std::vector<Index>{3, 17, 64, 127},
@@ -267,7 +280,7 @@ TEST_CASE("sparse solve: oversized reach bails out to dense")  // NOLINT
       const auto before = num.stats().hyper_dense_fallbacks;
       const auto solves = num.stats().solves;
       check_sparse_matches_dense(num, m, {0}, tr, false);
-      CHECK(num.stats().solves == solves + 1);
+      CHECK(num.stats().solves == solves + 2);  // dense reference + sparse
       if (piv == Pivoting::static_order) {
         CHECK(num.stats().hyper_dense_fallbacks == before + 1);
       }
@@ -289,7 +302,7 @@ TEST_CASE("sparse solve: argument, NaN / Inf and overflow errors")  // NOLINT
 {
   const auto m = graded_dominant(80, 3U);
   auto num = factored(m, Options {.pivoting = Pivoting::threshold});
-  std::vector<double> out(80, 0.0);
+  std::vector<Index> out(80, -1);
 
   SUBCASE("NaN / Inf in nz leaves rhs unchanged")
   {
@@ -319,7 +332,7 @@ TEST_CASE("sparse solve: argument, NaN / Inf and overflow errors")  // NOLINT
     CHECK(bad_idx.error().status == Status::invalid);
     CHECK(same_bits(x, orig));
     const auto short_out =
-        num.solve_sparse(std::vector<Index> {7}, x, std::span<Index>(out, 40));
+        num.solve_sparse(std::vector<Index> {7}, x, std::span<Index>(out.data(), 40));
     REQUIRE_FALSE(short_out.has_value());
     CHECK(short_out.error().status == Status::invalid);
     std::vector<double> short_rhs(79, 0.0);
@@ -392,16 +405,27 @@ TEST_CASE("sparse solve: on-demand refinement")  // NOLINT
     CHECK(berr_of(m, x, b) <= opts.refine_tol);
     CHECK(*r == static_cast<Index>(support_of(x).size()));
 
+    // Well-scaled dominant matrix: plain berr is at the eps floor, so
+    // both dense and sparse refined solves skip the correction.
+    const auto w = from_dense(n, [&] {
+      std::vector<double> a(ux(n) * ux(n), 0.0);
+      for (Index i = 0; i < n; ++i) {
+        a[ux(i) * ux(n) + ux(i)] = 3.0;
+        a[ux(i) * ux(n) + ux((i + 1) % n)] = 0.5;
+        a[ux(i) * ux(n) + ux((i + n - 1) % n)] = -0.25;
+      }
+      return a;
+    }());
     Options loose = opts;
     loose.refine_tol = 1e-12;
-    auto num_loose = factored(m, loose);
+    auto num_loose = factored(w, loose);
     auto xl = b;
-    REQUIRE(num_loose.solve(m.values, xl).has_value());
+    REQUIRE(num_loose.solve(w.values, xl).has_value());
     CHECK(num_loose.stats().skipped_refinements == 1);
     CHECK(num_loose.stats().last_refine_steps == 0);
     CHECK(num_loose.stats().last_berr <= loose.refine_tol);
     auto xls = b;
-    REQUIRE(num_loose.solve_sparse(m.values, nz, xls, out).has_value());
+    REQUIRE(num_loose.solve_sparse(w.values, nz, xls, out).has_value());
     CHECK(num_loose.stats().skipped_refinements == 2);
     CHECK(same_bits(xl, xls));
   }
@@ -446,7 +470,9 @@ TEST_CASE("sparse solve: on-demand refinement")  // NOLINT
   SUBCASE("high growth factors are always refined")
   {
     const auto g = growth_blocks(24);
-    auto numg = factored(g, opts);
+    Options gopts = opts;
+    gopts.pivoting = Pivoting::static_order;
+    auto numg = factored(g, gopts);
     std::vector<double> gb(ux(g.n), 0.0);
     const std::vector<Index> gnz {0, 5, 17, 46};
     for (const Index i : gnz) {
@@ -467,6 +493,27 @@ TEST_CASE("sparse solve: on-demand refinement")  // NOLINT
     std::vector<Index> out(ux(g.n), -1);
     REQUIRE(numg.solve_sparse(g.values, gnz, sp, out).has_value());
     CHECK(numg.stats().skipped_refinements == 0);
+    CHECK(backward_error(g.pattern, g.values, sp, gb).value()
+          <= 16.0 * k_eps);
+  }
+  SUBCASE("threshold growth blocks with tiny-denominator rows are refined")
+  {
+    const auto g = growth_blocks(24);
+    auto numg = factored(g, opts);
+    std::vector<double> gb(ux(g.n), 0.0);
+    const std::vector<Index> gnz {0, 5, 17, 46};
+    for (const Index i : gnz) {
+      gb[ux(i)] = 0.5 + 0.25 * static_cast<double>(i);
+    }
+    auto plain = gb;
+    REQUIRE(numg.solve(plain).has_value());
+    REQUIRE(backward_error(g.pattern, g.values, plain, gb).value()
+            > 1e3 * k_eps);
+    auto sp = gb;
+    std::vector<Index> out(ux(g.n), -1);
+    REQUIRE(numg.solve_sparse(g.values, gnz, sp, out).has_value());
+    CHECK(numg.stats().skipped_refinements == 0);
+    CHECK(numg.stats().last_refine_steps >= 1);
     CHECK(backward_error(g.pattern, g.values, sp, gb).value()
           <= 16.0 * k_eps);
   }

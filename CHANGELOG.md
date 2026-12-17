@@ -11,29 +11,35 @@ follows [Semantic Versioning](https://semver.org/).
   scalar factors): sparse-right-hand-side solves taking the list `nz` of
   positions that may be nonzero and returning the nonzero positions of
   the solution.  Right-hand sides with at most `n / 8` listed entries
-  run Gilbert–Peierls reach searches on the row graphs of L and U in
-  pivot order, so only the reachable rows are swept, in the same
-  arithmetic order as the dense sweeps (the nonzero entries are bit for
-  bit those of `solve`).  NaN / Inf checks read only the listed input
-  entries and the solution support.  Workspaces are allocated in
-  `factor` (no allocation per solve); external backends return
-  `Status::unavailable`.  Feature macro `GTLU_HAS_SPARSE_SOLVE`.
+  run reach searches on the transposed L / U graphs (FTRAN) or row
+  graphs (BTRAN), then sweep only the reached rows in ascending /
+  descending index order: every nonzero entry is bit for bit identical
+  to `solve` / `solve_transpose` (exact zeros are +0.0).  NaN / Inf
+  checks read only the listed input entries and the solution support.
+  Workspaces are allocated in `factor` (no allocation per solve);
+  external backends return `Status::unavailable`.  Feature macro
+  `GTLU_HAS_SPARSE_SOLVE`.
 - `NumericStats`: appended `hyper_solves`, `hyper_reach_nodes`,
   `hyper_dense_fallbacks` and `skipped_refinements` (existing fields
   keep their offsets).
 
 ### Changed
 
-- On-demand iterative refinement (`Options::refine_max_iter > 0`) in
-  `Numeric::solve(values, rhs)` / `solve_transpose(values, rhs)` and
-  their sparse variants: when the builtin scalar factor is healthy
-  (growth in [0, 10], `last_pivot_ratio >= 1e-6`, no perturbed pivots),
-  a stratified sample of at most 32 rows (CSR of the factors) or columns
-  (CSC of A) whose backward error is already <= `refine_tol / 4` skips
-  the full residual matvec and correction.  For `n <= 32` the sample is
-  every row / column, so the skip is exact.  High-growth, stale,
-  perturbed or borderline solves run the full residual and refinement
-  loop unchanged.
+- On-demand iterative refinement (`Options::refine_max_iter > 0`):
+  - `Numeric::solve_sparse(values, nz, rhs, out_nz)` /
+    `solve_sparse_transpose(values, ...)`: the componentwise backward
+    error (Oettli–Prager) is accumulated exactly, bit for bit as
+    `residual_berr`, on only the rows touched by `nz` and the nonzero
+    columns / rows of `x` (every other row has `r_i = den_i = 0`).  No
+    O(n) or O(nnz) matvec is run unless a correction is actually needed
+    (`berr > refine_tol`), and the solution support is maintained
+    incrementally.
+  - `Numeric::solve(values, rhs)` / `solve_transpose(values, rhs)`: for
+    `n <= 64` on a healthy builtin scalar factor (growth in [0, 10],
+    `last_pivot_ratio >= 1e-6`, no perturbed pivots), reading all rows
+    once skips the refinement loop when `berr <= refine_tol / 4`.  For
+    `n > 64` the exact full residual decides, as before; solves that
+    need no correction are counted in `skipped_refinements`.
 - `Numeric::solve` / `solve_transpose` on unscaled threshold factors no
   longer multiply by the unit row / column scales (bit for bit the same
   result).
