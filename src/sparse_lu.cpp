@@ -1518,9 +1518,9 @@ Status builtin_solve_sparse(const BuiltinSymbolic& s,
         f.threshold ? f.rows : static_cast<const detail::BuiltinRows&>(s);
     const Index* prow = f.threshold ? f.tf.prow.data() : nullptr;
     const Index* q = f.threshold ? s.order.q.data() : nullptr;
-    const Index* in_inv =
-        f.threshold ? (transpose ? f.hs_qinv.data() : f.tf.pinv.data())
-                    : nullptr;
+    const Index* in_inv = f.threshold
+        ? (transpose ? f.hs_qinv.data() : f.tf.pinv.data())
+        : nullptr;
     const Index* out_perm = transpose ? prow : q;
     const double* in_scale =
         f.scaled ? (transpose ? f.cs.data() : f.rs.data()) : nullptr;
@@ -1549,7 +1549,8 @@ Status builtin_solve_sparse(const BuiltinSymbolic& s,
       b[r] = 0.0;
     }
 
-    auto write_dense = [&]() noexcept {
+    auto write_dense = [&]() noexcept
+    {
       bool finite = true;
       Index count = 0;
       for (Index i = 0; i < n; ++i) {
@@ -1572,15 +1573,15 @@ Status builtin_solve_sparse(const BuiltinSymbolic& s,
 
     const Index budget = std::max<Index>(64, n / 4);
     // Stage 1: L (FTRAN, reach on L^T) or U^T (BTRAN, reach on U rows)
-    const Index nt1 = reach_sorted(
-        {f.hs_seeds.data(), static_cast<std::size_t>(n_seeds)},
-        transpose ? u_ptr : f.lt_ptr.data(),
-        transpose ? u_col : f.lt_col.data(),
-        f.hs_mark.data(),
-        next_hs_stamp(f),
-        f.hs_stack.data(),
-        f.hs_topo.data(),
-        budget);
+    const Index nt1 =
+        reach_sorted({f.hs_seeds.data(), static_cast<std::size_t>(n_seeds)},
+                     transpose ? u_ptr : f.lt_ptr.data(),
+                     transpose ? u_col : f.lt_col.data(),
+                     f.hs_mark.data(),
+                     next_hs_stamp(f),
+                     f.hs_stack.data(),
+                     f.hs_topo.data(),
+                     budget);
     if (nt1 < 0) {
       used_hyper = false;
       if (transpose) {
@@ -1619,15 +1620,15 @@ Status builtin_solve_sparse(const BuiltinSymbolic& s,
     }
 
     // Stage 2: U (FTRAN, reach on U^T) or L^T (BTRAN, reach on L rows)
-    const Index nt2 = reach_sorted(
-        {f.hs_seeds.data(), static_cast<std::size_t>(n_mid)},
-        transpose ? l_ptr : f.ut_ptr.data(),
-        transpose ? l_col : f.ut_col.data(),
-        f.hs_mark.data(),
-        next_hs_stamp(f),
-        f.hs_stack.data(),
-        f.hs_topo.data(),
-        budget);
+    const Index nt2 =
+        reach_sorted({f.hs_seeds.data(), static_cast<std::size_t>(n_mid)},
+                     transpose ? l_ptr : f.ut_ptr.data(),
+                     transpose ? l_col : f.ut_col.data(),
+                     f.hs_mark.data(),
+                     next_hs_stamp(f),
+                     f.hs_stack.data(),
+                     f.hs_topo.data(),
+                     budget);
     if (nt2 < 0) {
       used_hyper = false;
       if (transpose) {
@@ -1732,9 +1733,9 @@ std::size_t builtin_numeric_bytes(const void* np) noexcept
             + f.rows.l_col.capacity() + f.rows.u_ptr.capacity()
             + f.rows.u_col.capacity() + f.hs_seeds.capacity()
             + f.hs_stack.capacity() + f.hs_iter.capacity()
-            + f.hs_topo.capacity() + f.hs_qinv.capacity()
-            + f.hs_mark.capacity() + f.lt_ptr.capacity() + f.lt_col.capacity()
-            + f.ut_ptr.capacity() + f.ut_col.capacity()))
+            + f.hs_topo.capacity() + f.hs_qinv.capacity() + f.hs_mark.capacity()
+            + f.lt_ptr.capacity() + f.lt_col.capacity() + f.ut_ptr.capacity()
+            + f.ut_col.capacity()))
       + f.blk.capacity() + detail::parallel_rows_bytes(f.par.get())
       + (f.block ? detail::block_numeric_bytes(*f.block) : 0);
 }
@@ -3320,7 +3321,8 @@ double sparse_residual_berr(const BuiltinSymbolic& s,
                             const bool transpose) noexcept
 {
   Index nt = 0;
-  auto touch = [&](Index i) noexcept {
+  auto touch = [&](Index i) noexcept
+  {
     if (mark[i] != stamp) {
       mark[i] = stamp;
       touched[nt++] = i;
@@ -3434,8 +3436,7 @@ Expected<Index> Numeric::sparse_solve_impl(std::span<const Index> nz,
           .message = "sparse LU: the solution is not finite (overflow)",
       });
     }
-    return std::unexpected(
-        make_error(sym.backend(), st, -1, status_text(st)));
+    return std::unexpected(make_error(sym.backend(), st, -1, status_text(st)));
   }
   return count;
 }
@@ -3528,8 +3529,7 @@ Expected<Index> Numeric::refined_sparse_solve(std::span<const double> values,
   // Pass a buffer for the solution's support when the caller did not
   // ask for it: the exact sparse residual reads only those columns.
   const std::span<Index> support =
-      out_nz.empty() ? std::span<Index>(bn->hs_seeds.data(), n)
-                     : out_nz;
+      out_nz.empty() ? std::span<Index>(bn->hs_seeds.data(), n) : out_nz;
   std::ranges::copy(rhs, m_ref_b_.begin());
   auto first = sparse_solve_impl(nz, rhs, support, transpose);
   if (!first) {
@@ -3540,24 +3540,25 @@ Expected<Index> Numeric::refined_sparse_solve(std::span<const double> values,
   const double tol = sym.options().refine_tol;
   const double* v = values.data();
   const double* x = rhs.data();
-  const auto x_nz = [&]() -> std::span<const Index> {
-    return {support.data(), static_cast<std::size_t>(count)};
-  };
-  const auto sparse_berr_of = [&]() -> double {
-    return sparse_residual_berr(*static_cast<const BuiltinSymbolic*>(sym.handle()),
-                                *bn,
-                                p,
-                                v,
-                                x,
-                                x_nz(),
-                                m_ref_b_.data(),
-                                nz,
-                                m_ref_r_.data(),
-                                m_ref_den_.data(),
-                                bn->hs_mark.data(),
-                                next_hs_stamp(*bn),
-                                bn->hs_stack.data(),
-                                transpose);
+  const auto x_nz = [&]() -> std::span<const Index>
+  { return {support.data(), static_cast<std::size_t>(count)}; };
+  const auto sparse_berr_of = [&]() -> double
+  {
+    return sparse_residual_berr(
+        *static_cast<const BuiltinSymbolic*>(sym.handle()),
+        *bn,
+        p,
+        v,
+        x,
+        x_nz(),
+        m_ref_b_.data(),
+        nz,
+        m_ref_r_.data(),
+        m_ref_den_.data(),
+        bn->hs_mark.data(),
+        next_hs_stamp(*bn),
+        bn->hs_stack.data(),
+        transpose);
   };
   double best = sparse_berr_of();
   ++m_stats_.refined_solves;

@@ -92,8 +92,8 @@ int main()  // NOLINT(bugprone-exception-escape)
   const auto pattern = pb.finish(slot);
   std::vector<double> values(static_cast<std::size_t>(pattern.nnz()), 0.1);
   for (Index c = 0; c < n; ++c) {
-    values[static_cast<std::size_t>(slot[diag_entry[static_cast<std::size_t>(c)]])] =
-        5.0;
+    values[static_cast<std::size_t>(
+        slot[diag_entry[static_cast<std::size_t>(c)]])] = 5.0;
   }
   for (const auto piv : {Pivoting::static_order, Pivoting::threshold}) {
     for (const auto sc : {Scaling::none, Scaling::max}) {
@@ -119,7 +119,8 @@ int main()  // NOLINT(bugprone-exception-escape)
       const auto round = [&]() noexcept
       {
         for (const Index i : sparse_nz) {
-          b[static_cast<std::size_t>(i)] = 1.0 + (0.01 * static_cast<double>(i));
+          b[static_cast<std::size_t>(i)] =
+              1.0 + (0.01 * static_cast<double>(i));
         }
         bool ok = lu.solve_sparse(sparse_nz, b, out).has_value();
         ok = ok && lu.solve_sparse_transpose(sparse_nz, b, out).has_value();
