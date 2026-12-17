@@ -276,6 +276,26 @@ void BasisLu::zero_tiny(SparseVec& v) const noexcept
   }
 }
 
+void BasisLu::begin_hint(SolveHint hint) noexcept
+{
+  m_hint_ = hint.expected_density;
+  m_stream_ = std::min(hint.stream, max_density_streams - 1);
+  if (m_stream_ != 0) {
+    m_avgs_[0] = m_avg_;
+    m_avg_ = m_avgs_[m_stream_];
+  }
+}
+
+void BasisLu::end_hint() noexcept
+{
+  if (m_stream_ != 0) {
+    m_avgs_[m_stream_] = m_avg_;
+    m_avg_ = m_avgs_[0];
+    m_stream_ = 0;
+  }
+  m_hint_ = -1.0;
+}
+
 std::int64_t BasisLu::search_budget(Index dense_len) const noexcept
 {
   if (m_opts_.solve_mode == SolveMode::hypersparse) {
@@ -300,7 +320,8 @@ bool BasisLu::use_hyper(Index in_count, double& avg) const noexcept
       break;
   }
   const double lim = m_opts_.hyper_density * m_m_;
-  return in_count >= 0 && in_count < lim && avg * m_m_ < lim;
+  const double predicted = m_hint_ >= 0.0 ? m_hint_ : avg;
+  return in_count >= 0 && in_count < lim && predicted * m_m_ < lim;
 }
 
 void BasisLu::finish_vec(SparseVec& v) noexcept
@@ -699,11 +720,12 @@ void BasisLu::ftran_pf(SparseVec& v) noexcept
   }
 }
 
-void BasisLu::ftran(SparseVec& v, bool save_spike)
+void BasisLu::ftran(SparseVec& v, bool save_spike, SolveHint hint)
 {
   if (!m_factored_ || v.size != m_m_) {
     return;
   }
+  begin_hint(hint);
   ++m_stats_.ftrans;
   const std::int64_t w0 = solve_work_total();
   m_pushed_ = false;
@@ -738,6 +760,7 @@ void BasisLu::ftran(SparseVec& v, bool save_spike)
       + (solve_work_result * static_cast<std::int64_t>(v.count));
   m_stats_.solve_work_since_factor += m_stats_.last_solve_work;
   m_stats_.solve_work += m_stats_.last_solve_work;
+  end_hint();
 }
 
 // ------------------------------------------------------------------ BTRAN
@@ -1068,11 +1091,12 @@ void BasisLu::btran_l(SparseVec& v)
   basis_lu_note_density(m_avg_[stage_lt], v.count, m);
 }
 
-void BasisLu::btran(SparseVec& v)
+void BasisLu::btran(SparseVec& v, SolveHint hint)
 {
   if (!m_factored_ || v.size != m_m_) {
     return;
   }
+  begin_hint(hint);
   ++m_stats_.btrans;
   const std::int64_t w0 = solve_work_total();
   m_pushed_ = false;
@@ -1094,6 +1118,7 @@ void BasisLu::btran(SparseVec& v)
       + (solve_work_result * static_cast<std::int64_t>(v.count));
   m_stats_.solve_work_since_factor += m_stats_.last_solve_work;
   m_stats_.solve_work += m_stats_.last_solve_work;
+  end_hint();
 }
 
 void BasisLu::ftran(std::span<double> v)

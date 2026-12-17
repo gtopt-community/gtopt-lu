@@ -389,6 +389,68 @@ TEST_CASE("BasisLu: hypersparse and dense sweeps agree")  // NOLINT
   CHECK(dense.stats().hyper_stages == 0);
 }
 
+TEST_CASE("BasisLu: solve hints keep the kinds of solve apart")  // NOLINT
+{
+  // the simplex interleaves very sparse solves (the entering column)
+  // with dense ones (the DSE row): one shared density average makes the
+  // sparse ones sweep densely; a stream per kind keeps them hypersparse
+  auto b = random_basis(2000, 0.6, 4, 31);
+  BasisLu shared;
+  BasisLu streams;
+  BasisLu dense(BasisLuOptions {.solve_mode = SolveMode::dense});
+  REQUIRE(shared.factor(b.view()).has_value());
+  REQUIRE(streams.factor(b.view()).has_value());
+  REQUIRE(dense.factor(b.view()).has_value());
+  std::mt19937 rng(5);  // NOLINT(bugprone-random-generator-seed) reproducible
+  SparseVec vs(b.m);
+  SparseVec vt(b.m);
+  SparseVec vd(b.m);
+  std::int64_t sparse_hyper_shared = 0;
+  std::int64_t sparse_hyper_streams = 0;
+  for (Index k = 0; k < 60; ++k) {
+    const bool sparse_kind = (k % 2) == 0;
+    const auto rhs = random_dense(b.m, sparse_kind ? 1 : b.m / 2, rng);
+    load(vs, rhs);
+    load(vt, rhs);
+    load(vd, rhs);
+    const auto hs0 = shared.stats().hyper_stages;
+    const auto ht0 = streams.stats().hyper_stages;
+    shared.ftran(vs);
+    streams.ftran(vt, false, SolveHint {.stream = sparse_kind ? 1U : 2U});
+    dense.ftran(vd);
+    if (sparse_kind) {
+      sparse_hyper_shared += shared.stats().hyper_stages - hs0;
+      sparse_hyper_streams += streams.stats().hyper_stages - ht0;
+    }
+    double diff = 0.0;
+    double scale = 0.0;
+    for (Index i = 0; i < b.m; ++i) {
+      diff = std::max(diff, std::abs(vs.array[i] - vd.array[i]));
+      diff = std::max(diff, std::abs(vt.array[i] - vd.array[i]));
+      scale = std::max(scale, std::abs(vd.array[i]));
+    }
+    CHECK(diff <= 1e3 * k_eps * std::max(1.0, scale));
+    CHECK(consistent(vt));
+  }
+  CHECK(sparse_hyper_streams > sparse_hyper_shared);
+
+  // a caller's expected density replaces the averages: 1 forces the
+  // dense sweeps, 0 lets a sparse right-hand side search
+  const auto rhs = random_dense(b.m, 1, rng);
+  load(vt, rhs);
+  auto h0 = streams.stats().hyper_stages;
+  streams.ftran(vt, false, SolveHint {.expected_density = 1.0});
+  CHECK(streams.stats().hyper_stages == h0);
+  load(vt, rhs);
+  h0 = streams.stats().hyper_stages;
+  streams.btran(vt, SolveHint {.expected_density = 0.0, .stream = 3});
+  CHECK(streams.stats().hyper_stages > h0);
+  // an out-of-range stream is clamped, not an out-of-bounds access
+  load(vt, rhs);
+  streams.ftran(vt, false, SolveHint {.stream = 99});
+  CHECK(consistent(vt));
+}
+
 TEST_CASE("BasisLu: in-solve drop on and off agree")  // NOLINT
 {
   auto b = random_basis(1500, 0.3, 5, 21);

@@ -324,6 +324,24 @@ struct BasisLuStats
   double max_update_error {0.0};
 };
 
+/// Number of density streams a BasisLu keeps (see `SolveHint`).
+inline constexpr std::size_t max_density_streams = 4;
+
+/// How a solve predicts the density of its stages (Hall and McKinnon
+/// 2005).  A caller that solves several kinds of right-hand side (the
+/// entering column, the DSE row, the BFRT column, the pivotal row...)
+/// spoils one shared running average: the sparse kinds then take dense
+/// sweeps and the dense ones hypersparse searches.
+struct SolveHint
+{
+  /// Caller's predicted output density (fraction of m, as HiGHS'
+  /// `expected_density`); >= 0 replaces the running averages.
+  double expected_density {-1.0};
+  /// Running-average stream of this kind of solve, in
+  /// [0, max_density_streams); 0 is the shared default.
+  std::size_t stream {0};
+};
+
 /// The basis factorisation.  See the file comment.
 class BasisLu
 {
@@ -363,9 +381,13 @@ public:
   /// B x = v: v by row in, x by slot out (in place).  `save_spike`
   /// keeps what `update` needs to make the solved column the new column
   /// of some slot.
-  void ftran(SparseVec& v, bool save_spike = false);
+  ///
+  /// `hint` guides the hypersparse / dense switch of the stages (see
+  /// `SolveHint`); the default keeps one running density average per
+  /// stage shared by every solve.
+  void ftran(SparseVec& v, bool save_spike = false, SolveHint hint = {});
   /// B^T y = v: v by slot in, y by row out (in place).
-  void btran(SparseVec& v);
+  void btran(SparseVec& v, SolveHint hint = {});
   /// Dense right-hand sides (dense sweeps; no index).
   void ftran(std::span<double> v);
   void btran(std::span<double> v);
@@ -442,6 +464,8 @@ private:
 
   // ---- solves ----
   [[nodiscard]] bool use_hyper(Index in_count, double& avg) const noexcept;
+  void begin_hint(SolveHint hint) noexcept;
+  void end_hint() noexcept;
   /// A value at the roundoff level: dropped inside the solves, so that it
   /// spreads no fill (the drop tolerance of the results).
   void zero_tiny(SparseVec& v) const noexcept;
@@ -583,6 +607,11 @@ private:
 
   // scalars, grouped by size (no padding)
   std::array<double, 4> m_avg_ {};  ///< predicted density per stage
+  /// per-stream copies of m_avg_ (stream 0 = the shared default)
+  std::array<std::array<double, 4>, max_density_streams> m_avgs_ {};
+  /// caller's predicted density of the current solve (< 0: none)
+  double m_hint_ {-1.0};
+  std::size_t m_stream_ {0};  ///< density stream of the current solve
   /// drop level inside the solves (`drop_in_solves`), set by the factor
   double m_drop_ {0.0};
   /// relative zero tolerance of the cancellation test (cancel_tolerance),

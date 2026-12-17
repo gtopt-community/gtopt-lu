@@ -25,6 +25,12 @@ follows [Semantic Versioning](https://semver.org/).
 - `NumericStats`: appended `hyper_solves`, `hyper_reach_nodes`,
   `hyper_dense_fallbacks` and `skipped_refinements` (existing fields
   keep their offsets).
+- `BasisLu::ftran` / `btran` take a `SolveHint`: the caller's expected
+  output density (replaces the running averages) and/or a density
+  stream (one running average per kind of solve, up to
+  `max_density_streams`).  A simplex interleaves sparse entering-column
+  FTRANs with dense DSE ones; one shared average mispredicted both.
+  Default `{}`: the shared average of before.
 
 ### Changed
 
