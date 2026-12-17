@@ -198,6 +198,11 @@ if(GTLU_BUILD_TESTS)
     target_link_libraries(gtlu_alloc_tests PRIVATE gtopt-lu::gtlu)
     target_compile_options(gtlu_alloc_tests PRIVATE ${GTLU_WARNING_FLAGS})
     add_test(NAME gtlu_alloc_tests COMMAND gtlu_alloc_tests)
+    add_executable(gtlu_sparse_solve_alloc_test test/alloc/test_sparse_solve_alloc.cpp)
+    target_link_libraries(gtlu_sparse_solve_alloc_test PRIVATE gtopt-lu::gtlu)
+    target_compile_options(gtlu_sparse_solve_alloc_test PRIVATE ${GTLU_WARNING_FLAGS}
+      "$<$<CXX_COMPILER_ID:GNU>:-Wno-mismatched-new-delete>")
+    add_test(NAME gtlu_sparse_solve_alloc_test COMMAND gtlu_sparse_solve_alloc_test)
   endif()
 
   # tests that need a process of their own (they drive process-wide

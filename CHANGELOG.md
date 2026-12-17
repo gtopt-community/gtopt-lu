@@ -5,6 +5,39 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `Numeric::solve_sparse` / `Numeric::solve_sparse_transpose` (builtin
+  scalar factors): sparse-right-hand-side solves taking the list `nz` of
+  positions that may be nonzero and returning the nonzero positions of
+  the solution.  Right-hand sides with at most `n / 8` listed entries
+  run Gilbert–Peierls reach searches on the row graphs of L and U in
+  pivot order, so only the reachable rows are swept, in the same
+  arithmetic order as the dense sweeps (the nonzero entries are bit for
+  bit those of `solve`).  NaN / Inf checks read only the listed input
+  entries and the solution support.  Workspaces are allocated in
+  `factor` (no allocation per solve); external backends return
+  `Status::unavailable`.  Feature macro `GTLU_HAS_SPARSE_SOLVE`.
+- `NumericStats`: appended `hyper_solves`, `hyper_reach_nodes`,
+  `hyper_dense_fallbacks` and `skipped_refinements` (existing fields
+  keep their offsets).
+
+### Changed
+
+- On-demand iterative refinement (`Options::refine_max_iter > 0`) in
+  `Numeric::solve(values, rhs)` / `solve_transpose(values, rhs)` and
+  their sparse variants: when the builtin scalar factor is healthy
+  (growth in [0, 10], `last_pivot_ratio >= 1e-6`, no perturbed pivots),
+  a stratified sample of at most 32 rows (CSR of the factors) or columns
+  (CSC of A) whose backward error is already <= `refine_tol / 4` skips
+  the full residual matvec and correction.  For `n <= 32` the sample is
+  every row / column, so the skip is exact.  High-growth, stale,
+  perturbed or borderline solves run the full residual and refinement
+  loop unchanged.
+- `Numeric::solve` / `solve_transpose` on unscaled threshold factors no
+  longer multiply by the unit row / column scales (bit for bit the same
+  result).
+
 ## [0.2.0] - 2026-12-16
 
 ### Changed

@@ -33,8 +33,11 @@ meant for any code that refactors the same pattern repeatedly.
   `gtlu::ComplexNumeric` factors `std::complex<double>` values on the
   same builtin `Symbolic` as `Numeric`, with the same pivot strategies
   (modulus pivot test), and solves with `A`, `A^T` and `A^H`.
-- **solves**: `solve`, `solve_transpose`, iterative refinement judged by
-  the componentwise backward error (Oettli–Prager).
+- **solves**: `solve`, `solve_transpose`, sparse-right-hand-side
+  `solve_sparse` / `solve_sparse_transpose` (hypersparse reach on the
+  builtin factors), iterative refinement judged by the componentwise
+  backward error (Oettli–Prager), skipped when a healthy factor's
+  sampled backward error is already below `refine_tol / 4`.
 - **condition estimation** (`<gtlu/condition.hpp>`, on the factors only):
   normwise κ1 / κ∞ (Hager–Higham, Higham–Tisseur block), κ2 (Lanczos),
   Skeel, mixed and componentwise condition numbers, `rcond`,
@@ -154,6 +157,21 @@ std::vector<double> values(pattern.nnz());
 // values[slot[k]] += v_k for every entry k
 if (auto ok = lu.factor(values); !ok) { /* ok.error() */ }
 lu.solve(rhs);                          // in place; refactor() next time
+```
+
+Sparse right-hand sides (builtin scalar factors, `n >= 64`): pass the
+positions of `rhs` that may be nonzero (all other entries of `rhs` are
+0) and receive the nonzero positions of the solution.  Up to `n / 8`
+listed entries run a Gilbert–Peierls reach on L and U in pivot order
+(bit-for-bit the nonzero entries of `solve`), with no `O(n)` scans:
+
+```cpp
+std::vector<gtlu::Index> nz = {2, 17, 40};  // sorted not required, unique
+std::vector<double> b(n, 0.0);
+b[2] = 1.0; b[17] = -0.5; b[40] = 2.0;
+std::vector<gtlu::Index> out(n);
+auto cnt = lu.solve_sparse(nz, b, out);         // or solve_sparse(values, nz, b, out)
+if (cnt) { /* b[out[0 .. *cnt)] are the nonzeros of x */ }
 ```
 
 Simplex basis (B = columns `basic` of [A | I]; FTRAN by row in, by slot

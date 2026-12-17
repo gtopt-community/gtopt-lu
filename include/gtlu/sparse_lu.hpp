@@ -63,6 +63,10 @@
 #include <gtlu/index_vector.hpp>
 #include <gtlu/strict_index.hpp>
 
+/// Feature macro: `Numeric::solve_sparse` / `solve_sparse_transpose` and
+/// the `NumericStats` hypersparse / skipped-refinement counters exist.
+#define GTLU_HAS_SPARSE_SOLVE 1
+
 namespace gtlu
 {
 
@@ -790,6 +794,21 @@ struct NumericStats
   /// redone with u = 1, and the count over all of them.
   std::int32_t last_threshold_retry {0};
   std::int32_t threshold_retries {0};
+  // appended fields (ABI: the fields above keep their offsets)
+  /// `Numeric::solve_sparse` / `solve_sparse_transpose` (builtin scalar
+  /// factors): solves run by the hypersparse reach sweeps, total nodes
+  /// visited by their graph searches, and sparse solves that used the
+  /// dense sweep instead (right-hand side denser than n / 8, or a reach
+  /// larger than the search budget).
+  std::int64_t hyper_solves {0};
+  std::int64_t hyper_reach_nodes {0};
+  std::int64_t hyper_dense_fallbacks {0};
+  /// Refined solves (`Options::refine_max_iter` > 0) that skipped the
+  /// full residual matvec and correction because the builtin factor is
+  /// healthy (growth in [0, 10], last_pivot_ratio >= 1e-6, no perturbed
+  /// pivots) and a stratified row / column sample of the backward error
+  /// already met refine_tol / 4.
+  std::int64_t skipped_refinements {0};
 };
 
 struct LowRankOptions;
@@ -840,6 +859,44 @@ public:
   /// |A^T||x| + |b|); off: `solve_transpose(rhs)` bit for bit.
   [[nodiscard]] Expected<> solve_transpose(std::span<const double> values,
                                            std::span<double> rhs);
+  /// Sparse-right-hand-side solve A x = rhs on the factors of the last
+  /// `factor` / `refactor` (builtin scalar factors: static, threshold or
+  /// scaled).  `nz` lists the positions of `rhs` that may be nonzero
+  /// (each in [0, n), at most once; every other entry of `rhs` must be
+  /// 0).  On the builtin backend, a sparse right-hand side (nz.size() <=
+  /// n / 8) is solved by a Gilbert–Peierls reach on L and U (in pivot
+  /// order, so every stage visits only the reachable rows, in the same
+  /// arithmetic order as the dense sweep: the nonzero entries are bit
+  /// for bit those of `solve`).  When `out_nz` is non-empty it must have
+  /// size >= n and receives the nonzero positions of the solution in
+  /// [0, count); it may alias `nz`.  Finiteness (NaN / Inf) is checked on
+  /// the `nz` entries before touching `rhs` (refused as `invalid_value`,
+  /// `rhs` unchanged) and on the solution entries (`failed` on
+  /// overflow).  Other backends return `unavailable`.  Counted in
+  /// `NumericStats::solves` and `hyper_solves`.
+  [[nodiscard]] Expected<Index> solve_sparse(std::span<const Index> nz,
+                                             std::span<double> rhs,
+                                             std::span<Index> out_nz = {});
+  /// A^T x = rhs with the same sparse-right-hand-side contract (`nz`
+  /// indexes the columns of A).
+  [[nodiscard]] Expected<Index> solve_sparse_transpose(
+      std::span<const Index> nz,
+      std::span<double> rhs,
+      std::span<Index> out_nz = {});
+  /// `solve_sparse` with the iterative refinement of
+  /// `Options::refine_max_iter` against A = `values` (off: `solve_sparse`
+  /// directly; healthy factors with a sampled berr <= refine_tol / 4
+  /// skip the full residual and correction).
+  [[nodiscard]] Expected<Index> solve_sparse(std::span<const double> values,
+                                             std::span<const Index> nz,
+                                             std::span<double> rhs,
+                                             std::span<Index> out_nz = {});
+  /// `solve_sparse_transpose` with iterative refinement against A.
+  [[nodiscard]] Expected<Index> solve_sparse_transpose(
+      std::span<const double> values,
+      std::span<const Index> nz,
+      std::span<double> rhs,
+      std::span<Index> out_nz = {});
   /// Estimate of the 1-norm condition number κ1(A) = ‖A‖1 ‖A^-1‖1 on
   /// the factors of the last factor / refactor of A = `values`: Hager's
   /// method with Higham's safeguards and extra test vector (Hager 1984;
@@ -909,6 +966,16 @@ private:
   [[nodiscard]] Expected<> refined_solve(std::span<const double> values,
                                          std::span<double> rhs,
                                          bool transpose);
+  [[nodiscard]] Expected<Index> sparse_solve_impl(std::span<const Index> nz,
+                                                  std::span<double> rhs,
+                                                  std::span<Index> out_nz,
+                                                  bool transpose);
+  [[nodiscard]] Expected<Index> refined_sparse_solve(
+      std::span<const double> values,
+      std::span<const Index> nz,
+      std::span<double> rhs,
+      std::span<Index> out_nz,
+      bool transpose);
 
   /// declared before m_handle_: the numeric object is freed first
   SymbolicPtr m_symbolic_;
