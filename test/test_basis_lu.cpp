@@ -896,6 +896,81 @@ TEST_CASE("BasisLu: factor of [A | I] with a basic list")  // NOLINT
   CHECK(r.error().status == Status::invalid);
 }
 
+TEST_CASE("BasisLu: a malformed matrix is refused, not gathered")  // NOLINT
+{
+  // HiGHS's gtlu_basis restored a corrupted saved INVERT (one col_ptr
+  // entry overwritten): the gather sized its storage from the bad
+  // col_ptr and wrote past it.  Every malformed view is now an error,
+  // and the object stays usable.
+  const std::vector<Index> cp {0, 2, 3, 5};
+  const std::vector<Index> ri {0, 1, 1, 2, 0};
+  const std::vector<double> va {2.0, 1.0, 3.0, 4.0, 1.0};
+  const CscView good {
+      .n_rows = 3,
+      .n_cols = 3,
+      .col_ptr = cp,
+      .row_idx = ri,
+      .values = va,
+  };
+  BasisLu lu;
+  REQUIRE(lu.factor(good).has_value());
+
+  SUBCASE("col_ptr not monotone")
+  {
+    const std::vector<Index> bad_cp {0, 4, 1, 5};
+    const CscView b {
+        .n_rows = 3,
+        .n_cols = 3,
+        .col_ptr = bad_cp,
+        .row_idx = ri,
+        .values = va,
+    };
+    const auto r = lu.factor(b);
+    REQUIRE_FALSE(r.has_value());
+    CHECK(r.error().status == Status::invalid);
+    CHECK_FALSE(lu.factored());
+    const auto rr = lu.refactor(b);
+    REQUIRE_FALSE(rr.has_value());
+    CHECK(rr.error().status == Status::invalid);
+  }
+  SUBCASE("col_ptr past the entries")
+  {
+    const std::vector<Index> bad_cp {0, 2, 3, 9};
+    const CscView b {
+        .n_rows = 3,
+        .n_cols = 3,
+        .col_ptr = bad_cp,
+        .row_idx = ri,
+        .values = va,
+    };
+    const auto r = lu.factor(b);
+    REQUIRE_FALSE(r.has_value());
+    CHECK(r.error().status == Status::invalid);
+  }
+  SUBCASE("row index out of range")
+  {
+    const std::vector<Index> bad_ri {0, 1, 3, 2, 0};
+    const CscView b {
+        .n_rows = 3,
+        .n_cols = 3,
+        .col_ptr = cp,
+        .row_idx = bad_ri,
+        .values = va,
+    };
+    const auto r = lu.factor(b);
+    REQUIRE_FALSE(r.has_value());
+    CHECK(r.error().status == Status::invalid);
+    // [A | I] form: the same bad structural column through a basic list
+    const std::vector<Index> basic {0, 1, 2};
+    const auto ra = lu.factor(b, basic);
+    REQUIRE_FALSE(ra.has_value());
+    CHECK(ra.error().status == Status::invalid);
+  }
+  // still usable afterwards
+  REQUIRE(lu.factor(good).has_value());
+  CHECK(lu.factored());
+}
+
 TEST_CASE(
     "BasisLu: Forrest–Tomlin updates agree with a fresh factor")  // NOLINT
 {

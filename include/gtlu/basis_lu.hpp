@@ -438,7 +438,10 @@ public:
 
 private:
   // ---- factor ----
-  void gather(const CscView& a, std::span<const Index> basic, bool square);
+  /// false (nothing gathered, not factored): malformed `a`.
+  [[nodiscard]] bool gather(const CscView& a,
+                            std::span<const Index> basic,
+                            bool square);
   [[nodiscard]] Expected<> factor_gathered();
   [[nodiscard]] bool refactor_gathered();
   void factor_begin();
