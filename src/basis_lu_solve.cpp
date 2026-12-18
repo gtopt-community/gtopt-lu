@@ -1336,8 +1336,7 @@ void BasisLu::u_compact_cols()
   basis_lu_solve_ensure(m_tmp_val_, m_uc_end_, m_opts_.storage_headroom);
   // in pivot order, as finish_factor lays them out
   Index p = 0;
-  for (Index q = 0; q < m_order_.size(); ++q) {
-    const Index r = m_order_[q];
+  for (const Index r : m_order_) {
     if (r < 0) {
       continue;
     }
