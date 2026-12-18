@@ -41,6 +41,7 @@
 
 #include <algorithm>
 #include <bit>
+#include <cassert>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -786,11 +787,123 @@ void BasisLu::ftran_pf(SparseVec& v) noexcept
   }
 }
 
+bool BasisLu::fits_size(const SparseVec& v) const noexcept
+{
+  if (v.size == m_m_) {
+    return true;
+  }
+  if (v.size < m_m_ || std::cmp_less(v.array.size(), v.size)) {
+    return false;
+  }
+  if (v.count >= 0) {
+    if (std::cmp_less(v.index.size(), v.count)) {
+      return false;
+    }
+    for (Index t = 0; t < v.count; ++t) {
+      if (v.index[t] < 0 || v.index[t] >= m_m_) {
+        return false;
+      }
+    }
+    return true;
+  }
+  for (Index i = m_m_; i < v.size; ++i) {
+    if (v.array[i] != 0.0) {
+      return false;
+    }
+  }
+  return true;
+}
+
+bool BasisLu::fits_size(std::span<const double> v) const noexcept
+{
+  if (std::cmp_less(v.size(), m_m_)) {
+    return false;
+  }
+  return std::ranges::all_of(v.subspan(static_cast<std::size_t>(m_m_)),
+                             [](double x) { return x == 0.0; });
+}
+
+void BasisLu::fit_in(const SparseVec& v)
+{
+  if (m_fit_.size != m_m_) {
+    m_fit_.resize(m_m_);
+  }
+  m_fit_.clear();
+  if (v.count >= 0) {
+    for (Index t = 0; t < v.count; ++t) {
+      const Index i = v.index[t];
+      if (v.array[i] != 0.0 && m_fit_.array[i] == 0.0) {
+        m_fit_.push(i, v.array[i]);
+      }
+    }
+  } else {
+    for (Index i = 0; i < m_m_; ++i) {
+      m_fit_.array[i] = v.array[i];
+    }
+    m_fit_.count = -1;
+  }
+}
+
+void BasisLu::fit_out(SparseVec& v)
+{
+  if (v.count >= 0) {
+    for (Index t = 0; t < v.count; ++t) {
+      v.array[v.index[t]] = 0.0;
+    }
+  } else {
+    for (Index i = 0; i < m_m_; ++i) {
+      v.array[i] = 0.0;
+    }
+  }
+  if (m_fit_.count >= 0) {
+    for (Index t = 0; t < m_fit_.count; ++t) {
+      const Index i = m_fit_.index[t];
+      v.array[i] = m_fit_.array[i];
+      v.index[t] = i;
+    }
+    v.count = m_fit_.count;
+  } else {
+    for (Index i = 0; i < m_m_; ++i) {
+      v.array[i] = m_fit_.array[i];
+    }
+    v.count = -1;
+  }
+  m_fit_.clear();
+}
+
+void BasisLu::refuse_size() noexcept
+{
+  ++m_stats_.size_mismatches;
+  m_last_solve_ok_ = false;
+  assert(!m_opts_.assert_size_mismatch
+         && "BasisLu: solve or update vector of the wrong size");
+}
+
 void BasisLu::ftran(SparseVec& v, bool save_spike, SolveHint hint)
 {
-  if (!m_factored_ || v.size != m_m_) {
+  m_last_solve_ok_ = true;
+  if (!m_factored_) {
     return;
   }
+  if (v.size == m_m_) {
+    ftran_m(v, save_spike, hint);
+    return;
+  }
+  if (!fits_size(v)) {
+    refuse_size();
+    return;
+  }
+  // longer than m, entries below m: solve a copy of size m (the solves
+  // swap storage with the work vectors, which are of size m), then
+  // write it back into v, whose storage and size stay
+  ++m_stats_.oversized_solves;
+  fit_in(v);
+  ftran_m(m_fit_, save_spike, hint);
+  fit_out(v);
+}
+
+void BasisLu::ftran_m(SparseVec& v, bool save_spike, SolveHint hint)
+{
   begin_hint(hint);
   ++m_stats_.ftrans;
   const std::int64_t w0 = solve_work_total();
@@ -1186,9 +1299,29 @@ void BasisLu::btran_l(SparseVec& v)
 
 void BasisLu::btran(SparseVec& v, SolveHint hint)
 {
-  if (!m_factored_ || v.size != m_m_) {
+  m_last_solve_ok_ = true;
+  if (!m_factored_) {
     return;
   }
+  if (v.size == m_m_) {
+    btran_m(v, hint);
+    return;
+  }
+  if (!fits_size(v)) {
+    refuse_size();
+    return;
+  }
+  // longer than m, entries below m: solve a copy of size m (the solves
+  // swap storage with the work vectors, which are of size m), then
+  // write it back into v, whose storage and size stay
+  ++m_stats_.oversized_solves;
+  fit_in(v);
+  btran_m(m_fit_, hint);
+  fit_out(v);
+}
+
+void BasisLu::btran_m(SparseVec& v, SolveHint hint)
+{
   begin_hint(hint);
   ++m_stats_.btrans;
   const std::int64_t w0 = solve_work_total();
@@ -1216,8 +1349,17 @@ void BasisLu::btran(SparseVec& v, SolveHint hint)
 
 void BasisLu::ftran(std::span<double> v)
 {
-  if (!m_factored_ || std::cmp_not_equal(v.size(), m_m_)) {
+  m_last_solve_ok_ = true;
+  if (!m_factored_) {
     return;
+  }
+  if (std::cmp_not_equal(v.size(), m_m_)) {
+    if (!fits_size(v)) {
+      refuse_size();
+      return;
+    }
+    ++m_stats_.oversized_solves;
+    v = v.first(static_cast<std::size_t>(m_m_));
   }
   if (m_dense_.size != m_m_) {
     m_dense_.resize(m_m_);
@@ -1234,8 +1376,17 @@ void BasisLu::ftran(std::span<double> v)
 
 void BasisLu::btran(std::span<double> v)
 {
-  if (!m_factored_ || std::cmp_not_equal(v.size(), m_m_)) {
+  m_last_solve_ok_ = true;
+  if (!m_factored_) {
     return;
+  }
+  if (std::cmp_not_equal(v.size(), m_m_)) {
+    if (!fits_size(v)) {
+      refuse_size();
+      return;
+    }
+    ++m_stats_.oversized_solves;
+    v = v.first(static_cast<std::size_t>(m_m_));
   }
   if (m_dense_.size != m_m_) {
     m_dense_.resize(m_m_);
@@ -1254,7 +1405,11 @@ void BasisLu::btran(std::span<double> v)
 
 UpdateStatus BasisLu::update(const SparseVec& x, Index slot)
 {
-  if (!m_factored_ || slot < 0 || slot >= m_m_ || x.size != m_m_) {
+  if (m_factored_ && x.size != m_m_) {
+    refuse_size();  // not applied: the caller refactors
+    return UpdateStatus::invalid;
+  }
+  if (!m_factored_ || slot < 0 || slot >= m_m_) {
     return UpdateStatus::invalid;
   }
   const Index e0 = m_eta_idx_.size();

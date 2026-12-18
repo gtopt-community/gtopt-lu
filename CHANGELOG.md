@@ -5,6 +5,22 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- `BasisLu::ftran` / `btran` (SparseVec and dense overloads) returned
+  without solving, and without any sign, when the vector's size was not
+  m: the caller got its right-hand side back as the "solution".  A
+  simplex code that keeps its work vectors at the old length after rows
+  are deleted (HiGHS after cut rows are removed, storage moved in with
+  `SparseVec::adopt`) then used wrong FTRAN / BTRAN results.  Now a
+  vector longer than m whose entries all lie below m is solved on its
+  first m positions (its storage and size stay;
+  `BasisLuStats::oversized_solves`); any other size is refused, the
+  vector left unchanged, `BasisLuStats::size_mismatches` counted,
+  `BasisLu::last_solve_ok()` false, and debug builds assert
+  (`BasisLuOptions::assert_size_mismatch`).  `update` with a vector of
+  the wrong size is counted the same way (status `invalid`, as before).
+
 ### Added
 
 - `Numeric::solve_sparse` / `Numeric::solve_sparse_transpose` (builtin

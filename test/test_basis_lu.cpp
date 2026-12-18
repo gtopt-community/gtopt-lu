@@ -416,7 +416,8 @@ TEST_CASE("BasisLu: solve hints keep the kinds of solve apart")  // NOLINT
     const auto hs0 = shared.stats().hyper_stages;
     const auto ht0 = streams.stats().hyper_stages;
     shared.ftran(vs);
-    streams.ftran(vt, false, SolveHint {.stream = sparse_kind ? 1U : 2U});
+    streams.ftran(
+        vt, /*save_spike=*/false, SolveHint {.stream = sparse_kind ? 1U : 2U});
     dense.ftran(vd);
     if (sparse_kind) {
       sparse_hyper_shared += shared.stats().hyper_stages - hs0;
@@ -439,7 +440,7 @@ TEST_CASE("BasisLu: solve hints keep the kinds of solve apart")  // NOLINT
   const auto rhs = random_dense(b.m, 1, rng);
   load(vt, rhs);
   auto h0 = streams.stats().hyper_stages;
-  streams.ftran(vt, false, SolveHint {.expected_density = 1.0});
+  streams.ftran(vt, /*save_spike=*/false, SolveHint {.expected_density = 1.0});
   CHECK(streams.stats().hyper_stages == h0);
   load(vt, rhs);
   h0 = streams.stats().hyper_stages;
@@ -447,7 +448,7 @@ TEST_CASE("BasisLu: solve hints keep the kinds of solve apart")  // NOLINT
   CHECK(streams.stats().hyper_stages > h0);
   // an out-of-range stream is clamped, not an out-of-bounds access
   load(vt, rhs);
-  streams.ftran(vt, false, SolveHint {.stream = 99});
+  streams.ftran(vt, /*save_spike=*/false, SolveHint {.stream = 99});
   CHECK(consistent(vt));
 }
 
@@ -1832,6 +1833,192 @@ TEST_CASE("BasisLu: sparse vector helpers")  // NOLINT
   CHECK(v.count == 0);
   CHECK(std::ranges::all_of(v.array, [](double a) { return a == 0.0; }));
   CHECK(update_status_name(UpdateStatus::unstable) == "unstable");
+}
+
+// A caller's vector longer than m (a simplex code that deleted rows keeps
+// its work vectors at the old length; HiGHS' HVector after cut rows were
+// removed): the solves used to return the right-hand side untouched.
+TEST_CASE("BasisLu: longer vectors, entries below m, are solved")  // NOLINT
+{
+  const Index m = 400;
+  const Index extra = 16;
+  auto b = random_basis(m, 0.5, 4, 23);
+  for (const SolveMode mode :
+       {SolveMode::automatic, SolveMode::hypersparse, SolveMode::dense})
+  {
+    CAPTURE(static_cast<int>(mode));
+    BasisLu lu(BasisLuOptions {.solve_mode = mode});
+    REQUIRE(lu.factor(b.view()).has_value());
+    // NOLINTNEXTLINE(bugprone-random-generator-seed) reproducible
+    std::mt19937 rng(5);
+    for (int rep = 0; rep < 20; ++rep) {
+      const Index nz = rep % 2 == 0 ? 1 : 30;
+      const auto d = random_dense(m, nz, rng);
+      for (const bool transpose : {false, true}) {
+        for (const bool listed : {true, false}) {
+          CAPTURE(rep);
+          CAPTURE(transpose);
+          CAPTURE(listed);
+          SparseVec ref(m);
+          load(ref, d);
+          SparseVec big(m + extra);
+          auto d_big = d;
+          d_big.resize(ux(m + extra), 0.0);
+          load(big, d_big);  // entries below m only
+          if (!listed) {
+            big.count = -1;
+          }
+          const auto mism0 = lu.stats().size_mismatches;
+          const auto over0 = lu.stats().oversized_solves;
+          if (transpose) {
+            lu.btran(ref);
+            lu.btran(big);
+          } else {
+            lu.ftran(ref);
+            lu.ftran(big);
+          }
+          CHECK(lu.last_solve_ok());
+          CHECK(big.size == m + extra);
+          CHECK(lu.stats().size_mismatches == mism0);
+          CHECK(lu.stats().oversized_solves == over0 + 1);
+          std::vector<double> x(ux(m), 0.0);
+          for (Index i = 0; i < m; ++i) {
+            x[ux(i)] = big.array[i];
+            CHECK(big.array[i] == ref.array[i]);
+          }
+          for (Index i = m; i < m + extra; ++i) {
+            CHECK(big.array[i] == 0.0);
+          }
+          if (big.count >= 0) {
+            CHECK(consistent(big));
+          }
+          const double r = transpose ? resid_t(b, x, d) : resid(b, x, d);
+          CHECK(r <= 1e3 * k_eps);
+        }
+      }
+    }
+  }
+}
+
+TEST_CASE("BasisLu: the HiGHS pattern, an adopted longer storage")  // NOLINT
+{
+  // HighsGtluBasisBackend moves an HVector's arrays into a SparseVec:
+  // the vector's size is that of the storage, not of the basis
+  const Index m = 300;
+  auto b = random_basis(m, 0.7, 3, 29);
+  BasisLu lu;
+  REQUIRE(lu.factor(b.view()).has_value());
+  for (Index r = 0; r < m; r += 37) {
+    CAPTURE(r);
+    std::vector<double> e(ux(m), 0.0);
+    e[ux(r)] = 1.0;
+    SparseVec v;
+    SparseVec::Storage st;
+    st.array.assign(ux(m) + 9, 0.0);
+    st.index.assign(ux(m) + 9, 0);
+    st.array[ux(r)] = 1.0;
+    st.index[0] = r;
+    st.count = 1;
+    v.adopt(std::move(st));
+    REQUIRE(v.size == m + 9);
+    lu.btran(v);
+    CHECK(lu.last_solve_ok());
+    std::vector<double> y(ux(m), 0.0);
+    for (Index i = 0; i < m; ++i) {
+      y[ux(i)] = v.array[i];
+    }
+    CHECK(resid_t(b, y, e) <= 1e3 * k_eps);
+  }
+}
+
+TEST_CASE("BasisLu: a wrong-size vector is refused, never ignored")  // NOLINT
+{
+  const Index m = 120;
+  auto b = random_basis(m, 0.5, 4, 31);
+  BasisLu lu(BasisLuOptions {.assert_size_mismatch = false});
+  REQUIRE(lu.factor(b.view()).has_value());
+  std::int64_t refused = 0;
+  const auto expect_refused =
+      [&](const SparseVec& before, const SparseVec& after)
+  {
+    ++refused;
+    CHECK_FALSE(lu.last_solve_ok());
+    CHECK(lu.stats().size_mismatches == refused);
+    CHECK(after.size == before.size);
+    CHECK(after.count == before.count);
+    for (Index i = 0; i < before.size; ++i) {
+      CHECK(after.array[i] == before.array[i]);
+    }
+  };
+  SUBCASE("shorter than m")
+  {
+    for (const bool transpose : {false, true}) {
+      SparseVec v(m - 1);
+      v.push(3, 1.5);
+      const SparseVec before = v;
+      transpose ? lu.btran(v) : lu.ftran(v);
+      expect_refused(before, v);
+    }
+  }
+  SUBCASE("longer than m, a listed entry past m")
+  {
+    for (const bool transpose : {false, true}) {
+      SparseVec v(m + 4);
+      v.push(2, 1.0);
+      v.push(m + 1, 2.0);
+      const SparseVec before = v;
+      transpose ? lu.btran(v) : lu.ftran(v);
+      expect_refused(before, v);
+    }
+  }
+  SUBCASE("longer than m, unlisted with a nonzero past m")
+  {
+    SparseVec v(m + 4);
+    v.array[5] = 1.0;
+    v.array[m + 2] = 1.0;
+    v.count = -1;
+    const SparseVec before = v;
+    lu.ftran(v);
+    expect_refused(before, v);
+  }
+  SUBCASE("dense: short, and long with a nonzero tail")
+  {
+    std::vector<double> s(ux(m) - 2, 1.0);
+    const auto s0 = s;
+    lu.ftran(std::span<double>(s));
+    CHECK_FALSE(lu.last_solve_ok());
+    CHECK(s == s0);
+    std::vector<double> l(ux(m) + 3, 1.0);
+    const auto l0 = l;
+    lu.btran(std::span<double>(l));
+    CHECK_FALSE(lu.last_solve_ok());
+    CHECK(l == l0);
+    CHECK(lu.stats().size_mismatches == 2);
+  }
+  SUBCASE("dense: long with a zero tail is solved")
+  {
+    std::vector<double> d(ux(m) + 3, 0.0);
+    std::vector<double> rhs(ux(m), 0.0);
+    for (Index i = 0; i < m; i += 7) {
+      d[ux(i)] = rhs[ux(i)] = 1.0 + (0.1 * static_cast<double>(i));
+    }
+    lu.ftran(std::span<double>(d));
+    CHECK(lu.last_solve_ok());
+    CHECK(lu.stats().size_mismatches == 0);
+    const std::vector<double> x(d.begin(), d.begin() + m);
+    CHECK(resid(b, x, rhs) <= 1e3 * k_eps);
+    CHECK(d[ux(m)] == 0.0);
+  }
+  SUBCASE("update with a vector of the wrong size")
+  {
+    SparseVec v(m);
+    v.push(0, 1.0);
+    lu.ftran(v, /*save_spike=*/true);
+    SparseVec w(m + 1);
+    w.push(0, 1.0);
+    CHECK(lu.update(w, 0) == UpdateStatus::invalid);
+    CHECK(lu.stats().size_mismatches == 1);
+  }
 }
 
 }  // namespace basis_lu_test

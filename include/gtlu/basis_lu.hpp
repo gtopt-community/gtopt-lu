@@ -241,6 +241,11 @@ struct BasisLuOptions
   /// and faulting in fresh pages; 1 sizes it exactly (growth then
   /// doubles).
   double storage_headroom {1.25};
+  /// A solve or update given a vector of the wrong size (see `ftran`) is
+  /// refused and counted in `BasisLuStats::size_mismatches`; with this
+  /// set, debug builds (no NDEBUG) also assert.  Tests of the refusal
+  /// clear it.
+  bool assert_size_mismatch {true};
 };
 
 /// What `BasisLu::update` did.
@@ -322,6 +327,13 @@ struct BasisLuStats
   /// The last update: |d − alpha_p · d_old| / |d| (−1 none).
   double last_update_error {-1.0};
   double max_update_error {0.0};
+  /// Solves and updates refused for a vector of the wrong size: the
+  /// vector was left unchanged, so the caller must not use it as a
+  /// result (refactor, or solve with another factor).
+  std::int64_t size_mismatches {0};
+  /// Solves given a vector longer than m whose entries all lay below m
+  /// (solved on the first m positions, the size left as it was).
+  std::int64_t oversized_solves {0};
 };
 
 /// Number of density streams a BasisLu keeps (see `SolveHint`).
@@ -382,6 +394,14 @@ public:
   /// keeps what `update` needs to make the solved column the new column
   /// of some slot.
   ///
+  /// Size: v.size == m, or v.size > m with every entry (the listed ones,
+  /// or all when v.count < 0) below m: then the first m positions are
+  /// solved and v.size stays.  Any other v is refused, never solved in
+  /// part: v is left unchanged, `BasisLuStats::size_mismatches` counts
+  /// it, and `last_solve_ok()` is false (debug builds assert, see
+  /// `BasisLuOptions::assert_size_mismatch`).  The same holds for the
+  /// dense overloads (the tail past m must be zero).
+  ///
   /// `hint` guides the hypersparse / dense switch of the stages (see
   /// `SolveHint`); the default keeps one running density average per
   /// stage shared by every solve.
@@ -391,6 +411,8 @@ public:
   /// Dense right-hand sides (dense sweeps; no index).
   void ftran(std::span<double> v);
   void btran(std::span<double> v);
+  /// False when the last ftran / btran refused its vector (size).
+  [[nodiscard]] bool last_solve_ok() const noexcept { return m_last_solve_ok_; }
 
   /// Makes the entering column the column of `slot`.  `x` is the result
   /// of the last `ftran(x, true)` of that column, unchanged (x[slot] is
@@ -506,6 +528,13 @@ private:
   [[nodiscard]] UpdateStatus update_done();
   [[nodiscard]] std::uint32_t next_stamp() noexcept;
   void push_new(SparseVec& v, Index i, double old) noexcept;
+  [[nodiscard]] bool fits_size(const SparseVec& v) const noexcept;
+  [[nodiscard]] bool fits_size(std::span<const double> v) const noexcept;
+  void refuse_size() noexcept;
+  void fit_in(const SparseVec& v);
+  void fit_out(SparseVec& v);
+  void ftran_m(SparseVec& v, bool save_spike, SolveHint hint);
+  void btran_m(SparseVec& v, SolveHint hint);
   void u_row_room(Index r, Index extra);
   void u_col_room(Index s, Index extra);
   void u_compact_rows();
@@ -645,6 +674,8 @@ private:
   bool m_pushed_ {false};  ///< a solve listed a position (maybe twice)
   bool m_spike_valid_ {false};
   bool m_ur_list_dirty_ {false};
+  bool m_last_solve_ok_ {true};
+  SparseVec m_fit_;  ///< size-m copy of a longer solve vector
 };
 
 }  // namespace gtlu
