@@ -40,6 +40,7 @@
  */
 
 #include <algorithm>
+#include <bit>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -249,6 +250,14 @@ void basis_lu_note_density(double& avg, Index count, Index m) noexcept
 /// that gives the rows is read in order, so the addresses are known in
 /// advance.  A hint only: no result changes.
 constexpr Index sweep_prefetch = 16;
+
+/// True for +0.0 only: a sweep may skip storing 0.0 over it.  -0.0
+/// (an exact cancellation) is still overwritten with +0.0, as before
+/// the skip, so the work vectors stay bit for bit what they were.
+[[nodiscard]] inline bool basis_lu_pos_zero(double x) noexcept
+{
+  return std::bit_cast<std::uint64_t>(x) == 0;
+}
 
 /// Prefetch hint for a read of `p` (no-op where unsupported).
 inline void basis_lu_prefetch(const void* p) noexcept
@@ -488,7 +497,7 @@ void BasisLu::ftran_l(SparseVec& v)
     const Index r = l_prow[k];
     const double xr = va[r];
     if (std::abs(xr) <= tol) {
-      if (xr != 0.0) {
+      if (!basis_lu_pos_zero(xr)) {
         va[r] = 0.0;
       }
       continue;
@@ -689,7 +698,7 @@ void BasisLu::ftran_u_dense(SparseVec& v, SparseVec& w)
       continue;
     }
     const double zr = va[r];
-    if (zr == 0.0) {
+    if (basis_lu_pos_zero(zr)) {
       continue;  // most pivots: no store, the cache line stays clean
     }
     va[r] = 0.0;
@@ -736,7 +745,7 @@ void BasisLu::ftran_u_dense(SparseVec& v, SparseVec& w)
     }
     const Index r = vi[t];
     const double zr = va[r];
-    if (zr == 0.0) {
+    if (basis_lu_pos_zero(zr)) {
       continue;  // done above or listed twice
     }
     va[r] = 0.0;
@@ -988,7 +997,7 @@ void BasisLu::btran_u_dense(SparseVec& v, SparseVec& w)
     }
     const Index s = pcol[r];
     const double cs = va[s];
-    if (cs == 0.0) {
+    if (basis_lu_pos_zero(cs)) {
       continue;
     }
     va[s] = 0.0;
@@ -1028,7 +1037,7 @@ void BasisLu::btran_u_dense(SparseVec& v, SparseVec& w)
     }
     const Index s = vi[t];
     const double cs = va[s];
-    if (cs == 0.0) {
+    if (basis_lu_pos_zero(cs)) {
       continue;
     }
     va[s] = 0.0;
@@ -1147,7 +1156,7 @@ void BasisLu::btran_l(SparseVec& v)
     const Index i = list[t];
     const double xi = va[i];
     if (std::abs(xi) <= tol) {
-      if (xi != 0.0) {
+      if (!basis_lu_pos_zero(xi)) {
         va[i] = 0.0;
       }
       continue;
