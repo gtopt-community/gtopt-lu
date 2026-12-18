@@ -188,6 +188,22 @@ inline bool basis_lu_axpy_list(double* va,
                                double t,
                                double k) noexcept
 {
+  if (cnt + n <= cap) {
+    // room for every entry: the position is always written and the count
+    // only advances on a new nonzero, so there is no branch on the fill
+    // (whether a position was zero is data-dependent and mispredicts)
+    Index c = cnt;
+    for (Index q = 0; q < n; ++q) {
+      const Index i = idx[q];
+      const double old = va[i];
+      const double now = old - (val[q] * t);
+      va[i] = basis_lu_cancel(old, now, k);
+      vi[c] = i;
+      c += static_cast<Index>(old == 0.0);
+    }
+    cnt = c;
+    return true;
+  }
   bool fits = true;
   for (Index q = 0; q < n; ++q) {
     const Index i = idx[q];
@@ -225,6 +241,23 @@ void basis_lu_note_density(double& avg, Index count, Index m) noexcept
 {
   const double d = m > 0 ? static_cast<double>(count) / m : 0.0;
   avg = (0.9 * avg) + (0.1 * d);
+}
+
+/// How many entries ahead the dense sweeps prefetch: their reads of the
+/// work vector (and of the factor's per-pivot arrays) are a gather by
+/// row index, a cache miss each on a large basis, while the pivot list
+/// that gives the rows is read in order, so the addresses are known in
+/// advance.  A hint only: no result changes.
+constexpr Index sweep_prefetch = 16;
+
+/// Prefetch hint for a read of `p` (no-op where unsupported).
+inline void basis_lu_prefetch(const void* p) noexcept
+{
+#if defined(__GNUC__) || defined(__clang__)
+  __builtin_prefetch(p, 0, 1);
+#else
+  (void)p;
+#endif
 }
 
 }  // namespace
@@ -447,11 +480,17 @@ void BasisLu::ftran_l(SparseVec& v)
   double* va = v.array.data();
   Index cnt = v.count;
   bool fits = cnt >= 0;
+  const Index* l_prow = m_l_prow_.data();
   for (Index k = 0; k < nl; ++k) {
-    const Index r = m_l_prow_[k];
+    if (k + sweep_prefetch < nl) {
+      basis_lu_prefetch(va + l_prow[k + sweep_prefetch]);
+    }
+    const Index r = l_prow[k];
     const double xr = va[r];
     if (std::abs(xr) <= tol) {
-      va[r] = 0.0;
+      if (xr != 0.0) {
+        va[r] = 0.0;
+      }
       continue;
     }
     const Index b = m_l_start_[k];
@@ -641,12 +680,18 @@ void BasisLu::ftran_u_dense(SparseVec& v, SparseVec& w)
   bool fits = true;
   std::int64_t flops = 0;
   for (auto t = static_cast<Index>(m_ucd_.size()) - 1; t >= 0; --t) {
+    if (t >= sweep_prefetch) {
+      basis_lu_prefetch(va + std::max<Index>(ucd[t - sweep_prefetch].row, 0));
+    }
     const UcSweep& e = ucd[t];
     const Index r = e.row;
     if (r < 0) {
       continue;
     }
     const double zr = va[r];
+    if (zr == 0.0) {
+      continue;  // most pivots: no store, the cache line stays clean
+    }
     va[r] = 0.0;
     if (std::abs(zr) <= tol) {
       continue;
@@ -679,15 +724,27 @@ void BasisLu::ftran_u_dense(SparseVec& v, SparseVec& w)
   m_stats_.flops_by_stage[stage_u] += flops;
   finish_list(v, cnt, fits);
   const Index* vi = v.index.data();
-  for (Index t = 0; t < v.count; ++t) {
+  const Index* pcol = m_pcol_.data();
+  const double* diag = m_diag_.data();
+  const Index nv = v.count;
+  for (Index t = 0; t < nv; ++t) {
+    if (t + sweep_prefetch < nv) {
+      const Index ra = vi[t + sweep_prefetch];
+      basis_lu_prefetch(va + ra);
+      basis_lu_prefetch(pcol + ra);
+      basis_lu_prefetch(diag + ra);
+    }
     const Index r = vi[t];
     const double zr = va[r];
+    if (zr == 0.0) {
+      continue;  // done above or listed twice
+    }
     va[r] = 0.0;
     if (std::abs(zr) <= tol) {
-      continue;  // done above, listed twice, or roundoff
+      continue;  // roundoff
     }
-    const Index s = m_pcol_[r];
-    const double xs = zr / m_diag_[r];
+    const Index s = pcol[r];
+    const double xs = zr / diag[r];
     const double ax = std::abs(xs);
     if (ax > fin) {  // the final drop, done here
       wa[s] = xs;
@@ -917,13 +974,23 @@ void BasisLu::btran_u_dense(SparseVec& v, SparseVec& w)
   Index cnt = v.count;
   bool fits = true;
   std::int64_t flops = 0;
+  const Index* pcol = m_pcol_.data();
   for (Index t = 0; t < nlist; ++t) {
+    if (t + sweep_prefetch < nlist) {
+      const Index ra = order[list[t + sweep_prefetch]];
+      if (ra >= 0) {
+        basis_lu_prefetch(va + pcol[ra]);
+      }
+    }
     const Index r = order[list[t]];
     if (r < 0) {
       continue;
     }
-    const Index s = m_pcol_[r];
+    const Index s = pcol[r];
     const double cs = va[s];
+    if (cs == 0.0) {
+      continue;
+    }
     va[s] = 0.0;
     if (std::abs(cs) <= tol) {
       continue;
@@ -952,9 +1019,18 @@ void BasisLu::btran_u_dense(SparseVec& v, SparseVec& w)
   m_stats_.flops_by_stage[stage_ut] += flops;
   finish_list(v, cnt, fits);
   const Index* vi = v.index.data();
-  for (Index t = 0; t < v.count; ++t) {
+  const Index nv = v.count;
+  for (Index t = 0; t < nv; ++t) {
+    if (t + sweep_prefetch < nv) {
+      const Index sa = vi[t + sweep_prefetch];
+      basis_lu_prefetch(va + sa);
+      basis_lu_prefetch(m_prow_.data() + sa);
+    }
     const Index s = vi[t];
     const double cs = va[s];
+    if (cs == 0.0) {
+      continue;
+    }
     va[s] = 0.0;
     if (std::abs(cs) <= tol) {
       continue;
@@ -1061,14 +1137,22 @@ void BasisLu::btran_l(SparseVec& v)
   Index cnt = v.count;
   bool fits = cnt >= 0;
   std::int64_t flops = 0;
+  const Index* lr_start = m_lr_start_.data();
   for (Index t = m_lr_list_.size() - 1; t >= 0; --t) {
+    if (t >= sweep_prefetch) {
+      const Index ia = list[t - sweep_prefetch];
+      basis_lu_prefetch(va + ia);
+      basis_lu_prefetch(lr_start + ia);
+    }
     const Index i = list[t];
     const double xi = va[i];
     if (std::abs(xi) <= tol) {
-      va[i] = 0.0;
+      if (xi != 0.0) {
+        va[i] = 0.0;
+      }
       continue;
     }
-    const Index b = m_lr_start_[i];
+    const Index b = lr_start[i];
     const Index n = m_lr_start_[i + 1] - b;
     flops += n;
     if (fits) {

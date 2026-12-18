@@ -34,6 +34,14 @@ follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- `BasisLu` dense sweeps (FTRAN L / U, BTRAN U^T / L^T): a zero entry of
+  the work vector is skipped without a store; the listed axpy writes
+  the position unconditionally and advances the list count on a new
+  nonzero (no data-dependent branch) when the list has room for the
+  whole column; the gathers by row index are prefetched 16 entries
+  ahead.  Results bit for bit unchanged (same operations, same order);
+  about 7 % fewer cycles in the dense FTRAN U sweep on a 35,627-row
+  unit-commitment LP relaxation (HiGHS dual simplex, same path).
 - `BasisLu::refactor` runs the triangular (singleton) phase of a fresh
   factor first and reuses the old pivot order only for the kernel (no
   Markowitz search; a slot keeps its old row when that one passes the
